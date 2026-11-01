@@ -58,3 +58,15 @@ TEST(Tables, HumanDuration) {
     EXPECT_EQ(yapi::tables::HumanDuration(86400 * 3 + 3600 * 4), "3d4h");
     EXPECT_EQ(yapi::tables::HumanDuration(86400 * 400), "400d");
 }
+
+TEST(Tables, PodReadinessGatesUseMatchingConditions) {
+    auto pod = json::FromString(R"({
+        "metadata":{"name":"candidate"},
+        "spec":{"readinessGates":[{"conditionType":"example/one"},{"conditionType":"example/two"},{"conditionType":"example/three"},{"conditionType":"example/missing"}]},
+        "status":{"conditions":[{"type":"Ready","status":"True"},{"type":"example/one","status":"True"},{"type":"example/two","status":"False"},{"type":"example/three","status":"True"}]}
+    })");
+    const auto table = yapi::tables::Make(Pods(), {pod}, true, "None", "1", "");
+    EXPECT_EQ(table["rows"][0]["cells"][8].As<std::string>(), "2/4");
+    const auto none = yapi::tables::Make(Pods(), {json::FromString(R"({"metadata":{"name":"ordinary"}})")}, true, "None", "1", "");
+    EXPECT_EQ(none["rows"][0]["cells"][8].As<std::string>(), "<none>");
+}

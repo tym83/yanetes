@@ -227,8 +227,18 @@ std::vector<Column> Columns(const Resource& r) {
             {"Node", "string", "", 1, [](const Value& o) { return V(Str(o["spec"]["nodeName"], "<none>")); }},
             {"Nominated Node", "string", "", 1, [](const Value& o) { return V(Str(o["status"]["nominatedNodeName"], "<none>")); }},
             {"Readiness Gates", "string", "", 1, [](const Value& o) {
-                 auto gates = objects::Items(o["spec"]["readinessGates"]).GetSize();
-                 return V(gates ? "0/" + std::to_string(gates) : "<none>");
+                 const auto gates = objects::Items(o["spec"]["readinessGates"]);
+                 if (gates.GetSize() == 0) return V("<none>");
+                 std::size_t ready = 0;
+                 for (const auto& gate : gates) {
+                     for (const auto& condition : objects::Items(o["status"]["conditions"])) {
+                         if (Str(condition["type"]) == Str(gate["conditionType"])) {
+                             ready += Str(condition["status"]) == "True";
+                             break;
+                         }
+                     }
+                 }
+                 return V(std::to_string(ready) + "/" + std::to_string(gates.GetSize()));
              }},
         };
     }
