@@ -24,7 +24,8 @@ upstream's own tests and benchmarks.
 ## Where it stands
 
 - **Conformance:** passes upstream conformance for Kubernetes v1.37.1,
-  462 of 462 tests in one run, with RBAC on.
+  462 of 462 tests in one run, with RBAC on. Last verified on `73d175d`
+  (2026-11-01, r17 + s10), including the performance and protobuf changes.
 - **Scale:** runs 30 001 [KWOK](https://kwok.sigs.k8s.io/) nodes on a
   control plane of 4 vCPU. Against kube-apiserver + etcd on the same
   hardware:

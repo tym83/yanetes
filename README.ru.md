@@ -24,7 +24,8 @@ kubelet, kube-proxy, containerd, flannel и CoreDNS говорят с ним т�
 ## Где мы сейчас
 
 - **Conformance:** проходит апстримный conformance Kubernetes v1.37.1 —
-  462 из 462 тестов за один прогон, с включённым RBAC.
+  462 из 462 тестов за один прогон, с включённым RBAC. Последняя проверка:
+  `73d175d` (2026-11-01, r17 + s10), включая оптимизации и изменения protobuf.
 - **Масштаб:** держит 30 001 узел [KWOK](https://kwok.sigs.k8s.io/) на
   control plane из 4 vCPU. Против kube-apiserver + etcd на том же железе:
 
@@ -43,8 +44,8 @@ kubelet, kube-proxy, containerd, flannel и CoreDNS говорят с ним т�
 ## Сборка и запуск
 
 Всё тяжёлое собирается и работает в namespace Kubernetes: под-сборщик, под
-с YDB и несколько виртуальных машин. В [`docs/HANDOFF.md`](docs/HANDOFF.md)
-(на английском) описаны архитектура, стенд, сборка, деплой и тесты, методика
+с YDB и несколько виртуальных машин. В [`docs/HANDOFF.ru.md`](docs/HANDOFF.ru.md)
+описаны архитектура, стенд, сборка, деплой и тесты, методика
 бенчмарка и полученные уроки.
 
 ```sh

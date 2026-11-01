@@ -1,5 +1,7 @@
 # Яnetes — handoff
 
+[Русская версия](HANDOFF.ru.md)
+
 Everything someone picking this project up needs: what it is, how it is
 built and run, where it stands, what is next, and the rules of the house.
 Written 2026-11-01. The repository is the source of truth; when this file
@@ -44,7 +46,9 @@ One userver service. Components (`yapi/src/main.cpp` registers them):
   256). Each resource has its own revision counter (`revisions` table) —
   unlike etcd's global one; several fixes exist because of that (see
   `Compact` bumping idle resources, §7). The event log (`events`) is
-  compacted every 150 s, etcd-like. Lists read YDB 1000 rows at a time in
+  compacted in rounds with a 150 s delay between them. Each round expires
+  revisions before deleting up to 1000 event keys per transaction, with a
+  30 s cleanup budget. Lists read YDB 1000 rows at a time in
   one snapshot transaction.
 - `yapi-watch` (`watch.*`): the **watch cache**. Per resource: every
   object in memory plus a window of the last 100 000 events, each carrying
@@ -139,9 +143,18 @@ on a laptop.
 - The stand running on 2026-11-01 predates the rename: its namespace is
   `tenant-yandexnetes` and its VMs keep `/opt/yandexnetes` and
   `/etc/yandexnetes`. Pass `NS=tenant-yandexnetes` to the scripts to reach
-  it. `control-plane.sh` and `node.sh` lay out the new `/opt/yanetes` and
-  `/etc/yanetes` from scratch (certificates come from the builder), so a
-  full install moves a VM over; the old directories can then go.
+  it. This selects the namespace only: existing systemd units still use
+  the old paths. Until those units and node configurations are migrated,
+  deploy with the pre-rename script in restart mode:
+
+  ```sh
+  git show 4517a8d:hack/workshop/control-plane.sh > /tmp/yanetes-legacy-deploy.sh
+  NS=tenant-yandexnetes bash /tmp/yanetes-legacy-deploy.sh yx-1 restart
+  ```
+
+  The current scripts lay out `/opt/yanetes` and `/etc/yanetes`; their
+  restart mode does not migrate existing units. A full migration needs
+  the control-plane and worker configurations to be moved together.
 
 ## 4. Build, deploy, test
 
@@ -158,7 +171,15 @@ to with a symlink — copying libraries over a running process caused
 SIGBUS once.
 
 Unit tests: `yapi_unittest` (gtest: CEL, patch, selectors, objects),
-`go test ./...` (deployment proportions, scheduler cache).
+`go test ./...` (deployment proportions, scheduler cache, protobuf hints).
+The build helper runs both test suites and stops on build or test failure.
+
+The build helper also regenerates protobuf hints from all four upstream
+staging directories; `hack/dev/prepare-builder.sh` prepares those inputs
+on a new builder. `go run
+./hack/protocheck /work/run/admin.conf` (from `/work/src`) checks live
+lists and watches plus explicit ephemeral-container and identity-extra
+fixtures in both JSON/protobuf directions. Fixtures are removed afterward.
 
 Conformance (in the builder, go container; copy `hack/dev/e2e.sh` and
 `hack/dev/fails.sh` to `/work/e2e.sh`, `/work/e2e/fails.sh`):
@@ -176,11 +197,30 @@ tests more than once.
 
 ## 5. Conformance history and state
 
-- Last clean full run: r15 + s8 on 2026-10-31, **462/462**, commit
+- First clean full run: r15 + s8 on 2026-10-31, **462/462**, commit
   `ac63964`, 3 nodes, RBAC on.
-- Since then: performance work (watch cache, list paging, admission from
-  cache, scheduler rewrite). **Conformance has not been re-run after
-  `8145a53`** — do it before anything is published.
+- r16 + s9 on 2026-11-01: **427/433 + 29/29**. The six failures were two
+  ephemeral-container tests, ServiceAccount credential extras, OIDC
+  discovery, the sample API server and expired list continuation.
+- Repairs: `2bb484c` preserves embedded protobuf fields without `name=`
+  tags and `ExtraValue` slices; `963cb03` separates logical compaction
+  from deleting events in batches of 1000; `73d175d` limits physical
+  cleanup to 30 s per round. An isolated YDB check verified batches
+  1000/1000/500/0 and preservation of an event newer than the cutoff.
+  The stale `default/kubernetes` endpoint was restored from builder:6444
+  to yx-1:6443. **f91: 6/6**, `protocheck`: **0 problems** (four reproduced
+  before the fixes), C++ unit tests: **17/17**, `go test ./...`: green.
+- Latest clean full run on `73d175d`, 2026-11-01: **r17 433/433 + s10 29/29
+  = 462/462**, with RBAC on, three nodes. Durations: 13m35s and 16m28s.
+  Both exit codes are zero; JUnit confirms 462 distinct conformance tests.
+  The binary hashes match between suites and the deployed yapi, whose PID
+  and start time stayed unchanged throughout. All nodes are Ready after
+  the run, with no test namespaces or cluster-scoped test leftovers.
+  Supervisor:
+  `/work/e2e/full7.sh`, output `/work/e2e/full7.out`. Each run records
+  the commit and binary hashes in `build.txt` and its result in `exit-code`.
+  This includes the performance changes and encoded-object cache that
+  were absent from the first clean run.
 - Tests known to be flaky under load, not reproduced alone: Node lifecycle
   (`should run through the lifecycle of a node`, hangs at Update under
   heavy parallel load and leaves its fake node, which then fails other
@@ -221,6 +261,12 @@ volume), same KWOK, 30 001 nodes:
 - Per-resource revisions: a resource nobody writes stays at the compacted
   revision; compaction now moves it on by one (etcd's global revision
   always moves).
+- A range DELETE of accumulated events exceeded YDB's 64 MiB transaction
+  buffer and stopped compaction of all later resources. Expire resources
+  first, then use bounded key batches with
+  [DELETE ... ON](https://ydb.tech/docs/en/yql/reference/syntax/delete)
+  and a 30 s cleanup budget. About 44 million events had accumulated before
+  this repair.
 - Update must not create objects except for kinds whose upstream strategy
   allows it (leases, endpoints, events, limitranges, services,
   runtimeclasses, RBAC) — a controller updating a stale copy has to hear
@@ -228,6 +274,12 @@ volume), same KWOK, 30 001 nodes:
 - Protobuf decoding needs hints protobuf does not carry: pointer and
   non-omitempty scalars (zero values), inlined structs, renamed fields
   (`hack/protohints`). Regenerate with staging paths, not `go list`.
+  Tags can omit `name=` (`EphemeralContainerCommon`); `ExtraValue` is a
+  JSON string slice but a protobuf message with an `items` field.
+- Starting another yapi against the same YDB rewrites the bootstrap
+  `kubernetes` service and endpoints. Use a separate database for an
+  alternate server; run `protocheck` against the existing server. An old
+  builder:6444 endpoint caused the OIDC and sample API server failures.
 - Webhooks: dial endpoints, not ClusterIPs (kube-proxy lags on new
   services). userver's async DNS ignores `connect_to`; use getaddrinfo.
 - KWOK's default lease parallelism (4) cannot keep 30 000 leases fresh;
@@ -237,23 +289,21 @@ volume), same KWOK, 30 001 nodes:
 
 ## 8. What is next, in order
 
-1. **Conformance after the performance work and protobuf answers**: full
-   run r16 + s9 was started 2026-11-01 (`/work/e2e/full6.out`). Commits
-   after it (`4517a8d`, encoded-object cache) still need a run.
-2. **Re-measure** with `hack/bench/run.sh` against both servers (§6); the
+1. **Re-measure** with `hack/bench/run.sh` against both servers (§6); the
    upstream side is still installed on yx-bench, etcd pod still running.
-3. **Scale**: give yx-1 16–32 vCPU (tenant quota is 100 CPU), aim at
+2. **Scale**: give yx-1 16–32 vCPU (tenant quota is 100 CPU), aim at
    100 000+ KWOK nodes. Watch memory of the watch cache and the encoded
    cache, nanny CPU (node lifecycle took 1.7 cores at 30k nodes).
-4. `managedFields` (server-side apply field ownership) — absent today.
-5. Rename to Яnetes / `yanetes` (§9), README (English) + `README.ru.md`,
+3. `managedFields` (server-side apply field ownership) — absent today.
+4. The source rename and both READMEs are done (`ec310d0`); the running
+   stand still uses the legacy paths (§3). Review the README, then
    publish `github.com/tym83/yanetes`. Show the README to the owner before
    publishing. Until then the code lives in the private repository
    `github.com/tym83/yanetes`, branch `feat/skeleton`.
-6. Satire overlays from `docs/design.ru.md` (selectively; not the "Plus"
+5. Satire overlays from `docs/design.ru.md` (selectively; not the "Plus"
    subscription — dropped by the owner).
-7. Article (Russian) for Habr with the numbers.
-8. Porto via portoshim (risky: pinned to k8s 1.26 libraries).
+6. Article (Russian) for Habr with the numbers.
+7. Porto via portoshim (risky: pinned to k8s 1.26 libraries).
 
 ## 9. Rules of the house
 
@@ -263,7 +313,7 @@ volume), same KWOK, 30 001 nodes:
   risk.
 - Languages: code, comments, commits, PRs, documentation in **English**
   (documentation also gets a `.ru.md` copy); the article in **Russian**.
-- Git: public repository github.com/tym83/yanetes; work on feature
+- Git: target public repository github.com/tym83/yanetes; work on feature
   branches, never on main. Every commit `--signoff` and exactly one trailer
   `Assisted-by: LLM`; no other AI attribution anywhere (no
   Co-Authored-By, no "generated with" in code, docs or PRs). Semantic
