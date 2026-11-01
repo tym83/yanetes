@@ -35,7 +35,14 @@ def main():
         pods = get("pods", "-n", args.namespace)["items"]
         if pods:
             raise RuntimeError("benchmark namespace is not empty")
-        print(json.dumps({"empty": True}))
+        leases = get("leases", "-n", "kube-node-lease", "--chunk-size=0")["items"]
+        stale = [item for item in leases if item["metadata"]["name"].startswith("kwok-")]
+        if stale:
+            raise RuntimeError(f"{len(stale)} old KWOK leases remain; wait for their cleanup before measuring")
+        background_nodes = get("nodes", "--chunk-size=0")["items"]
+        background_pods = get("pods", "-A", "--chunk-size=0")["items"]
+        print(json.dumps({"empty": True, "old_kwok_leases": 0,
+                          "background_nodes": len(background_nodes), "background_pods": len(background_pods)}))
         return
 
     if args.action == "leases":

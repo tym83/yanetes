@@ -13,6 +13,7 @@ p.add_argument("--endpoint", required=True)
 p.add_argument("--search-namespace", required=True)
 p.add_argument("--combined-namespace", required=True)
 p.add_argument("--product-namespace", required=True)
+p.add_argument("--plus-namespace")
 p.add_argument("--output", required=True)
 a = p.parse_args()
 root = Path(a.output)
@@ -31,6 +32,12 @@ captures = {
         ("ya release", y + ["release"]),
     ],
 }
+if a.plus_namespace:
+    captures["yanetes-plus"] = [
+        ("ya plus balance", y + ["-n", a.plus_namespace, "plus", "balance"]),
+        ("kubectl get pods -o custom-columns=NAME,CLASS,PRIORITY", k + ["-n", a.plus_namespace, "get", "pods", "-o", "custom-columns=NAME:.metadata.name,CLASS:.spec.priorityClassName,PRIORITY:.spec.priority"]),
+        ("kubectl get resourcequota yanetes-demand", k + ["-n", a.plus_namespace, "get", "resourcequota", "yanetes-demand"]),
+    ]
 provenance = []
 for name, commands in captures.items():
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()
