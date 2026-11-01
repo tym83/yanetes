@@ -2,59 +2,89 @@
 
 [Русская версия](README.ru.md)
 
-Kubernetes without Kubernetes. The parts of a cluster that think — the API
-server, the controllers, the scheduler — are written from scratch on top of
-the open source stack of one large search company: an API server in C++ on
-[userver](https://github.com/userver-framework/userver) that keeps the
-cluster in [YDB](https://github.com/ydb-platform/ydb) instead of etcd. The
-nodes are upstream: kubelet, kube-proxy, containerd, flannel and CoreDNS
-talk to it as they would to kube-apiserver and do not notice.
-
-It is satire carried out for real. The joke is a company that rewrites
-everything itself; the punchline is that the result is measured with
-upstream's own tests and benchmarks.
+Яnetes implements the Kubernetes control plane on
+[userver](https://github.com/userver-framework/userver) and
+[YDB](https://github.com/ydb-platform/ydb). Its API server, controllers and
+scheduler are written from scratch. Upstream kubelet, kube-proxy, containerd,
+flannel and CoreDNS run the workloads; ordinary kubectl and Helm use the
+Kubernetes API.
 
 | Part | What it is | Where |
 |---|---|---|
 | **yapi** | API server: C++20, userver, YDB as the only storage | `yapi/` |
 | **nanny** | Controllers (deployments, statefulsets, jobs, GC, quotas, …), Go | `pkg/nanny/`, `cmd/nanny/` |
 | **yplanner** | Scheduler with affinity, host ports and preemption, Go | `pkg/yplanner/`, `cmd/yplanner/` |
+| **superapp** | Optional namespace policies, admission and service API | `pkg/superapp/`, `cmd/superapp/` |
+| **ya** | Client for the distribution's services | `cmd/ya/` |
 | Node side | Upstream kubelet, kube-proxy, containerd, flannel, CoreDNS | `hack/workshop/`, `deploy/addons/` |
 
-## Where it stands
+## Namespace services
 
-- **Conformance:** passes upstream conformance for Kubernetes v1.37.1,
-  462 of 462 tests in one run, with RBAC on. Last verified on `73d175d`
-  (2026-11-01, r17 + s10), including the performance and protobuf changes.
-- **Scale:** runs 30 001 [KWOK](https://kwok.sigs.k8s.io/) nodes on a
-  control plane of 4 vCPU. Against kube-apiserver + etcd on the same
-  hardware:
+`ya enable` connects a namespace to the optional services. Pods pass five
+hiring stages, including an HTTP exercise run by Yandex Tank, before joining
+a team. Search uses a locally trained CatBoost model and reports ranking
+restrictions through Webmaster. Demand changes a real ResourceQuota; Lavka
+preloads images; Tracker requires an approved ticket for changes. Plus adds
+priority and persistent points that can be redeemed for CPU budget.
 
-| Scenario | kube-apiserver + etcd | Яnetes |
-|---|---|---|
-| Register 30 001 nodes | 14.0 s | 5.9 s |
-| All nodes Ready | 78 s | 53 s |
-| Heartbeat age, p99 | 32 s | 3 s |
-| Create 10 000 pods | 14.2 s | 7.7 s |
-| 10 000 pods to Running | 266 s | 69 s |
-| List 30 001 nodes as JSON | 1.5 s | 1.0 s |
+The same client handles Helm with Elements, captcha, Alice, Product API
+conversion, namespace reorganization, museum mode and release names. The
+separate `yanetes-1922` scheduler profile uses the ranking model for placement.
+Commands and limits are described in [SERVICES.md](docs/SERVICES.md).
+Ordinary namespaces use the standard path.
 
-Not there yet: objects carry no `managedFields`, and lists in protobuf
-are still being measured.
+## Validation and scale
+
+The final runtime (`9d633a5`) passed **462/462** upstream Kubernetes v1.37.1
+conformance tests with RBAC enabled on three real nodes: **r19 433/433 + s12
+29/29**, 2026-11-01. Binary hashes and service processes remained unchanged
+through both suites. C++ tests passed **18/18**; Go package tests and the race
+checks passed. Optional services also passed independent and combined live
+acceptance scenarios, including rejection paths and Plus restart recovery.
+
+A fresh paired run used **30,001 KWOK nodes and 10,000 simulated pods**.
+Each control-plane VM had 4 vCPU and 8 GiB; each external storage container
+had limits of 8 CPU and 16 GiB. The VMs run on different workshop hosts.
+
+| Scenario | Upstream | Яnetes |
+|---|---:|---:|
+| Create nodes | 11.08 s | 7.69 s |
+| All nodes Ready after KWOK starts | 81.53 s | 79.66 s |
+| Create pods | 14.81 s | 27.90 s |
+| All pods Running from creation start | 266.35 s | 100.28 s |
+| json 8 LIST pairs, median of 3 | 23.15 s | 7.01 s |
+| protobuf 8 LIST pairs, median of 3 | 10.98 s | 3.61 s |
+
+LIST batches contain eight node/empty-pod LIST pairs with four workers;
+the table gives the median of three batches. Response sizes differ because
+Яnetes has no managedFields. The complete result includes the slower first
+protobuf request, lease ages, CPU, memory and the background workload:
+[BENCHMARK.md](docs/BENCHMARK.md). This compares the two distribution
+configurations, including their different controller defaults.
+
+Conformance does not imply every upstream feature is implemented. Apply merges
+objects without field ownership or `managedFields`. Client authentication uses
+bearer tokens; x509 client authentication and CSR bootstrap are absent. Nanny
+does not include HPA, PV binding or certificate-signing controllers. Built-in
+defaulting and validation are partly handwritten. The current stand has one
+control-plane instance and one local-YDB instance; failover has not been tested.
 
 ## Building and running
 
-Everything heavy is built and run in a Kubernetes namespace: a builder pod,
-a YDB pod and a few virtual machines. [`docs/HANDOFF.md`](docs/HANDOFF.md)
-describes the architecture, the stand, how to build, deploy and test, the
-benchmark method and the lessons learned.
+Builds and heavy checks run in the workshop cluster: a builder pod, storage
+pods and virtual machines. Prepare that environment using
+[HANDOFF.md](docs/HANDOFF.md), which also documents the existing stand's legacy
+paths. The scripts are not a general-purpose laptop installer.
 
 ```sh
-hack/dev/build.sh                            # build yapi, nanny, yplanner
-hack/workshop/control-plane.sh yx-1          # put the control plane on a VM
-hack/workshop/node.sh yx-2                   # start and join a worker
-NODES=8 sh /work/e2e.sh r1                   # conformance, inside the builder
+NS=tenant-yandexnetes hack/dev/build.sh
+# In the prepared builder, after deploying the build:
+COMMIT=SOURCE_COMMIT bash /work/src/hack/dev/conformance.sh r20 s13
+python3 /work/src/hack/dev/conformance-report.py \
+  --parallel r20 --serial s13 --commit SOURCE_COMMIT --output /work/e2e/report-r20
 ```
+
+See [ROADMAP.md](docs/ROADMAP.md) for completed scope and remaining work.
 
 ## Not affiliated
 

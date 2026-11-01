@@ -24,16 +24,15 @@ source stack, while the node side is upstream.
 It is satire with a straight face: the joke (a company that rewrites
 everything itself) is carried out for real, measured with upstream's own
 tests. The research behind it is in `research/` (stack facts, lore); the
-original design draft is `docs/design.ru.md` (Russian, partly outdated:
-satire overlays in its table are not built yet).
+original design draft is `docs/design.ru.md` (Russian, historical). Implemented
+namespace services and their limits are described in [SERVICES.md](SERVICES.md).
 
 A running journal of the work, in Russian, is kept in `SESSION_LOG.md` at
 the repository root (git-ignored, local to the owner's machine).
 
 Status in one line: **passes upstream conformance 462/462 in one run**
 (Kubernetes v1.37.1, RBAC on) and runs **30 001 KWOK nodes** on a 4-vCPU
-control plane, beating kube-apiserver + etcd on most scenarios on the same
-hardware (§6).
+control plane. The paired comparison and its scope are documented in §6.
 
 ## 2. Architecture
 
@@ -93,7 +92,7 @@ One userver service. Components (`yapi/src/main.cpp` registers them):
 
 ### nanny (Go)
 
-All controllers kube-controller-manager would run: namespace (ordered
+Implemented controllers include namespace (ordered
 deletion), ServiceAccount and root CA, garbage collector (metadata
 informers, foreground/orphan, cycle breaking), ReplicaSet,
 ReplicationController, Deployment (incl. proportional scaling),
@@ -102,6 +101,7 @@ success policy, per-index backoff, pod failure policy), CronJob,
 EndpointSlice and Endpoints and mirroring, node IPAM, node lifecycle
 (taints, NoExecute eviction), pod GC, ResourceQuota, disruption (PDB),
 TTL-after-finished. One file per controller in `pkg/nanny/`.
+HPA, persistent-volume binding and certificate signing are not implemented.
 
 ### yplanner (Go)
 
@@ -110,6 +110,37 @@ affinity/anti-affinity), least-allocated scoring, preemption
 (`preempt.go`), an informer-fed cache of what each node holds
 (`cache.go`), node sampling like upstream's `percentageOfNodesToScore`,
 asynchronous binding.
+
+The optional `yanetes-1922` scheduler profile uses the exported CatBoost model
+after filtering. It is a separate systemd service; the default profile keeps
+least-allocated scoring. The model has 1922 inputs, with 50 used by its trees;
+training uses the project's synthetic data, not an industrial search model.
+
+### Namespace services and ya
+
+`pkg/superapp` and `cmd/ya` implement hiring with real Yandex Tank reports,
+ranked search and proxying, demand quotas, Lavka, Tracker/owner approvals,
+captcha, Product conversion, declaration migration, a read-only museum,
+Helm/Elements, Alice, source counts and release cities. Plus adds priority,
+persistent cashback and redemption into CPU budget. Only the eight-screen
+cancellation flow was excluded; Plus switches off immediately.
+
+Namespaces opt in through `superapp.yanetes.io/enabled=true`; policy is an
+ordinary ConfigMap. HTTPS 7443 checks TokenReview and SubjectAccessReview.
+The controller runs as its own ServiceAccount, renewing its token hourly.
+`hack/superapp/deploy.sh` installs it beside the core without restarting yapi.
+See [SERVICES.md](SERVICES.md) for commands, permissions and known limits.
+
+### Compatibility boundaries
+
+Apply merges objects without field ownership; managedFields are absent.
+Authentication uses bearer tokens, including ServiceAccount JWTs. OIDC discovery
+is for those tokens, not external OIDC user authentication. Client x509 and CSR
+bootstrap are not implemented. Built-in defaulting and validation are partly
+handwritten. The OpenAPI v2 protobuf response remains incompatible with some
+generic kubectl validation paths; the installer sends concrete objects through
+the supported API, and the live Helm 3.19 scenarios pass. Passing conformance
+does not establish support for every upstream feature or CNCF certification.
 
 ## 3. The stand
 
@@ -181,14 +212,20 @@ on a new builder. `go run
 lists and watches plus explicit ephemeral-container and identity-extra
 fixtures in both JSON/protobuf directions. Fixtures are removed afterward.
 
-Conformance (in the builder, go container; copy `hack/dev/e2e.sh` and
-`hack/dev/fails.sh` to `/work/e2e.sh`, `/work/e2e/fails.sh`):
+Conformance runs in the builder's Go container. Use fresh run tags and the
+commit of the deployed runtime; the helper preserves both suite exit codes:
 
 ```sh
-NODES=8 sh /work/e2e.sh r20                                    # 433 parallel tests
-NODES=1 sh /work/e2e.sh s20 '\[Conformance\].*\[Serial\]|\[Serial\].*\[Conformance\]' 'NONE'   # 29 serial incl. disruptive
-sh /work/e2e/fails.sh r20                                      # failures, one per line
+COMMIT=SOURCE_COMMIT bash /work/src/hack/dev/conformance.sh r20 s13
+python3 /work/src/hack/dev/conformance-report.py \
+  --parallel r20 --serial s13 --commit SOURCE_COMMIT --output /work/e2e/report-r20
 ```
+
+The parallel suite contains 433 tests, the serial suite 29. The report helper
+checks that all 462 executed conformance cases are distinct and passed, with
+matching binary hashes. Its exported XML omits test streams, which may contain
+temporary credentials. Keep raw JUnit private. Record deployed service PIDs,
+start times and hashes before and after the full run as well.
 
 Never restart yapi while a run is going. Clean leftovers of killed runs
 before a new run (namespaces, CRDs, webhook configurations, APIServices,
@@ -210,7 +247,7 @@ tests more than once.
   The stale `default/kubernetes` endpoint was restored from builder:6444
   to yx-1:6443. **f91: 6/6**, `protocheck`: **0 problems** (four reproduced
   before the fixes), C++ unit tests: **17/17**, `go test ./...`: green.
-- Latest clean full run on `73d175d`, 2026-11-01: **r17 433/433 + s10 29/29
+- Post-optimization clean full run on `73d175d`, 2026-11-01: **r17 433/433 + s10 29/29
   = 462/462**, with RBAC on, three nodes. Durations: 13m35s and 16m28s.
   Both exit codes are zero; JUnit confirms 462 distinct conformance tests.
   The binary hashes match between suites and the deployed yapi, whose PID
@@ -221,6 +258,23 @@ tests more than once.
   the commit and binary hashes in `build.txt` and its result in `exit-code`.
   This includes the performance changes and encoded-object cache that
   were absent from the first clean run.
+- Final runtime `9d633a5`, 2026-11-01: **r19 433/433 + s12 29/29 =
+  462/462**, after all namespace services and Plus were implemented. Suite
+  durations: 940.552 s and 973.303 s. Both exits are zero; the exported JUnit
+  metadata confirms 462 distinct executed tests. PIDs, start times and hashes
+  of yapi, nanny, yplanner, superapp and the ranking service were unchanged
+  across the entire run. Reports: `/work/e2e/{r19,s12}`; sanitized export:
+  `/work/e2e/report-final1`. The preceding r18 + s11 run on `0fb793a` also
+  passed 462/462. C++ tests: **18/18**; Go package tests and targeted race
+  checks passed. Live scenarios: `live3`, `controls2`, `reorg1`, `extras3`,
+  `plus1`, `combined2`; Plus account state also survived a real service restart.
+  Serial tests removed several standalone demonstration pods. The sponsored
+  pod was recreated, and a fresh `plus2` scenario passed before final captures;
+  no runtime code was changed after conformance. Replacement chart pods
+  also needed a new Platform assignment (the command targets a Pod, not its
+  controller template). Final health: three Ready real nodes, 17 Ready pods,
+  zero KWOK nodes/leases and zero conformance namespaces. Two additional
+  `ya-video-*` namespaces retain the live recording examples.
 - Tests known to be flaky under load, not reproduced alone: Node lifecycle
   (`should run through the lifecycle of a node`, hangs at Update under
   heavy parallel load and leaves its fake node, which then fails other
@@ -231,25 +285,25 @@ tests more than once.
 
 ## 6. Performance
 
-Tools: `hack/perf` (load generator: nodes, pods, lists),
-`/work/perf/all.yaml` (KWOK configuration: `nodeLeaseParallelism: 256`
-plus upstream KWOK stages), `hack/bench/run.sh KUBECONFIG TAG` (one
-scenario for any server; results in `/work/bench/TAG.txt`).
+The protocol and stand are described in [BENCHMARK.md](BENCHMARK.md).
+`hack/bench/run.sh KUBECONFIG CONTEXT UNIQUE_TAG` writes a directory
+`/work/bench/UNIQUE_TAG`, with separate JSON and protobuf results, observed
+encodings, byte counts, exact completion checks and an exit code.
+`workshop-run.py` adds CPU/memory samples and process provenance;
+`summarize.py` verifies the pair and produces JSON, CSV and Markdown.
 
-Same hardware (control plane on 4 vCPU; storage pod 8 CPU on a replicated
-volume), same KWOK, 30 001 nodes:
-
-| Scenario | kube-apiserver + etcd | Яnetes |
-|---|---|---|
-| Register 30 001 nodes | 14.0 s, 2148/s, p99 365 ms | 5.9 s, 5054/s, p99 66 ms |
-| All nodes Ready | 78 s | 53 s |
-| Heartbeat age p99 (limit 40 s) | 32 s | 3 s |
-| Create 10 000 pods | 14.2 s, 703/s, p99 1.07 s | 7.7 s, 1294/s, p99 289 ms (admission from cache) |
-| 10 000 pods to Running | 266 s | 69 s |
-| `GET nodes` JSON, 30 001 nodes | 1.5 s (106 MB, with managedFields) | 1.0 s (59 MB) |
-| List nodes+pods, client asks protobuf | 3.0 s | 4.0 s before protobuf answers; to be re-measured |
-| `kubectl get nodes` (table) | 12.4 s | 11.0 s |
-| Steady CPU | ≈ 4.35 cores | ≈ 4.4 cores |
+The earlier table mixed observations from different builds, including a
+7.7-second pod-creation claim without a corresponding paired raw report.
+It has been removed. The final pair is `up-final1` / `ya-final1` on
+2026-11-01, runtime `9d633a5`: every request succeeded, 30,001 nodes became
+Ready and 10,000 pods became Running on both sides. Pod creation took
+14.807 s upstream / 27.904 s Яnetes; the complete path to Running took
+266.351 s / 100.282 s. The full table includes the slower first protobuf
+request and lease-age p99, response sizes and both CPU/memory layers.
+See [the structured report](benchmark-2026-11-01.json). Synthetic objects
+from these two runs were removed with name/time/owner checks and UID
+preconditions; original namespaces and applications were retained. All
+five services and the six demonstration namespace policies were restored.
 
 ## 7. Lessons that cost time
 
@@ -287,23 +341,26 @@ volume), same KWOK, 30 001 nodes:
 - `kubectl auth can-i --as` needs impersonation support or it silently
   answers for the caller.
 
-## 8. What is next, in order
+## 8. Completed delivery and further work
 
-1. **Re-measure** with `hack/bench/run.sh` against both servers (§6); the
-   upstream side is still installed on yx-bench, etcd pod still running.
-2. **Scale**: give yx-1 16–32 vCPU (tenant quota is 100 CPU), aim at
-   100 000+ KWOK nodes. Watch memory of the watch cache and the encoded
-   cache, nanny CPU (node lifecycle took 1.7 cores at 30k nodes).
-3. `managedFields` (server-side apply field ownership) — absent today.
-4. The source rename and both READMEs are done (`ec310d0`); the running
-   stand still uses the legacy paths (§3). Review the README, then
-   publish `github.com/tym83/yanetes`. Show the README to the owner before
-   publishing. Until then the code lives in the private repository
-   `github.com/tym83/yanetes`, branch `feat/skeleton`.
-5. Satire overlays from `docs/design.ru.md` (selectively; not the "Plus"
-   subscription — dropped by the owner).
-6. Article (Russian) for Habr with the numbers.
-7. Porto via portoshim (risky: pinned to k8s 1.26 libraries).
+All accepted namespace services are implemented, including Plus benefits.
+Only the eight-screen cancellation flow was excluded; `ya plus off` is
+immediate. See [SERVICES.md](SERVICES.md), [ROADMAP.md](ROADMAP.md) and the
+validation records above. The final article, live captures, raw measurement
+reports and evidence archive are saved directly in the owner's `~/Downloads`.
+
+Further engineering work is separate from this delivery:
+
+1. Field ownership and `managedFields`, client x509/CSR bootstrap, missing
+   controllers and broader generated validation.
+2. Failure/recovery experiments and multi-instance control-plane/storage setups.
+3. Scale to 100,000+ KWOK nodes with more CPU; inspect both object caches and
+   node-controller cost rather than extrapolating this 4-vCPU result.
+4. CI, a separate etcd_proxy comparison, and Porto through portoshim (whose
+   Kubernetes-library version needs investigation).
+5. Review the final README with the owner before publication or changing
+   repository visibility. Source is on `feat/skeleton`; deployment still uses
+   the legacy paths in §3. Article preparation does not publish it.
 
 ## 9. Rules of the house
 
