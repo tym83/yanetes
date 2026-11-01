@@ -67,6 +67,7 @@ namespace {
 // continue token can get: one to two rounds.
 constexpr auto kCompactEvery = std::chrono::seconds(150);
 constexpr std::uint64_t kCompactBatch = 1000;
+constexpr auto kCleanupBudget = std::chrono::seconds(30);
 
 // `resource` is a keyword in YQL, so the column is `res`.
 const Query kSchema{R"(
@@ -263,10 +264,15 @@ Store::Store(const userver::components::ComponentConfig& config, const userver::
                     }
                 }
                 // A range DELETE can exceed YDB's transaction memory limit
-                // after a load test. Delete only a bounded set of keys at once.
+                // after a load test. Bound both the transaction size and the
+                // time spent reclaiming rows, so the next expiry is not delayed
+                // by millions of old events. A later round resumes the cleanup.
+                const auto cleanup_until = std::chrono::steady_clock::now() + kCleanupBudget;
                 for (const auto& [key, rv] : compacted) {
+                    if (std::chrono::steady_clock::now() >= cleanup_until) break;
                     try {
-                        while (!userver::engine::current_task::ShouldCancel()) {
+                        while (!userver::engine::current_task::ShouldCancel() &&
+                               std::chrono::steady_clock::now() < cleanup_until) {
                             auto deleted = table_->ExecuteQuery(
                                 settings, kDeleteCompactedEvents, "$resource", ydb::Utf8{key}, "$rv", rv,
                                 "$limit", kCompactBatch
