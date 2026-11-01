@@ -31,21 +31,48 @@ import (
 	"reflect"
 	"sort"
 	"strings"
+	"unicode"
 )
 
 var scalar = map[string]bool{"string": true, "int32": true, "int64": true, "bool": true, "float64": true, "uint32": true, "uint64": true}
 
-func protoName(tag *ast.BasicLit) string {
-	if tag == nil {
+func protoName(field *ast.Field) string {
+	if field.Tag == nil {
 		return ""
 	}
-	st := reflect.StructTag(strings.Trim(tag.Value, "`"))
-	for _, p := range strings.Split(st.Get("protobuf"), ",") {
+	st := reflect.StructTag(strings.Trim(field.Tag.Value, "`"))
+	proto := st.Get("protobuf")
+	if proto == "" || proto == "-" {
+		return ""
+	}
+	for _, p := range strings.Split(proto, ",") {
 		if strings.HasPrefix(p, "name=") {
 			return strings.TrimPrefix(p, "name=")
 		}
 	}
-	return ""
+	// Some embedded fields, such as EphemeralContainerCommon, have a wire
+	// number but no name in the tag. The schema uses the Go name in lower camel case.
+	name := ""
+	if len(field.Names) != 0 {
+		name = field.Names[0].Name
+	} else {
+		typ := field.Type
+		if star, ok := typ.(*ast.StarExpr); ok {
+			typ = star.X
+		}
+		switch t := typ.(type) {
+		case *ast.Ident:
+			name = t.Name
+		case *ast.SelectorExpr:
+			name = t.Sel.Name
+		}
+	}
+	if name == "" {
+		return ""
+	}
+	runes := []rune(name)
+	runes[0] = unicode.ToLower(runes[0])
+	return string(runes)
 }
 
 func main() {
@@ -75,7 +102,7 @@ func main() {
 					return true
 				}
 				for _, field := range st.Fields.List {
-					name := protoName(field.Tag)
+					name := protoName(field)
 					if name == "" {
 						continue
 					}

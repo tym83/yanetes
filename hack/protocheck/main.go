@@ -14,6 +14,8 @@ import (
 	"strings"
 	"time"
 
+	authenticationv1 "k8s.io/api/authentication/v1"
+	authorizationv1 "k8s.io/api/authorization/v1"
 	corev1 "k8s.io/api/core/v1"
 	apiequality "k8s.io/apimachinery/pkg/api/equality"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -112,7 +114,15 @@ func main() {
 	}
 	// A protobuf watch sees a change made through JSON, decoded the same.
 	ns := fmt.Sprintf("protocheck-%d", time.Now().Unix())
-	_, _ = j.CoreV1().Namespaces().Create(ctx, &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: ns}}, metav1.CreateOptions{})
+	if _, err := j.CoreV1().Namespaces().Create(ctx, &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: ns}}, metav1.CreateOptions{}); err != nil {
+		panic(err)
+	}
+	// Live lists may contain none of these shapes. Keep fixtures unscheduled
+	// so their spec is stable while checking both wire directions.
+	if err := fixtures(ctx, j, p, ns, same); err != nil {
+		bad++
+		fmt.Printf("ERR fixtures: %v\n", err)
+	}
 	// Only ours: the namespace gets its kube-root-ca.crt meanwhile.
 	w, err := p.CoreV1().ConfigMaps(ns).Watch(ctx, metav1.ListOptions{LabelSelector: "a=b"})
 	if err != nil {
@@ -145,6 +155,83 @@ func main() {
 	if bad > 0 {
 		os.Exit(1)
 	}
+}
+
+func fixtures(ctx context.Context, j, p kubernetes.Interface, ns string, same func(string, any, any)) error {
+	pod, err := j.CoreV1().Pods(ns).Create(ctx, &corev1.Pod{
+		ObjectMeta: metav1.ObjectMeta{Name: "ephemeral"},
+		Spec: corev1.PodSpec{
+			NodeName:   "protocheck-unassigned",
+			Containers: []corev1.Container{{Name: "main", Image: "registry.k8s.io/pause:3.10.2"}},
+		},
+	}, metav1.CreateOptions{})
+	if err != nil {
+		return err
+	}
+	defer func() {
+		zero := int64(0)
+		_ = j.CoreV1().Pods(ns).Delete(ctx, pod.Name, metav1.DeleteOptions{GracePeriodSeconds: &zero})
+	}()
+	pod.Spec.EphemeralContainers = []corev1.EphemeralContainer{{
+		EphemeralContainerCommon: corev1.EphemeralContainerCommon{
+			Name: "debugger", Image: "registry.k8s.io/pause:3.10.2", Command: []string{"/pause"},
+		},
+		TargetContainerName: "main",
+	}}
+	pod, err = j.CoreV1().Pods(ns).UpdateEphemeralContainers(ctx, pod.Name, pod, metav1.UpdateOptions{})
+	if err != nil {
+		return err
+	}
+	read, err := p.CoreV1().Pods(ns).Get(ctx, pod.Name, metav1.GetOptions{})
+	if err != nil {
+		return err
+	}
+	same("ephemeral containers response", pod.Spec, read.Spec)
+	_, err = p.CoreV1().Pods(ns).UpdateEphemeralContainers(ctx, pod.Name, pod, metav1.UpdateOptions{})
+	if err != nil {
+		return err
+	}
+	written, err := j.CoreV1().Pods(ns).Get(ctx, pod.Name, metav1.GetOptions{})
+	if err != nil {
+		return err
+	}
+	same("ephemeral containers request", pod.Spec, written.Spec)
+
+	_, err = j.CoreV1().ServiceAccounts(ns).Create(ctx, &corev1.ServiceAccount{ObjectMeta: metav1.ObjectMeta{Name: "review"}}, metav1.CreateOptions{})
+	if err != nil {
+		return err
+	}
+	token, err := j.CoreV1().ServiceAccounts(ns).CreateToken(ctx, "review", &authenticationv1.TokenRequest{}, metav1.CreateOptions{})
+	if err != nil {
+		return err
+	}
+	review := &authenticationv1.TokenReview{Spec: authenticationv1.TokenReviewSpec{Token: token.Status.Token}}
+	a, err := j.AuthenticationV1().TokenReviews().Create(ctx, review, metav1.CreateOptions{})
+	if err != nil {
+		return err
+	}
+	b, err := p.AuthenticationV1().TokenReviews().Create(ctx, review, metav1.CreateOptions{})
+	if err != nil {
+		return err
+	}
+	if !a.Status.Authenticated || len(a.Status.User.Extra["authentication.kubernetes.io/credential-id"]) != 1 {
+		return fmt.Errorf("service account review has no authenticated credential ID")
+	}
+	// Compare only status so a mismatch never prints the bearer token.
+	same("token review extra values", a.Status, b.Status)
+	access := &authorizationv1.SubjectAccessReview{Spec: authorizationv1.SubjectAccessReviewSpec{
+		User: "protocheck", Extra: map[string]authorizationv1.ExtraValue{"example.org/scopes": {"one", "two"}},
+		ResourceAttributes: &authorizationv1.ResourceAttributes{Namespace: ns, Verb: "get", Resource: "configmaps"},
+	}}
+	answer := &authorizationv1.SubjectAccessReview{}
+	err = p.AuthorizationV1().RESTClient().Post().Resource("subjectaccessreviews").
+		SetHeader("Accept", "application/json").Body(access).Do(ctx).Into(answer)
+	if err != nil {
+		return err
+	}
+	same("access review extra values", access.Spec, answer.Spec)
+	fmt.Println("checked protobuf fixtures")
+	return nil
 }
 
 // firstDifference shows where the two decodings part, as indented JSON.

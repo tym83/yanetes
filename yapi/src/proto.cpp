@@ -143,6 +143,14 @@ json::Value Convert(const pb::Message& m) {
         const auto* raw = field("raw") ? field("raw") : field("Raw");
         return raw ? RawJson(r->GetString(m, raw)) : json::Value();
     }
+    // Go's ExtraValue is a string slice wrapped in a message on the wire.
+    if ((name.starts_with("k8s.io.api.authentication.") || name.starts_with("k8s.io.api.authorization.")) &&
+        name.ends_with(".ExtraValue")) {
+        json::ValueBuilder out(json::Type::kArray);
+        const auto* items = field("items");
+        for (int i = 0; i < r->FieldSize(m, items); ++i) out.PushBack(r->GetRepeatedString(m, items, i));
+        return out.ExtractValue();
+    }
     // The schema unions of apiextensions are one JSON value each: a schema
     // or a list of them, a schema or a bool, a schema or a list of names.
     static const std::string kExt = "k8s.io.apiextensions_apiserver.pkg.apis.apiextensions.";
@@ -291,6 +299,13 @@ bool FillSpecial(pb::Message& m, const json::Value& v) {
     if (name == "k8s.io.apimachinery.pkg.runtime.RawExtension" || name == "k8s.io.apimachinery.pkg.apis.meta.v1.FieldsV1") {
         const auto* raw = field("raw") ? field("raw") : field("Raw");
         if (raw && !v.IsNull()) r->SetString(&m, raw, json::ToString(v));
+        return true;
+    }
+    if ((name.starts_with("k8s.io.api.authentication.") || name.starts_with("k8s.io.api.authorization.")) &&
+        name.ends_with(".ExtraValue")) {
+        if (v.IsArray()) {
+            for (const auto& item : v) r->AddString(&m, field("items"), item.As<std::string>());
+        }
         return true;
     }
     static const std::string kExt = "k8s.io.apiextensions_apiserver.pkg.apis.apiextensions.";
