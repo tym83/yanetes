@@ -61,7 +61,9 @@ nine HTTP requests at 3 requests/s to the first declared container port. All
 recorded requests must succeed within one second, and the report must contain
 at least nine responses. A process exit code alone is insufficient. The Pod
 advances through Algorithms, AdvancedCode, Architecture and TeamMatching;
-`ya team POD TEAM` completes hiring. A failed exercise waits six months before
+`ya team POD TEAM` completes hiring. It assigns the concrete Pod; a replacement
+needs another assignment unless its template already specifies a team.
+A failed exercise waits six months before
 the next attempt. A month is 30 days by default; `--month-seconds=10` makes
 that wait one minute in demonstrations. Section clocks default to ten seconds.
 The first port must serve HTTP. Non-HTTP workloads need a suitable probe or
@@ -159,12 +161,31 @@ runs the benchmark harness with this client's explicit kubeconfig/context.
 `go test -race ./cmd/ya ./pkg/superapp ./pkg/ranking ./pkg/yplanner` checks
 identity/authorization, approvals, forged results, captcha isolation, proxy
 routing, conversion, gates and independent model predictions. The live
-`hack/superapp/check.py` phases are `search`, `controls`, `reorg`, `extras` and
-`combined`. They require fresh tags, preserve raw evidence, and retain their
+`hack/superapp/check.py` phases are `search`, `controls`, `reorg`, `extras`,
+`plus` and `combined`. They require fresh tags, preserve raw evidence, and retain their
 namespaces for inspection. The reorganization phase targets the explicitly
 selected second cluster. The workshop scenario enrolls worker `yx-3`.
 
-These services are experimental and opt-in. No Plus cancellation workflow is
-implemented. A complete conformance run validates ordinary namespaces with the
+These services are experimental and opt-in. The eight-screen retention flow is
+excluded; `ya plus off` is immediate. A complete conformance run validates ordinary namespaces with the
 webhooks installed; live feature checks validate the deliberately different
 behavior of opted-in namespaces. Neither replaces the other.
+
+## Live media
+
+`hack/superapp/capture.py` saves unmodified command output and complete argv
+provenance; `render.py` renders those transcripts as PNGs with Chrome.
+`record.py` runs scripted live terminal demonstrations for `hiring`, `search`
+and `plus`. Connection flags are omitted in the visible labels and retained
+in its JSON provenance. Every response comes from the running cluster.
+
+Run recordings after benchmarks. Prepare the fresh hiring/Plus namespaces
+with `record.py --prepare`; the search recording uses the retained search
+scenario. Both modes require explicit workshop kubeconfig, context, namespace,
+clip, target namespace and output path. Preparation refuses an existing
+namespace. Record the normal invocation with `asciinema record --headless
+--output-format asciicast-v2 --window-size 120x36 --return --command 'COMMAND'
+FILE.cast`. `bash hack/superapp/render-recording.sh FILE.cast` produces GIF
+and MP4 versions with idle gaps capped at two seconds. The original cast
+retains actual command timing. The hiring demonstration uses one-second
+pauses between stages and the real Tank exercise.

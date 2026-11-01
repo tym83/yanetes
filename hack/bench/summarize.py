@@ -33,6 +33,7 @@ def counters(path, begin, end):
         assert last["cpu_usec"] >= first["cpu_usec"], "process restarted during measurement"
         result[name] = {
             "samples": len(rows), "sampled_seconds": seconds,
+            "cpu_seconds": (last["cpu_usec"] - first["cpu_usec"]) / 1e6,
             "average_cpu_cores": (last["cpu_usec"] - first["cpu_usec"]) / seconds / 1e6,
             "maximum_memory_mib": max(r["memory_bytes"] for r in rows) / 2**20,
             "median_memory_mib": statistics.median(r["memory_bytes"] for r in rows) / 2**20,
@@ -45,6 +46,7 @@ def counters(path, begin, end):
             buckets.setdefault(row["at"], {})[row["name"]] = row["memory_bytes"]
     complete = [sum(v.values()) / 2**20 for v in buckets.values() if len(v) == len(groups)]
     return {"components": result,
+            "total_cpu_seconds": sum(v["cpu_seconds"] for v in result.values()),
             "total_average_cpu_cores": sum(v["average_cpu_cores"] for v in result.values()),
             "maximum_combined_memory_mib": max(complete),
             "median_combined_memory_mib": statistics.median(complete)}
@@ -107,6 +109,7 @@ for fmt in ("json", "protobuf"):
 row("Create pods", "s", lambda r: r["create-pods"]["seconds"])
 row("All pods Running from creation start", "s", lambda r: r["running"]["seconds"])
 for src in ("control-plane", "storage"):
+    row(src + " CPU time, whole run", "CPU-s", lambda r, s=src: r[s]["total_cpu_seconds"])
     row(src + " mean CPU, whole run", "cores", lambda r, s=src: r[s]["total_average_cpu_cores"])
     row(src + " maximum sampled memory", "MiB", lambda r, s=src: r[s]["maximum_combined_memory_mib"])
     row(src + " settled mean CPU", "cores", lambda r, s=src: r[s + "-settled"]["total_average_cpu_cores"])

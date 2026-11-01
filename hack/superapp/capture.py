@@ -36,7 +36,7 @@ if a.plus_namespace:
     captures["yanetes-plus"] = [
         ("ya plus balance", y + ["-n", a.plus_namespace, "plus", "balance"]),
         ("kubectl get pods -o custom-columns=NAME,CLASS,PRIORITY", k + ["-n", a.plus_namespace, "get", "pods", "-o", "custom-columns=NAME:.metadata.name,CLASS:.spec.priorityClassName,PRIORITY:.spec.priority"]),
-        ("kubectl get resourcequota yanetes-demand", k + ["-n", a.plus_namespace, "get", "resourcequota", "yanetes-demand"]),
+        ("kubectl get resourcequota yanetes-demand -o custom-columns=NAME,CPU", k + ["-n", a.plus_namespace, "get", "resourcequota", "yanetes-demand", "-o", "custom-columns=NAME:.metadata.name,CPU:.spec.hard.requests\\.cpu"]),
     ]
 provenance = []
 for name, commands in captures.items():
