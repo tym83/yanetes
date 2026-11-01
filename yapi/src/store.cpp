@@ -66,6 +66,7 @@ namespace {
 // How often the event log is compacted, and so how old a watch or a
 // continue token can get: one to two rounds.
 constexpr auto kCompactEvery = std::chrono::seconds(150);
+constexpr std::uint64_t kCompactBatch = 1000;
 
 // `resource` is a keyword in YQL, so the column is `res`.
 const Query kSchema{R"(
@@ -174,11 +175,19 @@ SELECT res, rv FROM revisions;
 const Query kCompact{
     R"(
 DECLARE $resource AS Utf8; DECLARE $rv AS Uint64;
-DELETE FROM events WHERE res = $resource AND rv <= $rv;
 UPSERT INTO compactions (res, rv) VALUES ($resource, $rv);
-UPDATE revisions SET rv = rv + 1 WHERE res = $resource AND rv = $rv;
+UPDATE revisions SET rv = rv + 1ul WHERE res = $resource AND rv = $rv;
 )",
     Query::Name{"compact"}};
+
+const Query kDeleteCompactedEvents{
+    R"(
+DECLARE $resource AS Utf8; DECLARE $rv AS Uint64; DECLARE $limit AS Uint64;
+$batch = SELECT res, rv FROM events WHERE res = $resource AND rv <= $rv ORDER BY rv LIMIT $limit;
+SELECT COUNT(*) AS n FROM $batch;
+DELETE FROM events ON SELECT res, rv FROM $batch;
+)",
+    Query::Name{"delete-compacted-events"}};
 
 const Query kCountAll{
     R"(
@@ -237,8 +246,38 @@ Store::Store(const userver::components::ComponentConfig& config, const userver::
                     now[row.Get<std::optional<ydb::Utf8>>("res").value_or(ydb::Utf8{}).GetUnderlying()] =
                         row.Get<std::optional<std::uint64_t>>("rv").value_or(0);
                 }
+                // Expire every resource before reclaiming the rows. A large
+                // event backlog must not hold up other resources' compaction,
+                // and readers must reject old revisions before rows disappear.
+                std::map<std::string, std::uint64_t> compacted;
+                ydb::OperationSettings settings;
+                settings.client_timeout_ms = std::chrono::seconds(30);
                 for (const auto& [key, rv] : previous) {
-                    if (rv > 0) table_->ExecuteQuery(kCompact, "$resource", ydb::Utf8{key}, "$rv", rv);
+                    if (userver::engine::current_task::ShouldCancel()) return;
+                    if (rv == 0) continue;
+                    try {
+                        table_->ExecuteQuery(settings, kCompact, "$resource", ydb::Utf8{key}, "$rv", rv);
+                        compacted[key] = rv;
+                    } catch (const std::exception& e) {
+                        LOG_WARNING() << "compaction of " << key << ": " << e.what();
+                    }
+                }
+                // A range DELETE can exceed YDB's transaction memory limit
+                // after a load test. Delete only a bounded set of keys at once.
+                for (const auto& [key, rv] : compacted) {
+                    try {
+                        while (!userver::engine::current_task::ShouldCancel()) {
+                            auto deleted = table_->ExecuteQuery(
+                                settings, kDeleteCompactedEvents, "$resource", ydb::Utf8{key}, "$rv", rv,
+                                "$limit", kCompactBatch
+                            );
+                            std::uint64_t count = 0;
+                            for (auto row : deleted.GetSingleCursor()) count = row.Get<std::uint64_t>("n");
+                            if (count < kCompactBatch) break;
+                        }
+                    } catch (const std::exception& e) {
+                        LOG_WARNING() << "event cleanup of " << key << ": " << e.what();
+                    }
                 }
                 previous = std::move(now);
             } catch (const std::exception& e) {
