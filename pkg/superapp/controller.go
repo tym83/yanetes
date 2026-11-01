@@ -77,8 +77,20 @@ func (s *Server) reconcileNamespace(ctx context.Context, ns string) error {
 			}
 		}
 	}
-	if p.Taxi {
+	if p.Plus {
+		if err := s.creditPlus(ctx, ns, pods.Items); err != nil {
+			return err
+		}
+	}
+	if p.Taxi || p.Plus {
 		multiplier, traffic := Demand(pending, len(pods.Items))
+		if !p.Taxi {
+			multiplier = 1
+		}
+		baseCPU, err := s.plusCPU(ctx, ns, p)
+		if err != nil {
+			return err
+		}
 		return retry.RetryOnConflict(retry.DefaultBackoff, func() error {
 			quotas := s.Client.CoreV1().ResourceQuotas(ns)
 			q, err := quotas.Get(ctx, "yanetes-demand", metav1.GetOptions{})
@@ -91,7 +103,7 @@ func (s *Server) reconcileNamespace(ctx context.Context, ns string) error {
 			if !fresh && q.Labels[Domain+"/owned"] != "true" {
 				return fmt.Errorf("quota yanetes-demand belongs to another owner")
 			}
-			hard := corev1.ResourceList{corev1.ResourceRequestsCPU: EffectiveCPU(p.BaseCPU, multiplier), corev1.ResourcePods: *resource.NewQuantity(p.BasePods, resource.DecimalSI)}
+			hard := corev1.ResourceList{corev1.ResourceRequestsCPU: EffectiveCPU(baseCPU, multiplier), corev1.ResourcePods: *resource.NewQuantity(p.BasePods, resource.DecimalSI)}
 			annotations := map[string]string{Domain + "/demand": fmt.Sprintf("%.2f", multiplier), Domain + "/traffic": fmt.Sprint(traffic)}
 			if reflect.DeepEqual(q.Spec.Hard, hard) && reflect.DeepEqual(q.Annotations, annotations) {
 				return nil
@@ -104,6 +116,16 @@ func (s *Server) reconcileNamespace(ctx context.Context, ns string) error {
 			}
 			return err
 		})
+	}
+	quota, err := s.Client.CoreV1().ResourceQuotas(ns).Get(ctx, "yanetes-demand", metav1.GetOptions{})
+	if apierrors.IsNotFound(err) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if quota.Labels[Domain+"/owned"] == "true" {
+		return s.Client.CoreV1().ResourceQuotas(ns).Delete(ctx, quota.Name, metav1.DeleteOptions{Preconditions: &metav1.Preconditions{UID: &quota.UID, ResourceVersion: &quota.ResourceVersion}})
 	}
 	return nil
 }

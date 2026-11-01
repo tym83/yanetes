@@ -120,6 +120,10 @@ func (a *app) run(args []string) error {
 		return nil
 	case "captcha":
 		return a.captcha(args[1:])
+	case "plus":
+		return a.plus(args[1:])
+	case "logs":
+		return a.logs(args[1:])
 	case "approve":
 		return a.approve(args[1:])
 	case "apply":

@@ -35,6 +35,7 @@ type Policy struct {
 	Tracker              bool    `json:"tracker"`
 	Captcha              bool    `json:"captcha"`
 	Museum               bool    `json:"museum"`
+	Plus                 bool    `json:"plus"`
 	Owner                string  `json:"owner"`
 	StageSeconds         float64 `json:"stageSeconds"`
 	MonthSeconds         float64 `json:"monthSeconds"`

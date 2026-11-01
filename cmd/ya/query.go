@@ -80,6 +80,7 @@ func (a *app) status() error {
 		return err
 	}
 	fmt.Printf("Namespace: %s\nServices enabled: %t\nTraffic: %d/10\nDemand: x%.2f\nCPU within budget: %s\nOwner: %s\n", result.Namespace, result.Enabled, result.Traffic, result.Demand, result.CPU, result.Policy.Owner)
+	fmt.Printf("Plus: %t\n", result.Policy.Plus)
 	w := tabwriter.NewWriter(os.Stdout, 0, 4, 2, ' ', 0)
 	fmt.Fprintln(w, "POD\tPHASE\tINTERVIEW\tTEAM\tDELIVERY")
 	for _, pod := range result.Pods {

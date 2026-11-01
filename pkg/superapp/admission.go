@@ -46,6 +46,9 @@ func (s *Server) Admission(ctx context.Context, req *admissionv1.AdmissionReques
 		return denied(400, err.Error())
 	}
 	meta := object.Metadata
+	if req.Resource.Group == "" && req.Resource.Resource == "configmaps" && meta.Name == PlusLedgerName {
+		return denied(403, "Plus: only the accounting controller can change the points ledger")
+	}
 	// Namespace bootstrap must finish before applications can be admitted. In
 	// particular, the default account and root CA cannot wait for their own ticket.
 	if req.Resource.Group == "" && ((req.Resource.Resource == "serviceaccounts" && meta.Name == "default") || (req.Resource.Resource == "configmaps" && meta.Name == "kube-root-ca.crt")) {
@@ -163,6 +166,9 @@ func (s *Server) mutate(req *admissionv1.AdmissionRequest, p Policy, raw []byte)
 		for _, finding := range SearchFindings(&pod, 1, 0) {
 			response.Warnings = append(response.Warnings, finding.Filter+": "+finding.Reason)
 		}
+	}
+	if p.Plus {
+		patches = append(patches, patchOperation{"add", "/spec/priorityClassName", "ya-plus"}, patchOperation{"add", "/spec/priority", int32(3000)})
 	}
 	if len(annotations) > 0 {
 		patches = append(patches, patchOperation{"add", "/metadata/annotations", annotations})

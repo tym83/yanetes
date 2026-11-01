@@ -67,7 +67,7 @@ func (a *app) install(args []string) error {
 		object("rbac.authorization.k8s.io/v1", "ClusterRole", "yanetes-superapp", "", map[string]any{"rules": []any{
 			map[string]any{"apiGroups": []string{""}, "resources": []string{"namespaces", "nodes", "pods", "pods/status", "services", "configmaps", "resourcequotas"}, "verbs": []string{"get", "list", "watch", "create", "update", "patch"}},
 			map[string]any{"apiGroups": []string{""}, "resources": []string{"pods/binding", "events"}, "verbs": []string{"create", "patch", "update"}},
-			map[string]any{"apiGroups": []string{""}, "resources": []string{"pods"}, "verbs": []string{"delete"}},
+			map[string]any{"apiGroups": []string{""}, "resources": []string{"pods", "resourcequotas"}, "verbs": []string{"delete"}},
 			map[string]any{"apiGroups": []string{"authentication.k8s.io"}, "resources": []string{"tokenreviews"}, "verbs": []string{"create"}},
 			map[string]any{"apiGroups": []string{"authorization.k8s.io"}, "resources": []string{"subjectaccessreviews"}, "verbs": []string{"create"}},
 		}}),
@@ -79,6 +79,7 @@ func (a *app) install(args []string) error {
 		object("v1", "Endpoints", "superapp", ns, map[string]any{"subsets": []any{map[string]any{"addresses": []any{map[string]string{"ip": *ip}}, "ports": []any{map[string]any{"name": "https", "port": *port}}}}}),
 		object("scheduling.k8s.io/v1", "PriorityClass", "ya-economy", "", map[string]any{"value": 1000, "globalDefault": false, "description": "Economy placement"}),
 		object("scheduling.k8s.io/v1", "PriorityClass", "ya-comfort-plus", "", map[string]any{"value": 2000, "globalDefault": false, "description": "Comfort+ placement"}),
+		object("scheduling.k8s.io/v1", "PriorityClass", "ya-plus", "", map[string]any{"value": 3000, "globalDefault": false, "description": "Plus subscriber placement"}),
 	); err != nil {
 		return err
 	}

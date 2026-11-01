@@ -104,6 +104,19 @@ time and reports delivery or a missed deadline (15 minutes by default).
 OCI image volumes to warm the eligible workers' caches without running the
 downloaded images.
 
+**Plus.** `ya plus on` opts an enabled namespace into the subscription;
+`ya plus off` disables it immediately. New pods receive PriorityClass `ya-plus`
+with priority 3000; existing pod priorities are immutable. Each unique ready
+Pod UID earns one point, including pods already ready when subscribing.
+`ya plus balance` displays the account. `ya plus redeem --request-id RECEIPT 1`
+exchanges a point for 100m of the base CPU budget, before demand pricing.
+Repeating an ID and amount does not spend again. Redemption requires the owner
+and an active subscription. Only the controller can change `yanetes-plus-ledger`.
+The ledger survives disabling and process restarts; the CPU bonus only applies
+while subscribed. Its capacity is 4096 unique pods. Plus is not enabled by default.
+`ya logs POD` prints an advertisement to stderr for non-subscribers in enabled
+namespaces, preserving application stdout. Ordinary `kubectl logs` is direct.
+
 **Tracker, captcha and the museum.** Changes require a `QUEUE-123` ticket and
 an entry approved by the policy owner. `ya apply -f FILE --ticket QUEUE-123`
 stamps workload templates too. `ya helm --ticket QUEUE-123 install ...` uses a

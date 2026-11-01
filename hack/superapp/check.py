@@ -19,7 +19,7 @@ parser.add_argument("--context", required=True)
 parser.add_argument("--endpoint", required=True)
 parser.add_argument("--tag", required=True)
 parser.add_argument("--output", required=True)
-parser.add_argument("--phase", choices=["all", "search", "controls", "reorg", "extras", "combined"], default="all")
+parser.add_argument("--phase", choices=["all", "search", "controls", "reorg", "extras", "combined", "plus"], default="all")
 parser.add_argument("--to-kubeconfig", default="/work/bench/admin.conf")
 parser.add_argument("--to-context", default="c")
 args = parser.parse_args()
@@ -344,7 +344,7 @@ try:
         assert saved["data"]["cities"].endswith("Снежинск\nКалининград")
         passed("NIH counts actual sources and release cities enforce their sequence", saved["data"])
     if args.phase in ("all", "combined"):
-        ns = fresh("full", "hiring,search,taxi,lavka,tracker,captcha", "--stage-seconds=1", "--month-seconds=10")
+        ns = fresh("full", "hiring,search,taxi,lavka,tracker,captcha,plus", "--stage-seconds=1", "--month-seconds=10")
         ya(ns, "approve", "DEPLOY-1922")
         ya(ns, "helm", "--ticket=DEPLOY-1922", "install", "workshop", "/work/src/hack/superapp/chart")
         def chart_pod():
@@ -359,11 +359,52 @@ try:
         wait("complete chart is ready with every service enabled", lambda: ready(ns, candidate["metadata"]["name"]))
         elements = wait("Elements also pass hiring and quota admission", lambda: (d if d.get("status", {}).get("availableReplicas", 0) == 1 else None) if (d := get(ns, "deployment", "yanetes-elements")) else None)
         code, status, _ = http("/api/status", ns)
-        assert code == 200 and all(status["policy"][f] for f in ("hiring", "search", "taxi", "lavka", "tracker", "captcha")), status
+        assert code == 200 and all(status["policy"][f] for f in ("hiring", "search", "taxi", "lavka", "tracker", "captcha", "plus")), status
         save("combined-services", status)
         ya(ns, "status")
         ya(ns, "get", "pods")
         passed("Helm and Elements operate with every namespace service enabled", "combined-services.json")
+    if args.phase in ("all", "plus"):
+        ns = fresh("plus", "taxi,lavka")
+        create(ns, pod("economy"))
+        original = wait("economy is ready", lambda: ready(ns, "economy"))
+        assert original["spec"]["priority"] == 1000, original
+        assert "Advertisement:" in ya(ns, "logs", "economy", "--tail=1").stdout
+        ya(ns, "plus", "on")
+        create(ns, pod("subscriber"))
+        subscriber = wait("subscriber is ready", lambda: ready(ns, "subscriber"))
+        assert subscriber["spec"]["priorityClassName"] == "ya-plus" and subscriber["spec"]["priority"] == 3000
+        assert "Advertisement:" not in ya(ns, "logs", "subscriber", "--tail=1").stdout
+        def account():
+            code, value, _ = http("/api/plus", ns)
+            assert code == 200, value
+            return value
+        wait("two unique ready pods earn two points", lambda: (v if v["earned"] == 2 else None) if (v := account()) else None)
+        ya(ns, "plus", "redeem", "--request-id", "live-receipt", "1")
+        ya(ns, "plus", "redeem", "--request-id", "live-receipt", "1")
+        value = account()
+        assert value["earned"] == 2 and value["spent"] == 1 and value["balance"] == 1 and value["cpuBonusMilli"] == 100
+        quota = wait("cashback increases the enforced CPU budget", lambda: (q if q.get("spec", {}).get("hard", {}).get("requests.cpu") == "4100m" else None) if (q := get(ns, "quota", "yanetes-demand")) else None)
+        save("plus-priority", subscriber)
+        save("plus-quota", quota)
+        save("plus-account", value)
+        passed("Plus priority, ad-free logs and idempotent cashback affect live objects", value)
+        code, _, _ = http("/api/plus", ns, {"id": "overspend", "points": 100})
+        assert code == 409
+        ledger = get(ns, "configmap", "yanetes-plus-ledger")
+        ledger["data"]["ledger.json"] = '{"credited":{"forged":true},"redemptions":{}}'
+        denied = k(ns, "replace", "-f", "-", data=json.dumps(ledger), ok=False)
+        assert denied.returncode and "accounting controller" in denied.stdout
+        ya(ns, "plus", "off")
+        value = account()
+        assert not value["active"] and value["balance"] == 1 and value["cpuBonusMilli"] == 0
+        wait("ordinary budget restored", lambda: get(ns, "quota", "yanetes-demand")["spec"]["hard"]["requests.cpu"] == "4")
+        assert "Advertisement:" in ya(ns, "logs", "economy", "--tail=1").stdout
+        passed("Plus refuses ledger forgery and overspending; a single off preserves points", value)
+        ya(ns, "plus", "on")
+        time.sleep(4)
+        assert account()["earned"] == 2
+        passed("repeated reconciliation does not award existing pods again", account())
     save("exit", {"code": 0, "namespacesRetained": True})
 except BaseException as error:
     save("exit", {"code": 1, "error": str(error), "namespacesRetained": True})

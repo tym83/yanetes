@@ -16,6 +16,7 @@ controller actions or client output, with a live example for each feature.
 
 | Area | Required behaviour | Status |
 |---|---|---|
+| Plus | Subscriber priority, persistent cashback points, redemption into quota, advertisements in client logs for non-subscribers; immediate off | Implemented; final live checks pending |
 | Hiring | Interview stages, readiness gates, a real Tank exercise, team matching, rejection and a scaled six-month retry period | Implemented; live checks passed |
 | Search | CatBoost ranking; Minusinsk, Baden-Baden and AGS; Webmaster explanations signed by Platon Shchukin | Implemented; live checks passed |
 | Search UI | Sponsored results and a special result above ordinary pods | Implemented; live checks passed |
@@ -73,8 +74,8 @@ Final user-facing article and screenshots go directly into `~/Downloads`.
   from the first plan are not implemented. Nodes use provisioned static tokens.
 - The controller list does not include every kube-controller-manager controller
   (for example HPA, persistent-volume binding and certificate signing).
-- The current scheduler uses filters, sampling and least-allocated scoring;
-  CatBoost and the ranking profile are additions, not existing functionality.
+- The standard scheduler uses filters, sampling and least-allocated scoring;
+  the optional `yanetes-1922` profile uses the implemented CatBoost model.
 - The saved paired performance report predates admission/protobuf fixes. Its
   pod-creation result is 30.4 s; the 7.7 s result in the handoff is a later claim
   without a matching raw report found in the inspected benchmark directories.

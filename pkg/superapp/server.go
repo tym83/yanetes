@@ -72,6 +72,13 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/search", s.authorized("list", "pods", s.searchHTTP))
 	mux.HandleFunc("/api/captcha", s.authorized("create", "pods", s.captchaHTTP))
 	mux.HandleFunc("/api/proxy/", s.authorized("get", "services/proxy", s.proxyHTTP))
+	mux.HandleFunc("/api/plus", func(w http.ResponseWriter, r *http.Request) {
+		verb := "get"
+		if r.Method == http.MethodPost {
+			verb = "update"
+		}
+		s.authorized(verb, "configmaps", s.plusHTTP)(w, r)
+	})
 	return mux
 }
 
@@ -200,7 +207,15 @@ func (s *Server) statusHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	multiplier, traffic := Demand(pending, len(rows))
-	cpu := EffectiveCPU(p.BaseCPU, multiplier)
+	if !p.Taxi {
+		multiplier = 1
+	}
+	baseCPU, err := s.plusCPU(r.Context(), ns, p)
+	if err != nil {
+		http.Error(w, err.Error(), 503)
+		return
+	}
+	cpu := EffectiveCPU(baseCPU, multiplier)
 	writeJSON(w, 200, map[string]any{"namespace": ns, "enabled": enabled, "policy": p, "pods": rows,
 		"demand": multiplier, "traffic": traffic, "effectiveCPU": cpu.String(), "observedAt": s.Now()})
 }

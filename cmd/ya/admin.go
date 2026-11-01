@@ -80,6 +80,8 @@ func (a *app) policy(action string, args []string) error {
 				p.Tracker = true
 			case "captcha":
 				p.Captcha = true
+			case "plus":
+				p.Plus = true
 			case "", "none":
 			default:
 				return fmt.Errorf("unknown service %s", f)
