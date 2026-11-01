@@ -20,6 +20,7 @@ func main() {
 	kubeconfig := flag.String("kubeconfig", "", "path to a kubeconfig; in-cluster config when empty")
 	name := flag.String("scheduler-name", "default-scheduler", "the schedulerName of the pods this places")
 	qps := flag.Float64("qps", 500, "requests per second to the API")
+	ranking1922 := flag.Bool("ranking-1922", false, "use the optional CatBoost placement profile")
 	flag.Parse()
 
 	config, err := clientcmd.BuildConfigFromFlags("", *kubeconfig)
@@ -39,6 +40,7 @@ func main() {
 
 	factory := informers.NewSharedInformerFactory(client, 0)
 	planner := yplanner.New(client, factory, *name)
+	planner.UseRanking1922(*ranking1922)
 	factory.Start(ctx.Done())
 	factory.WaitForCacheSync(ctx.Done())
 	planner.Run(ctx)

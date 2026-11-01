@@ -1,0 +1,5 @@
+apiVersion: v2
+name: workshop-service
+description: A small HTTP workload for the live distribution checks
+type: application
+version: 0.1.0

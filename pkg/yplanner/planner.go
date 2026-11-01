@@ -31,6 +31,8 @@ import (
 	corev1helpers "k8s.io/component-helpers/scheduling/corev1"
 	"k8s.io/component-helpers/scheduling/corev1/nodeaffinity"
 	"k8s.io/klog/v2"
+
+	"github.com/tym83/yanetes/pkg/ranking"
 )
 
 // Planner places pods whose schedulerName is its own.
@@ -50,9 +52,13 @@ type Planner struct {
 	// Where the next pod starts looking for nodes.
 	nextStart int
 	// Bindings in flight, at most as many as it holds.
-	binding chan struct{}
-	cache   *clusterCache
+	binding     chan struct{}
+	cache       *clusterCache
+	ranking1922 bool
 }
+
+// UseRanking1922 selects the distribution's optional CatBoost profile before Run.
+func (p *Planner) UseRanking1922(enabled bool) { p.ranking1922 = enabled }
 
 type assumedPod struct {
 	pod  *corev1.Pod
@@ -285,6 +291,9 @@ func (p *Planner) schedule(ctx context.Context, key string) error {
 			return
 		}
 		p.recorder.Eventf(pod, corev1.EventTypeNormal, "Scheduled", "Successfully assigned %s/%s to %s", pod.Namespace, pod.Name, node.node.Name)
+		if p.ranking1922 {
+			p.recorder.Eventf(pod, corev1.EventTypeNormal, "YetiRank", "Placement evaluated by CatBoost with %d factors", ranking.FeatureCount)
+		}
 	}()
 	return nil
 }
@@ -482,6 +491,7 @@ func (p *Planner) pick(pod *corev1.Pod, fits []*nodeState) *nodeState {
 	requests := resourcehelper.PodRequests(pod, resourcehelper.PodResourcesOptions{})
 	score := func(s *nodeState) float64 {
 		total := 0.0
+		free := map[corev1.ResourceName]float64{}
 		for _, name := range []corev1.ResourceName{corev1.ResourceCPU, corev1.ResourceMemory} {
 			have, ok := s.node.Status.Allocatable[name]
 			if !ok || have.IsZero() {
@@ -490,7 +500,11 @@ func (p *Planner) pick(pod *corev1.Pod, fits []*nodeState) *nodeState {
 			used := s.requested[name].DeepCopy()
 			want := requests[name]
 			used.Add(want)
-			total += 1 - float64(used.MilliValue())/float64(have.MilliValue())
+			free[name] = 1 - float64(used.MilliValue())/float64(have.MilliValue())
+			total += free[name]
+		}
+		if p.ranking1922 {
+			return ranking.NodeScore(pod, s.node, free[corev1.ResourceCPU], free[corev1.ResourceMemory])
 		}
 		return total
 	}

@@ -15,4 +15,6 @@ D=$(dirname "$0")
   go build -o /work/bin/nanny ./cmd/nanny
   go build -o /work/bin/yplanner ./cmd/yplanner
   go build -o /work/bin/perf ./hack/perf
+  go build -o /work/bin/ya ./cmd/ya
+  go build -o /work/bin/superapp ./cmd/superapp
   echo go ok'
