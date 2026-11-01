@@ -35,11 +35,15 @@ observe() { python3 "$TOOLS/observe.py" --kubeconfig "$CONF" --context "$CONTEXT
 measure() {
   name=$1
   shift
+  mark "$name-start"
   perf -kubeconfig "$CONF" -context "$CONTEXT" -json "$@" > "$DIR/$name.json"
+  mark "$name-end"
   cat "$DIR/$name.json"
 }
 now() { python3 -c 'import time; print(time.time())'; }
+mark() { printf '{"event":"%s","at":%s}\n' "$1" "$(now)" >> "$DIR/timeline.jsonl"; }
 
+mark run-start
 {
   date -u +%FT%TZ
   printf 'tag=%s context=%s namespace=%s nodes=%s pods=%s settle=%s\n' "$TAG" "$CONTEXT" "$NS" "$NODES" "$PODS" "$SETTLE"
@@ -65,7 +69,9 @@ sleep 2
 kill -0 "$KWOK_PID"
 observe --start "$START" ready > "$DIR/ready.json"
 cat "$DIR/ready.json"
+mark settle-start
 sleep "$SETTLE"
+mark settle-end
 kill -0 "$KWOK_PID"
 observe leases > "$DIR/leases.json"
 cat "$DIR/leases.json"
@@ -95,6 +101,7 @@ START=$(now)
 measure create-pods pods "$PODS" "$NS"
 observe --start "$START" running > "$DIR/running.json"
 cat "$DIR/running.json"
+mark all-running
 python3 - "$DIR" <<'PY'
 import glob, json, sys
 for path in glob.glob(sys.argv[1] + '/lists-*.json'):
@@ -105,3 +112,4 @@ for path in glob.glob(sys.argv[1] + '/lists-*.json'):
     assert sum(value['response_content_types'].values()) == value['count'] * 2, path
 PY
 date -u +%FT%TZ > "$DIR/completed-at"
+mark run-end
