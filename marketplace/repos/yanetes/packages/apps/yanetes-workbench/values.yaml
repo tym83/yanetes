@@ -1,0 +1,38 @@
+##
+## @section Cluster
+##
+
+## @param {int} workers - Virtual machines that run the pods of the cluster, 0 to 10. They need KubeVirt. With 0 the API works, but no pod runs.
+workers: 0
+
+## @param {bool} superapp - Install the namespace services. They need at least one worker.
+superapp: false
+
+## @param {bool} external - Give the API an address outside of the cluster.
+external: false
+
+## @param {string} storageClass - Storage class of the volume with the objects of the cluster. Empty: they last as long as the pod of the control plane.
+storageClass: ""
+
+##
+## @section Learning
+##
+
+## @param {bool} handbook - Install the handbook.
+handbook: true
+
+## @param {bool} lab - Install the browser labs.
+lab: true
+
+##
+## @section Hosts
+##
+
+## @param {Hosts} hosts - Host names. The handbook and the labs are served over HTTPS; a part without a name has only a Service.
+## @field {string} api - Address or host name of the API for the kubeconfig, once its external address is known.
+## @field {string} handbook - Host name of the handbook.
+## @field {string} lab - Host name of the labs.
+hosts:
+  api: ""
+  handbook: ""
+  lab: ""

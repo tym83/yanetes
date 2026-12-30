@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }} · Яnetes handbook</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="handbook.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<nav aria-label="Handbook">
+<ul>
+{{- $page := .Page }}
+{{- range .Documents }}
+<li><a href="{{ .Page }}"{{ if eq .Page $page }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+{{- end }}
+<li><a href="../labs/">Labs</a></li>
+</ul>
+</nav>
+{{- if gt (len .Headings) 1 }}
+<details>
+<summary>On this page</summary>
+<ul>
+{{- range .Headings }}
+<li><a href="#{{ .ID }}">{{ .Text }}</a></li>
+{{- end }}
+</ul>
+</details>
+{{- end }}
+</header>
+<main id="text">
+{{ .Body }}
+</main>
+</body>
+</html>

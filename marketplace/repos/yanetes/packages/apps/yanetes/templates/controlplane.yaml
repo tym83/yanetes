@@ -1,0 +1,178 @@
+{{- $image := .Files.Get "images/control-plane.tag" | trim | quote }}
+{{- $ydb := .Files.Get "images/local-ydb.ref" | trim | quote }}
+{{- $lasting := ne .Values.storageClass "" }}
+{{- $secure := include "yanetes.restricted" . }}
+{{- if $lasting }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}
+  labels: {{- include "yanetes.labels" . | nindent 4 }}
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: {{ .Values.storageClass | quote }}
+  resources:
+    requests: {storage: {{ .Values.storageSize }}}
+---
+{{- end }}
+# One pod holds the whole control plane: a YDB of one node, yapi, the add-ons it
+# installs once, nanny and yplanner. One of each: failover has never been tested.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  labels: {{- include "yanetes.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  strategy: {type: Recreate} # YDB has one writer
+  selector:
+    matchLabels:
+      {{- include "yanetes.selector" . | nindent 6 }}
+      yanetes.io/role: control-plane
+  template:
+    metadata:
+      labels:
+        {{- include "yanetes.selector" . | nindent 8 }}
+        yanetes.io/role: control-plane
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/config.yaml") . | sha256sum }}
+        # The certificate has the host's name in it, and yapi reads it once.
+        yanetes.io/host: {{ .Values.host | quote }}
+    spec:
+      hostname: yanetes # YDB writes its host name down
+      nodeSelector: {kubernetes.io/arch: amd64} # userver's image exists for nothing else
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534 # nobody: ydbd does not start as a user without a name
+        runAsGroup: 65534
+        fsGroup: 65534
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: ydb
+          image: {{ $ydb }}
+          restartPolicy: Always
+          command: [bash, /yanetes/start-ydb]
+          env:
+            - {name: HOME, value: /tmp}
+            - {name: YDB_GRPC_ENABLE_TLS, value: "false"}
+            - {name: YDB_DEFAULT_LOG_LEVEL, value: ERROR}
+          startupProbe:
+            exec: {command: [/health_check, --readiness]}
+            periodSeconds: 3
+            timeoutSeconds: 20
+            failureThreshold: 100
+          livenessProbe:
+            exec: {command: [/ydb, --endpoint, "grpc://localhost:2136", --database, /local, --no-discovery, discovery, whoami]}
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 6
+          resources:
+            requests: {cpu: 100m, memory: 512Mi}
+            limits: {cpu: "1", memory: {{ .Values.memory.ydb }}}
+          securityContext: {{- $secure | nindent 12 }}
+          volumeMounts:
+            - {name: lasting, mountPath: /ydb_data, subPath: ydb}
+            - {name: scripts, mountPath: /yanetes, readOnly: true}
+            - {name: ydb-tls, mountPath: /tls, readOnly: true}
+            - {name: ydb-tmp, mountPath: /tmp}
+        - name: yapi
+          image: {{ $image }}
+          restartPolicy: Always
+          command: [yanetes-start, /config/config_vars.yaml, {{ include "yanetes.service" . }}]
+          ports:
+            - {name: https, containerPort: 6443}
+          startupProbe:
+            httpGet: {path: /readyz, port: https, scheme: HTTPS}
+            periodSeconds: 2
+            failureThreshold: 150
+          readinessProbe:
+            httpGet: {path: /readyz, port: https, scheme: HTTPS}
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet: {path: /livez, port: https, scheme: HTTPS}
+            periodSeconds: 20
+            timeoutSeconds: 10
+            failureThreshold: 6
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: {{ .Values.memory.yapi }}}
+          securityContext: {{- $secure | nindent 12 }}
+          volumeMounts:
+            - {name: pki, mountPath: /pki, readOnly: true}
+            - {name: parts, mountPath: /parts, readOnly: true}
+            - {name: config, mountPath: /config, readOnly: true}
+            - {name: run, mountPath: /run/yanetes}
+            - {name: tmp, mountPath: /tmp}
+        - name: addons
+          image: {{ $image }}
+          command: [yanetes-addons]
+          env:
+            - {name: KUBECONFIG, value: /parts/parts.conf}
+            - {name: HOME, value: /tmp}
+            - {name: DNS, value: {{ gt (int .Values.workers.replicas) 0 | quote }}}
+            - {name: SUPERAPP, value: {{ .Values.superapp | quote }}}
+          resources:
+            requests: {cpu: 10m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          securityContext: {{- $secure | nindent 12 }}
+          volumeMounts:
+            - {name: pki, mountPath: /pki, readOnly: true}
+            - {name: parts, mountPath: /parts, readOnly: true}
+            - {name: config, mountPath: /addons, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      containers:
+        - name: nanny
+          image: {{ $image }}
+          command: [nanny, --kubeconfig=/parts/parts.conf, --root-ca-file=/pki/ca.crt, --qps=100]
+          resources:
+            requests: {cpu: 20m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          securityContext: {{- $secure | nindent 12 }}
+          volumeMounts:
+            - {name: pki, mountPath: /pki, readOnly: true}
+            - {name: parts, mountPath: /parts, readOnly: true}
+        - name: yplanner
+          image: {{ $image }}
+          command: [yplanner, --kubeconfig=/parts/parts.conf, --qps=100]
+          resources:
+            requests: {cpu: 10m, memory: 48Mi}
+            limits: {cpu: 250m, memory: 192Mi}
+          securityContext: {{- $secure | nindent 12 }}
+          volumeMounts:
+            - {name: parts, mountPath: /parts, readOnly: true}
+      volumes:
+        - name: pki
+          secret:
+            secretName: {{ .Release.Name }}-pki
+            defaultMode: 0440
+            items:
+              {{- range $key := list "ca.crt" "server.crt" "server.key" "sa.key" "kubelet-client.token" "front-proxy-ca.crt" "front-proxy-client.crt" "front-proxy-client.key" "superapp.crt" "superapp.key" }}
+              - {key: {{ $key }}, path: {{ $key }}}
+              {{- end }}
+        - name: ydb-tls
+          secret:
+            secretName: {{ .Release.Name }}-pki
+            defaultMode: 0440
+            items: [{key: ca.crt, path: ca.crt}, {key: ydb.crt, path: ydb.crt}, {key: ydb.key, path: ydb.key}]
+        - name: parts
+          secret: {secretName: {{ .Release.Name }}-parts, defaultMode: 0440}
+        - name: config
+          configMap: {name: {{ .Release.Name }}}
+        - name: scripts
+          configMap:
+            name: {{ .Release.Name }}
+            defaultMode: 0555
+            items: [{key: ydbd, path: ydbd}, {key: start-ydb, path: start-ydb}]
+        - {name: run, emptyDir: {}}
+        - {name: tmp, emptyDir: {}}
+        - {name: ydb-tmp, emptyDir: {}}
+        - name: lasting
+          {{- if $lasting }}
+          persistentVolumeClaim: {claimName: {{ .Release.Name }}}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}

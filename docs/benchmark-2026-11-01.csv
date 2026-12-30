@@ -1,0 +1,23 @@
+metric,unit,upstream,yanetes
+Create nodes,s,11.080272583,7.691516192
+All nodes Ready after KWOK starts,s,81.53217840194702,79.65957736968994
+Lease age p99 at list completion,s,15.098927736282349,22.16525912284851
+"kubectl node table, median of 2",s,12.391390085220337,11.139831781387329
+json first LIST pair,s,5.5602351500000005,3.116272426
+"json 8 LIST pairs, median of 3",s,23.152301318,7.011057751
+json response bytes per LIST pair,MiB,94.61330091953278,56.78375065326691
+protobuf first LIST pair,s,1.402660264,3.327399506
+"protobuf 8 LIST pairs, median of 3",s,10.979814192,3.611597625
+protobuf response bytes per LIST pair,MiB,61.98747193813324,27.278335094451904
+Create pods,s,14.807400668,27.904433563
+All pods Running from creation start,s,266.35132217407227,100.28220653533936
+"control-plane CPU time, whole run",CPU-s,2680.767413,1657.327951
+"control-plane mean CPU, whole run",cores,3.8583465611441365,3.728298322774888
+control-plane maximum sampled memory,MiB,6870.078125,2999.67578125
+control-plane settled mean CPU,cores,3.876539289910207,3.7003678948048053
+control-plane settled median memory,MiB,5040.1171875,1849.509765625
+"storage CPU time, whole run",CPU-s,598.676008,860.538143
+"storage mean CPU, whole run",cores,0.861872350935483,1.9392048776206978
+storage maximum sampled memory,MiB,1636.90234375,13686.18359375
+storage settled mean CPU,cores,0.9848324839761445,2.1120995054728184
+storage settled median memory,MiB,1140.34375,12045.4921875

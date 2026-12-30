@@ -1,0 +1,42 @@
+{{- /*
+Lets the tenant's people see the kubeconfig and the Service in the dashboard,
+as the platform's own applications do. The groups follow Cozystack's tenant
+access levels: use, admin and super-admin of this tenant and of its parents.
+*/}}
+{{- if hasPrefix "tenant-" .Release.Namespace }}
+{{- $parts := splitList "-" .Release.Namespace }}
+{{- $tenants := list "tenant-root" }}
+{{- range $n := untilStep 2 (add 1 (len $parts) | int) 1 }}
+{{- $tenants = append $tenants (slice $parts 0 $n | join "-") }}
+{{- end }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ .Release.Name }}-dashboard-resources
+  labels: {{- include "yanetes.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    resourceNames: [{{ .Release.Name }}-admin-kubeconfig]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [services]
+    resourceNames: [{{ .Release.Name }}]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ .Release.Name }}-dashboard-resources
+  labels: {{- include "yanetes.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ .Release.Name }}-dashboard-resources
+subjects:
+  {{- range $tenant := uniq $tenants }}
+  {{- range $level := list "use" "admin" "super-admin" }}
+  - {kind: Group, name: {{ $tenant }}-{{ $level }}, apiGroup: rbac.authorization.k8s.io}
+  {{- end }}
+  {{- end }}
+{{- end }}

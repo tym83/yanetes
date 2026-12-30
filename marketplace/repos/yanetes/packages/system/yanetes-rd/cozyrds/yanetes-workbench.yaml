@@ -1,0 +1,71 @@
+# Made by tools/gen-appdefs.py from appdefs.yaml and the chart's schema and logo.
+apiVersion: cozystack.io/v1alpha1
+kind: ApplicationDefinition
+metadata:
+  name: yanetes-workbench
+spec:
+  application:
+    kind: YanetesWorkbench
+    plural: yanetesworkbenches
+    singular: yanetesworkbench
+    openAPISchema: '{"$schema":"http://json-schema.org/draft-07/schema#","title":"Chart Values","type":"object","$comment":"The root is open on purpose: the Cozystack engine adds _cluster and _namespace to the values of every application.","properties":{"workers":{"description":"Virtual machines that run the pods of the cluster, 0 to 10. They need KubeVirt. With 0 the API works, but no pod runs.","type":"integer","minimum":0,"maximum":10,"default":0},"superapp":{"description":"Install the namespace services. They need at least one worker.","type":"boolean","default":false},"external":{"description":"Give the API an address outside of the cluster.","type":"boolean","default":false},"storageClass":{"description":"Storage class of the volume with the objects of the cluster. Empty: they last as long as the pod of the control plane.","type":"string","maxLength":253,"default":""},"handbook":{"description":"Install the handbook.","type":"boolean","default":true},"lab":{"description":"Install the browser labs.","type":"boolean","default":true},"hosts":{"description":"Host names. The handbook and the labs are served over HTTPS; a part without a name has only a Service.","type":"object","additionalProperties":false,"default":{},"properties":{"api":{"description":"Address or host name of the API for the kubeconfig, once its external address is known.","type":"string","maxLength":253,"pattern":"^([a-zA-Z0-9]([a-zA-Z0-9.:-]*[a-zA-Z0-9])?)?$","default":""},"handbook":{"description":"Host name of the handbook.","type":"string","maxLength":253,"pattern":"^([a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*)?$","default":""},"lab":{"description":"Host name of the labs.","type":"string","maxLength":253,"pattern":"^([a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*)?$","default":""}}}}}'
+  release:
+    prefix: yanetes-workbench-
+    labels:
+      sharding.fluxcd.io/key: tenants
+    chartRef:
+      kind: ExternalArtifact
+      name: yanetes-apps-default-yanetes-workbench
+      namespace: cozy-system
+    waitStrategy: legacy
+  dashboard:
+    category: Kubernetes Distributions
+    singular: Яnetes Workbench
+    plural: Яnetes Workbenches
+    description: A Яnetes cluster, its handbook and its labs installed as one application
+    tags:
+    - kubernetes
+    - environment
+    - education
+    weight: 40
+    icon: PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxMCIgZmlsbD0iIzJiMjQxYSIvPgogIDxwYXRoIGQ9Ik0xMCAyNGg0NE0xNiAyNHYyOE00OCAyNHYyOE0xNiA0MGgzMiIgc3Ryb2tlPSIjZjVlZmUyIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yMiAxNGgyMCIgc3Ryb2tlPSIjZTU4ZjNhIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K
+    keysOrder:
+    - - apiVersion
+    - - kind
+    - - metadata
+    - - metadata
+      - name
+    - - spec
+      - workers
+    - - spec
+      - superapp
+    - - spec
+      - external
+    - - spec
+      - storageClass
+    - - spec
+      - handbook
+    - - spec
+      - lab
+    - - spec
+      - hosts
+    - - spec
+      - hosts
+      - api
+    - - spec
+      - hosts
+      - handbook
+    - - spec
+      - hosts
+      - lab
+  services:
+    exclude: []
+    include: &id001
+    - resourceNames:
+      - yanetes-workbench-{{ .name }}
+  ingresses:
+    exclude: []
+    include: *id001
+  secrets:
+    exclude: []
+    include: []

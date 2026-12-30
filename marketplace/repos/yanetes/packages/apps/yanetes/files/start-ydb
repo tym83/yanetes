@@ -1,0 +1,7 @@
+#!/bin/bash
+# The start script of the image, with ydbd replaced by the one next to this
+# file. The image has the path of ydbd written into its script.
+set -euo pipefail
+sed 's#--ydb-binary-path /ydbd#--ydb-binary-path /yanetes/ydbd#' /initialize_local_ydb >/tmp/start
+grep -q /yanetes/ydbd /tmp/start || { echo "this local-ydb image starts in another way" >&2; exit 1; }
+exec bash /tmp/start

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cost of priority · Яnetes labs</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="priority.js"></script>
+</head>
+<body>
+<nav aria-label="Site"><a href="./">All labs</a><a href="../handbook/">Handbook</a></nav>
+<main>
+<h1>The cost of priority</h1>
+<p>A pod with a higher priority may push others out. yplanner removes only pods of a lower priority, and only when the pod fits afterwards. The classes in this cluster are <code>batch</code> (1), <code>ordinary</code> (100), <code>books</code> (500), <code>sales</code> (1000) and <code>important</code> (2000).</p>
+<p><strong>Goal:</strong> run <code>urgent</code> with at least 2 CPUs so that only <code>report</code> has to go.</p>
+<ol>
+<li>Apply the pod and look at why it waits.</li>
+<li>Change its class or its request. Reset brings back the pods that you pushed out.</li>
+</ol>
+<label for="manifest">Manifest</label>
+<textarea id="manifest" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="row"><button type="button" id="apply" data-wait disabled>Apply</button><button type="button" id="reset" data-wait disabled>Reset</button></div>
+<p id="says" role="status"></p>
+<h2>The cluster</h2>
+<div id="cluster"></div>
+<h2>Check</h2>
+<button type="button" id="check" class="main" data-wait disabled>Check my work</button>
+<p id="verdict" role="status">Loading the lab…</p>
+<p><a href="search.html">Next: First in the results</a></p>
+</main>
+</body>
+</html>

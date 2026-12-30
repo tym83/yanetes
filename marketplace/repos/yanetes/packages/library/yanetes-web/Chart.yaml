@@ -1,0 +1,5 @@
+apiVersion: v2
+name: yanetes-web
+description: "The parts that the Яnetes web applications share"
+type: library
+version: 0.1.0

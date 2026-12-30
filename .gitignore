@@ -1,3 +1,7 @@
 SESSION_LOG.md
 /build/
 /out/
+/yapi/build/
+_site/
+_out/
+node_modules/

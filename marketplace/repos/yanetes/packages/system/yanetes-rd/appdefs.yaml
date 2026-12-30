@@ -1,0 +1,43 @@
+# What this repository shows in the Cozystack catalog. tools/gen-appdefs.py
+# makes cozyrds/ from it, from values.schema.json and from the logo of each
+# chart; the order of the form's fields is the order in the schema.
+packageSource: yanetes.apps
+variant: default
+artifactNamespace: cozy-system
+category: Kubernetes Distributions
+
+apps:
+  - component: yanetes
+    secrets: [admin-kubeconfig]
+    kind: Yanetes
+    singular: Яnetes
+    plural: Яnetes
+    pluralName: yaneteses
+    description: Kubernetes with an API server, controllers and a scheduler written from scratch, on YDB
+    tags: [kubernetes, control-plane, ydb, research]
+    weight: 10
+  - component: yanetes-handbook
+    kind: YanetesHandbook
+    singular: Яnetes Handbook
+    plural: Яnetes Handbooks
+    pluralName: yaneteshandbooks
+    description: The Яnetes handbook with installation, services, benchmark and architecture
+    tags: [kubernetes, documentation]
+    weight: 20
+  - component: yanetes-lab
+    kind: YanetesLab
+    singular: Яnetes Lab
+    plural: Яnetes Labs
+    pluralName: yaneteslabs
+    description: Browser exercises with the scheduler, the controllers and the services of Яnetes
+    tags: [kubernetes, education, workshop]
+    weight: 30
+  - component: yanetes-workbench
+    makesReleases: true
+    kind: YanetesWorkbench
+    singular: Яnetes Workbench
+    plural: Яnetes Workbenches
+    pluralName: yanetesworkbenches
+    description: A Яnetes cluster, its handbook and its labs installed as one application
+    tags: [kubernetes, environment, education]
+    weight: 40

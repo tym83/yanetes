@@ -1,0 +1,2807 @@
+{
+  "commit": "9d633a5",
+  "suites": [
+    {
+      "tag": "r19",
+      "passed": 433,
+      "exitCode": 0,
+      "build": "commit: 9d633a5\n2026-11-01T06:37:19Z\n21808c5ef0a0efa72d50ac6264054d0c309d6a9e3dc33df85992729fdaecf458  /work/out/cp/bin/yapi\n9348519f1f09426cf3133e3c1cb08f6f4bde48dda09c34c6a3efa746ab48d1b7  /work/bin/nanny\n9aeedfcbc20fd20f3cac90c3a7cd2dd878d636bd28a0edbdc8261925bfeff276  /work/bin/yplanner\ne2a43166365f8c87a71d50aa0b2dd3e6fa5785e2d0bfb2a8d5332cebeec063bb  /work/bin/superapp\nef9f990342663605bb19195d39a8df86cf863ee64e45b0347bdaeb3629c32243  /work/bin/ya\n",
+      "summary": [
+        "Ran 433 of 3206 Specs in 940.552 seconds",
+        "SUCCESS! -- 433 Passed | 0 Failed | 0 Pending | 2773 Skipped",
+        "Ginkgo ran 1 suite in 15m42.398621682s",
+        "Test Suite Passed"
+      ],
+      "tests": [
+        {
+          "name": "[It] [sig-apps] StatefulSet Basic StatefulSet functionality [StatefulSetBasic] Scaling should happen in predictable order and halt if any stateful pod is unhealthy [Conformance] [Slow] [sig-apps, Slow, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "363.259884487"
+        },
+        {
+          "name": "[It] [sig-apps] StatefulSet Basic StatefulSet functionality [StatefulSetBasic] should perform canary updates and phased rolling updates of template modifications [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "80.281888679"
+        },
+        {
+          "name": "[It] [sig-node] Downward API should provide host IP as an env var [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.207114903"
+        },
+        {
+          "name": "[It] [sig-auth] Certificates API [Privileged:ClusterAdmin] should support CSR API operations [Conformance] [sig-auth, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.476946836"
+        },
+        {
+          "name": "[It] [sig-api-machinery] server version should find the server version [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.092471331"
+        },
+        {
+          "name": "[It] [sig-storage] ConfigMap updates should be reflected in volume [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "66.782605235"
+        },
+        {
+          "name": "[It] [sig-network] Services should be able to change the type from ExternalName to NodePort [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "7.819148737"
+        },
+        {
+          "name": "[It] [sig-apps] CronJob should replace jobs when ReplaceConcurrent [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "116.121082677"
+        },
+        {
+          "name": "[It] [sig-auth] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] should be able to mount a single ClusterTrustBundle by name [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "8.493068012"
+        },
+        {
+          "name": "[It] [sig-api-machinery] FieldValidation should create/apply a valid CR for CRD with validation schema [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.7094765779999999"
+        },
+        {
+          "name": "[It] [sig-network] Services should serve endpoints on same port and different protocols [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "30.986562134"
+        },
+        {
+          "name": "[It] [sig-storage] ConfigMap should be consumable from pods in volume as non-root [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.20777115"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Kubectl server-side dry-run should check if kubectl can dry-run update Pods [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.694947223"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should unconditionally reject operations on fail closed webhook [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.558149852"
+        },
+        {
+          "name": "[It] [sig-auth] Projected PodCertificate [FeatureGate:PodCertificateRequest] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] MaxExpirationSeconds validations should reject pod creation when MaxExpirationSeconds exceeds maximum (91d) [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:PodCertificateRequest, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.105716884"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should be able to create and update mutating webhook configurations with match conditions [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.474218949"
+        },
+        {
+          "name": "[It] [sig-storage] Projected secret should be consumable from pods in volume as non-root with defaultMode and fsGroup set [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.234341768"
+        },
+        {
+          "name": "[It] [sig-storage] Projected configMap should be consumable from pods in volume with mappings [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.22742112"
+        },
+        {
+          "name": "[It] [sig-network] DNS should provide /etc/hosts entries for the cluster [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.130134753"
+        },
+        {
+          "name": "[It] [sig-node] Kubelet when scheduling a busybox command that always fails in a pod should have an terminated reason [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.114481818"
+        },
+        {
+          "name": "[It] [sig-storage] Projected configMap optional updates should be reflected in volume [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "73.318079737"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Servers with support for API chunking should support continue listing from the last key if the original version has been compacted away, though the list is inconsistent [Conformance] [Slow] [sig-api-machinery, Slow, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "237.681467365"
+        },
+        {
+          "name": "[It] [sig-node] Pods should support retrieving logs from the container over websockets [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.209190967"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] patching/updating a mutating webhook should work [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.773728247"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes should support (root,0666,default) [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.229402373"
+        },
+        {
+          "name": "[It] [sig-node] Security Context should support container.SecurityContext.RunAsUser And container.SecurityContext.RunAsGroup [LinuxOnly] [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.245354347"
+        },
+        {
+          "name": "[It] [sig-storage] Downward API volume should update labels on modification [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.87332837"
+        },
+        {
+          "name": "[It] [sig-network] EndpointSlice should create and delete EndpointSlices for a Service with a selector that matches no pods [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.141943848"
+        },
+        {
+          "name": "[It] [sig-node] Container Runtime blackbox test on terminated container should report termination message from file when pod succeeds and TerminationMessagePolicy FallbackToLogsOnError is set [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.125211721"
+        },
+        {
+          "name": "[It] [sig-storage] Projected secret should be consumable from pods in volume with mappings and Item Mode set [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.210806365"
+        },
+        {
+          "name": "[It] [sig-storage] Projected configMap should be consumable from pods in volume with mappings and Item mode set [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.198206813"
+        },
+        {
+          "name": "[It] [sig-auth] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] should prevent a pod from starting if: sets optional=false and no trust bundle matches query [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "10.298214988"
+        },
+        {
+          "name": "[It] [sig-apps] ReplicationController should surface a failure condition on a common issue like exceeded quota [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.181836421"
+        },
+        {
+          "name": "[It] [sig-node] Kubelet when scheduling a busybox command in a pod should print the output to logs [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.202831276"
+        },
+        {
+          "name": "[It] [sig-storage] ConfigMap binary data should be reflected in volume [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.273129637"
+        },
+        {
+          "name": "[It] [sig-network] Services should serve a basic endpoint from pods [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "10.290717374"
+        },
+        {
+          "name": "[It] [sig-storage] Projected combined should project all components that make up the projection API [Projection] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.241004959"
+        },
+        {
+          "name": "[It] [sig-node] Security Context When creating a pod with privileged should run the container as unprivileged when false [LinuxOnly] [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.194197039"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourceFieldSelectors [Privileged:ClusterAdmin] CustomResourceFieldSelectors MUST list and watch custom resources matching the field selector [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.342001895"
+        },
+        {
+          "name": "[It] [sig-network] Services should complete a service status lifecycle [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.277234392"
+        },
+        {
+          "name": "[It] [sig-node] ConfigMap should run through a ConfigMap lifecycle [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.130333954"
+        },
+        {
+          "name": "[It] [sig-api-machinery] MutatingAdmissionPolicy [Privileged:ClusterAdmin] should mutate a Deployment [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.319921074"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes pod should support shared volumes between containers [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.223106946"
+        },
+        {
+          "name": "[It] [sig-node] Variable Expansion should allow composing env vars into new env vars [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.202360623"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir wrapper volumes should not conflict [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.180946772"
+        },
+        {
+          "name": "[It] [sig-storage] CSIStorageCapacity should support CSIStorageCapacities API operations [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.246726014"
+        },
+        {
+          "name": "[It] [sig-storage] Downward API volume should provide podname only [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.211267499"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ValidatingAdmissionPolicy [Privileged:ClusterAdmin] should allow expressions to refer variables. [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.261339929"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Discovery should validate PreferredVersion for each APIGroup [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.195145177"
+        },
+        {
+          "name": "[It] [sig-auth] ServiceAccounts should update a ServiceAccount [Conformance] [sig-auth, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.116327421"
+        },
+        {
+          "name": "[It] [sig-auth] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] should be capable to mount multiple trust bundles by signer+labels can combine multiple CTBs with signer name and label selector [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.419482269"
+        },
+        {
+          "name": "[It] [sig-network] Services should be able to switch session affinity for service with type clusterIP [LinuxOnly] [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "35.312539914"
+        },
+        {
+          "name": "[It] [sig-apps] DisruptionController should update/patch PodDisruptionBudget status [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.153187507"
+        },
+        {
+          "name": "[It] [sig-apps] Job should apply changes to a job status [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.126522631"
+        },
+        {
+          "name": "[It] [sig-network] EndpointsController should create and delete Endpoints for a Service with a selector that matches no pods [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.140728721"
+        },
+        {
+          "name": "[It] [sig-instrumentation] Events should delete a collection of events [Conformance] [sig-instrumentation, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.158448972"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Kubectl run pod should create a pod from an image when restart is Never [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.260921004"
+        },
+        {
+          "name": "[It] [sig-node] Container Lifecycle Hook when create a pod with lifecycle hook should execute poststart http hook properly [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "16.243026704"
+        },
+        {
+          "name": "[It] [sig-node] Kubelet when scheduling a busybox command that always fails in a pod should be possible to delete [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.131887223"
+        },
+        {
+          "name": "[It] [sig-network] Services should be able to change the type from NodePort to ExternalName [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.443462048"
+        },
+        {
+          "name": "[It] [sig-node] Variable Expansion should fail substituting values in a volume subpath with backticks [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.129723032"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AggregatedDiscovery should support aggregated discovery interface [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.113234531"
+        },
+        {
+          "name": "[It] [sig-storage] Projected downwardAPI should provide node allocatable (cpu) as default cpu limit if the limit is not set [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.233992627"
+        },
+        {
+          "name": "[It] [sig-storage] CSIInlineVolumes should run through the lifecycle of a CSIDriver [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.180552953"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should mutate everything except 'skip-me' configmaps [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.54652434"
+        },
+        {
+          "name": "[It] [sig-node] Lease lease API should be available [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.161223871"
+        },
+        {
+          "name": "[It] [sig-node] Probing container should *not* be restarted with a tcp:8080 liveness probe [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "242.559173024"
+        },
+        {
+          "name": "[It] [sig-node] RuntimeClass should reject a Pod requesting a deleted RuntimeClass [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.11505011"
+        },
+        {
+          "name": "[It] [sig-storage] Downward API volume should provide container's cpu request [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.207453061"
+        },
+        {
+          "name": "[It] [sig-storage] Subpath Atomic writer volumes should support subpaths with projected pod [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "24.263314502"
+        },
+        {
+          "name": "[It] [sig-storage] Downward API volume should provide container's memory limit [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.192598896"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Update Demo should scale a replication controller [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "13.16889927"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Kubectl diff should check if kubectl diff finds a difference for Deployments [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.66392494"
+        },
+        {
+          "name": "[It] [sig-storage] ConfigMap should be consumable from pods in volume with mappings and Item mode set [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.239577405"
+        },
+        {
+          "name": "[It] [sig-apps] Job should create pods for an Indexed job with completion indexes and specified hostname [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.121450605"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourcePublishOpenAPI [Privileged:ClusterAdmin] works for multiple CRDs of different groups [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "12.411429024"
+        },
+        {
+          "name": "[It] [sig-storage] Secrets should be consumable from pods in volume [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.250002911"
+        },
+        {
+          "name": "[It] [sig-auth] ServiceAccounts should allow opting out of API token automount [Conformance] [sig-auth, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.277155826"
+        },
+        {
+          "name": "[It] [sig-storage] ConfigMap should be consumable from pods in volume with mappings [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.235943227"
+        },
+        {
+          "name": "[It] [sig-storage] Secrets should be immutable if `immutable` field is set [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.169422"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should include webhook resources in discovery documents [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.404211975"
+        },
+        {
+          "name": "[It] [sig-network] DNS should resolve DNS of partial qualified names for services [LinuxOnly] [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "32.20870705"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourceConversionWebhook [Privileged:ClusterAdmin] should be able to convert from CR v1 to CR v2 [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.516548327"
+        },
+        {
+          "name": "[It] [sig-network] Service endpoints latency should not be very high [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.145547264"
+        },
+        {
+          "name": "[It] [sig-storage] ConfigMap should be consumable from pods in volume with mappings as non-root [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.19492121"
+        },
+        {
+          "name": "[It] [sig-storage] Projected configMap should be consumable from pods in volume [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.199103167"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should reject mutating webhook configurations with invalid match conditions [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.36559814"
+        },
+        {
+          "name": "[It] [sig-node] Downward API should provide pod UID as env vars [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.192162888"
+        },
+        {
+          "name": "[It] [sig-apps] Deployment deployment should support rollover [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "21.190947578"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should mutate pod and apply defaults after mutation [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.487176924"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ResourceQuota should verify ResourceQuota with best effort scope. [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "8.218043749"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes should support (non-root,0666,tmpfs) [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.2007390749999995"
+        },
+        {
+          "name": "[It] [sig-auth] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] should be capable to mount multiple trust bundles by signer+labels should start if only signer name and nil label selector + optional=true [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.3708924749999998"
+        },
+        {
+          "name": "[It] [sig-node] Variable Expansion should fail substituting values in a volume subpath with absolute path [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.123960406"
+        },
+        {
+          "name": "[It] [sig-storage] Downward API volume should set mode on item file [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.210628911"
+        },
+        {
+          "name": "[It] [sig-api-machinery] FieldValidation should detect unknown metadata fields in both the root and embedded object of a CR [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.196908934"
+        },
+        {
+          "name": "[It] [sig-node] ImageVolume should succeed with pod and pull policy of Always [LinuxOnly] [MinimumKubeletVersion:1.35] [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.310188169"
+        },
+        {
+          "name": "[It] [sig-storage] Subpath Atomic writer volumes should support subpaths with downward pod [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "22.268333618"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourcePublishOpenAPI [Privileged:ClusterAdmin] works for CRD without validation schema [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.144765802"
+        },
+        {
+          "name": "[It] [sig-node] PreStop should call prestop when killing a pod [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "9.184624301"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourceConversionWebhook [Privileged:ClusterAdmin] should be able to convert a non homogeneous list of CRs [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.589007881"
+        },
+        {
+          "name": "[It] [sig-apps] ReplicaSet Replace and Patch tests [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.937522374"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] listing mutating webhooks should work [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.849396297"
+        },
+        {
+          "name": "[It] [sig-auth] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] should be capable to mount multiple trust bundles by signer+labels should start if only signer name and explicit label selector matches nothing + optional=true [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.387299171"
+        },
+        {
+          "name": "[It] [sig-storage] Secrets should be consumable in multiple volumes in a pod [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.212471444"
+        },
+        {
+          "name": "[It] [sig-apps] Deployment should run the lifecycle of a Deployment [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.772025628"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Kubectl version should check is all data is printed [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.138105632"
+        },
+        {
+          "name": "[It] [sig-apps] ReplicationController should get and update a ReplicationController scale [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.135979773"
+        },
+        {
+          "name": "[It] [sig-node] Probing container should be restarted with a GRPC liveness probe [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "66.243052674"
+        },
+        {
+          "name": "[It] [sig-node] Pod InPlace Resize Container burstable pods - extended 6 containers - various operations performed (including adding limits and requests) [MinimumKubeletVersion:1.34] [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "14.366904423"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ResourceQuota should create a ResourceQuota and capture the life of a replica set. [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "25.204309018"
+        },
+        {
+          "name": "[It] [sig-storage] Projected configMap should be consumable from pods in volume with defaultMode set [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.227530316"
+        },
+        {
+          "name": "[It] [sig-network] Networking Granular Checks: Pods should function for node-pod communication: udp [LinuxOnly] [Conformance] [NodeConformance] [sig-network, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "16.465190876"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes should support (non-root,0666,default) [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.239421108"
+        },
+        {
+          "name": "[It] [sig-api-machinery] FieldValidation should detect duplicates in a CR when preserving unknown fields [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.198258711"
+        },
+        {
+          "name": "[It] [sig-instrumentation] Events API should ensure that an event can be fetched, patched, deleted, and listed [Conformance] [sig-instrumentation, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.142294039"
+        },
+        {
+          "name": "[It] [sig-network] Networking Granular Checks: Pods should function for node-pod communication: http [LinuxOnly] [Conformance] [NodeConformance] [sig-network, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "16.453276737"
+        },
+        {
+          "name": "[It] [sig-node] Container Runtime blackbox test on terminated container should report termination message if TerminationMessagePath is set as non-root user and at a non-default path [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.143399581"
+        },
+        {
+          "name": "[It] [sig-node] ConfigMap should be consumable via environment variable [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.213543596"
+        },
+        {
+          "name": "[It] [sig-storage] Projected configMap should be consumable from pods in volume with mappings as non-root [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.211180438"
+        },
+        {
+          "name": "[It] [sig-storage] Downward API volume should provide container's cpu limit [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.227941968"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should reject validating webhook configurations with invalid match conditions [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.508566574"
+        },
+        {
+          "name": "[It] [sig-network] Services should be able to change the type from ExternalName to ClusterIP [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.489295431"
+        },
+        {
+          "name": "[It] [sig-node] Probing container with readiness probe should not be ready before initial delay and never restart [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "22.151968918"
+        },
+        {
+          "name": "[It] [sig-node] Pod InPlace Resize Container burstable pods - extended resize with equivalents [MinimumKubeletVersion:1.34] [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "88.589098407"
+        },
+        {
+          "name": "[It] [sig-apps] ReplicationController should test the lifecycle of a ReplicationController [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.5473928639999999"
+        },
+        {
+          "name": "[It] [sig-api-machinery] FieldValidation should detect unknown metadata fields of a typed object [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.111950932"
+        },
+        {
+          "name": "[It] [sig-network] DNS should provide DNS for pods for Hostname [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.148534236"
+        },
+        {
+          "name": "[It] [sig-auth] PodCertificateRequest API [Privileged:ClusterAdmin] should support PodCertificateRequest API operations [Conformance] [sig-auth, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "32.630461676"
+        },
+        {
+          "name": "[It] [sig-network] Services should be able to change the type from ClusterIP to ExternalName [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.433078759"
+        },
+        {
+          "name": "[It] [sig-storage] Secrets optional updates should be reflected in volume [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "83.565800959"
+        },
+        {
+          "name": "[It] [sig-storage] PersistentVolumes CSI Conformance should run through the lifecycle of a PV and a PVC [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.234976249"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Kubectl cluster-info should check if Kubernetes control plane services is included in cluster-info [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.13669417"
+        },
+        {
+          "name": "[It] [sig-node] InitContainer should invoke init containers on a RestartAlways pod [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.639096397"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Servers with support for Table transformation should return a 406 for a backend which does not implement metadata [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.0933673"
+        },
+        {
+          "name": "[It] [sig-apps] ReplicationController should adopt matching pods on creation [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.124212596"
+        },
+        {
+          "name": "[It] [sig-node] Security Context when creating containers with AllowPrivilegeEscalation should not allow privilege escalation when false [LinuxOnly] [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.190472694"
+        },
+        {
+          "name": "[It] [sig-apps] Job should mark indexes as failed when the FailIndex action is matched in podFailurePolicy [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.121612203"
+        },
+        {
+          "name": "[It] [sig-node] [DRA] CRUD Tests resource.k8s.io/v1 ResourceClaimTemplate [Conformance] [sig-node, DRA, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "10.28623273"
+        },
+        {
+          "name": "[It] [sig-apps] Job should adopt matching orphans and release non-matching pods [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "7.157706195"
+        },
+        {
+          "name": "[It] [sig-storage] Projected downwardAPI should set DefaultMode on files [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.199749526"
+        },
+        {
+          "name": "[It] [sig-apps] Job should terminate job execution when the number of failed indexes exceeds maxFailedIndexes [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.117105912"
+        },
+        {
+          "name": "[It] [sig-node] Downward API should provide pod name, namespace and IP address as env vars [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.204100465"
+        },
+        {
+          "name": "[It] [sig-node] ConfigMap should be consumable via the environment [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.230646593"
+        },
+        {
+          "name": "[It] [sig-storage] Projected secret should be consumable from pods in volume [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.202646466"
+        },
+        {
+          "name": "[It] [sig-network] Services should find a service from listing all namespaces [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.09285318"
+        },
+        {
+          "name": "[It] [sig-node] Downward API should provide hostIPs as an env var [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.195242288"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourceDefinition Watch [Privileged:ClusterAdmin] CustomResourceDefinition Watch watch on custom resource definition objects [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "61.280146062"
+        },
+        {
+          "name": "[It] [sig-node] Container Lifecycle Hook when create a pod with lifecycle hook should execute prestop http hook properly [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "16.250110513"
+        },
+        {
+          "name": "[It] [sig-storage] Projected secret should be consumable from pods in volume with defaultMode set [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.220738941"
+        },
+        {
+          "name": "[It] [sig-apps] StatefulSet Basic StatefulSet functionality [StatefulSetBasic] Burst scaling should run to completion even with unhealthy pods [Conformance] [Slow] [sig-apps, Slow, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "61.363914957"
+        },
+        {
+          "name": "[It] [sig-node] Variable Expansion should allow substituting values in a container's args [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.19074664"
+        },
+        {
+          "name": "[It] [sig-node] Ephemeral Containers will start an ephemeral container in an existing pod [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.320306915"
+        },
+        {
+          "name": "[It] [sig-node] Pods should get a host IP [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.122025562"
+        },
+        {
+          "name": "[It] [sig-node] Probing container should *not* be restarted with a /healthz http liveness probe [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "242.531083641"
+        },
+        {
+          "name": "[It] [sig-network] API Server should provide secure master service [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.096339958"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Watchers should receive events on concurrent watches in same order [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.793174763"
+        },
+        {
+          "name": "[It] [sig-storage] Projected secret optional updates should be reflected in volume [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "79.408534843"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ResourceQuota should create a ResourceQuota and capture the life of a secret. [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "14.168327613"
+        },
+        {
+          "name": "[It] [sig-storage] Projected secret should be consumable from pods in volume with mappings [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.201533897"
+        },
+        {
+          "name": "[It] [sig-auth] Projected PodCertificate [FeatureGate:PodCertificateRequest] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] MaxExpirationSeconds validations should issue certificate with specified duration (1h) when MaxExpirationSeconds is set [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:PodCertificateRequest, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.190465472"
+        },
+        {
+          "name": "[It] [sig-node] Pod InPlace Resize Container resize pod via the replace endpoint [MinimumKubeletVersion:1.34] [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.145488494"
+        },
+        {
+          "name": "[It] [sig-storage] ConfigMap should be consumable from pods in volume with defaultMode set [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.217212502"
+        },
+        {
+          "name": "[It] [sig-node] Variable Expansion should allow substituting values in a volume subpath [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.202086478"
+        },
+        {
+          "name": "[It] [sig-node] [DRA] CRUD Tests resource.k8s.io/v1 ResourceClaim [Conformance] [sig-node, DRA, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "30.599149001"
+        },
+        {
+          "name": "[It] [sig-api-machinery] MutatingAdmissionPolicy [Privileged:ClusterAdmin] should support MutatingAdmissionPolicy API operations [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.320465562"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should not be able to mutate or prevent deletion of webhook configuration objects [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.763307512"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Guestbook application should create and stop a working application [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.323287391"
+        },
+        {
+          "name": "[It] [sig-node] Secrets should fail to create secret due to empty secret key [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.097114449"
+        },
+        {
+          "name": "[It] [sig-node] Probing container should *not* be restarted with a GRPC liveness probe [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "242.538481521"
+        },
+        {
+          "name": "[It] [sig-storage] Projected downwardAPI should provide node allocatable (memory) as default memory limit if the limit is not set [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.213605025"
+        },
+        {
+          "name": "[It] [sig-storage] VolumeAttachment Conformance should apply changes to a volumeattachment status [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.150933015"
+        },
+        {
+          "name": "[It] [sig-storage] Projected downwardAPI should update labels on modification [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.82169619"
+        },
+        {
+          "name": "[It] [sig-network] EndpointSlice should support a Service with multiple ports specified in multiple EndpointSlices [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.539825122"
+        },
+        {
+          "name": "[It] [sig-apps] ReplicaSet should list and delete a collection of ReplicaSets [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.14234484"
+        },
+        {
+          "name": "[It] [sig-node] Variable Expansion should verify that a failing subpath expansion can be modified during the lifecycle of a container [Conformance] [Slow] [sig-node, Slow, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "154.714672029"
+        },
+        {
+          "name": "[It] [sig-scheduling] LimitRange should list, patch and delete a LimitRange by collection [Conformance] [sig-scheduling, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.183784693"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Aggregator Should be able to support the 1.17 Sample API Server using the current Aggregator [LinuxOnly] [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "38.052413864"
+        },
+        {
+          "name": "[It] [sig-auth] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] should be able to mount a big number (>100) of CTBs [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "21.843653135"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Discovery should locate the groupVersion and a resource within each APIGroup [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.228322504"
+        },
+        {
+          "name": "[It] [sig-apps] ReplicationController should serve a basic image on each replica with a public image [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.121507363"
+        },
+        {
+          "name": "[It] [sig-node] InitContainer should not start app containers and fail the pod if init containers fail on a RestartNever pod [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.903690786"
+        },
+        {
+          "name": "[It] [sig-apps] Job should allow to use a pod failure policy to ignore failure matching on DisruptionTarget condition [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "8.155360892"
+        },
+        {
+          "name": "[It] [sig-storage] Projected downwardAPI should set mode on item file [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.209720324"
+        },
+        {
+          "name": "[It] [sig-apps] DisruptionController should create a PodDisruptionBudget [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.172040445"
+        },
+        {
+          "name": "[It] [sig-apps] Job with successPolicy should succeeded when all indexes succeeded [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.130811745"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ValidatingAdmissionPolicy [Privileged:ClusterAdmin] should support ValidatingAdmissionPolicyBinding API operations [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.377035101"
+        },
+        {
+          "name": "[It] [sig-auth] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] CRUD Tests certificates.k8s.io/v1 ClusterTrustBundles [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "20.593624132"
+        },
+        {
+          "name": "[It] [sig-apps] Deployment deployment should delete old replica sets [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.168270092"
+        },
+        {
+          "name": "[It] [sig-network] Networking Granular Checks: Pods should function for intra-pod communication: udp [Conformance] [NodeConformance] [sig-network, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "14.476255515"
+        },
+        {
+          "name": "[It] [sig-network] Services should be able to switch session affinity for NodePort service [LinuxOnly] [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "35.640815211"
+        },
+        {
+          "name": "[It] [sig-node] RuntimeClass should schedule a Pod requesting a RuntimeClass without PodOverhead [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.136069971"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ResourceQuota should create a ResourceQuota and capture the life of a replication controller. [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "9.168175537"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ValidatingAdmissionPolicy [Privileged:ClusterAdmin] should support ValidatingAdmissionPolicy API operations [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.462338503"
+        },
+        {
+          "name": "[It] [sig-apps] Job with successPolicy succeededCount rule should succeeded even when some indexes remain pending [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.116240877"
+        },
+        {
+          "name": "[It] [sig-node] RuntimeClass should reject a Pod requesting a non-existent RuntimeClass [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.095059079"
+        },
+        {
+          "name": "[It] [sig-node] ConfigMap should fail to create ConfigMap with empty key [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.090651401"
+        },
+        {
+          "name": "[It] [sig-network] API Server should have Endpoints and EndpointSlices pointing to API Server [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.096251039"
+        },
+        {
+          "name": "[It] [sig-network] DNS should provide DNS for pods for Subdomain [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "32.137295261"
+        },
+        {
+          "name": "[It] [sig-storage] PersistentVolumes CSI Conformance should apply changes to a pv/pvc status [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.16336125"
+        },
+        {
+          "name": "[It] [sig-node] Ephemeral Containers should update the ephemeral containers in an existing pod [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.343132075"
+        },
+        {
+          "name": "[It] [sig-storage] StorageClasses CSI Conformance should run through the lifecycle of a StorageClass [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.177313334"
+        },
+        {
+          "name": "[It] [sig-node] PodTemplates should run the lifecycle of PodTemplates [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.13988135"
+        },
+        {
+          "name": "[It] [sig-node] Secrets should be consumable from pods in env vars [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.21495306"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes should support (non-root,0777,default) [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.218356187"
+        },
+        {
+          "name": "[It] [sig-storage] Projected secret should be consumable in multiple volumes in a pod [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.212030009"
+        },
+        {
+          "name": "[It] [sig-node] Sysctls [LinuxOnly] should reject invalid sysctls [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.090382752"
+        },
+        {
+          "name": "[It] [sig-apps] StatefulSet Basic StatefulSet functionality [StatefulSetBasic] should perform rolling updates and roll backs of template modifications [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "90.922656016"
+        },
+        {
+          "name": "[It] [sig-network] EndpointSliceMirroring should mirror a custom Endpoints resource through create update and delete [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.169251725"
+        },
+        {
+          "name": "[It] [sig-node] Security Context should support pod.Spec.SecurityContext.RunAsUser And pod.Spec.SecurityContext.RunAsGroup [LinuxOnly] [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.196669554"
+        },
+        {
+          "name": "[It] [sig-auth] ServiceAccounts should run through the lifecycle of a ServiceAccount [Conformance] [sig-auth, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.164262099"
+        },
+        {
+          "name": "[It] [sig-apps] ReplicationController should release no longer matching pods [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.135627808"
+        },
+        {
+          "name": "[It] [sig-network] Networking Granular Checks: Pods should function for intra-pod communication: http [Conformance] [NodeConformance] [sig-network, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "14.454926349"
+        },
+        {
+          "name": "[It] [sig-auth] Projected PodCertificate [FeatureGate:PodCertificateRequest] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] should allow server and client pods to establish an mTLS connection [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:PodCertificateRequest, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "11.635163061"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes should support (root,0666,tmpfs) [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.194427183"
+        },
+        {
+          "name": "[It] [sig-api-machinery] MutatingAdmissionPolicy [Privileged:ClusterAdmin] should mutate a Deployment with annotations [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.23198383"
+        },
+        {
+          "name": "[It] [sig-node] [DRA] CRUD Tests resource.k8s.io/v1 DeviceTaintRule [Conformance] [sig-node, DRA, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "12.340097003"
+        },
+        {
+          "name": "[It] [sig-node] Probing container should have monotonically increasing restart count [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "134.334300265"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Proxy server should support proxy with --port 0 [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.123985077"
+        },
+        {
+          "name": "[It] [sig-node] Probing container with readiness probe that fails should never be ready and never restart [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "60.106993238"
+        },
+        {
+          "name": "[It] [sig-scheduling] LimitRange should create a LimitRange with defaults and ensure pod has those defaults applied. [Conformance] [sig-scheduling, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "7.325251814"
+        },
+        {
+          "name": "[It] [sig-node] Downward API should provide default limits.cpu/memory from node allocatable [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.210949096"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Kubectl api-versions should check if v1 is in available api versions [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.129802027"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Kubectl patch should add annotations for pods in rc [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.299100288"
+        },
+        {
+          "name": "[It] [sig-storage] Downward API volume should provide node allocatable (cpu) as default cpu limit if the limit is not set [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.216207382"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should mutate custom resource with pruning [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.504914042"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AggregatedDiscovery should support aggregated discovery interface for CRDs [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.175031817"
+        },
+        {
+          "name": "[It] [sig-node] Security Context When creating a pod with readOnlyRootFilesystem should run the container with writable rootfs when readOnlyRootFilesystem=false [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.122050218"
+        },
+        {
+          "name": "[It] [sig-node] Container Lifecycle Hook when create a pod with lifecycle hook should execute prestop exec hook properly [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "16.234415924"
+        },
+        {
+          "name": "[It] [sig-apps] Job with successPolicy succeededIndexes rule should succeeded even when some indexes remain pending [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.121252063"
+        },
+        {
+          "name": "[It] [sig-apps] DisruptionController should observe PodDisruptionBudget status updated [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.17246907"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourceDefinition resources [Privileged:ClusterAdmin] Simple CustomResourceDefinition creating/deleting custom resource definition objects works [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.125254447"
+        },
+        {
+          "name": "[It] [sig-apps] ReplicaSet should validate Replicaset Status endpoints [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.192199579"
+        },
+        {
+          "name": "[It] [sig-storage] ConfigMap should be consumable from pods in volume [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.209293483"
+        },
+        {
+          "name": "[It] [sig-apps] ReplicaSet should serve a basic image on each replica with a public image [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.128121461"
+        },
+        {
+          "name": "[It] [sig-apps] StatefulSet Basic StatefulSet functionality [StatefulSetBasic] Should recreate evicted statefulset [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "14.265987699"
+        },
+        {
+          "name": "[It] [sig-api-machinery] FieldValidation should create/apply an invalid CR with extra properties for CRD with validation schema [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.195777745"
+        },
+        {
+          "name": "[It] [sig-network] ServiceCIDR and IPAddress API should support IPAddress API operations [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.174828687"
+        },
+        {
+          "name": "[It] [sig-node] InitContainer should not start app containers if init containers fail on a RestartAlways pod [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "40.352745566"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Kubectl replace should update a single-container pod's image [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.229845815"
+        },
+        {
+          "name": "[It] [sig-node] [DRA] CRUD Tests resource.k8s.io/v1 ResourceSlice [Conformance] [sig-node, DRA, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "10.271441466"
+        },
+        {
+          "name": "[It] [sig-auth] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] should prevent a pod from starting if: sets optional=false and the configured CTB does not exist [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "10.335784704"
+        },
+        {
+          "name": "[It] [sig-storage] Secrets should be consumable from pods in volume as non-root with defaultMode and fsGroup set [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.23413712"
+        },
+        {
+          "name": "[It] [sig-node] [DRA] CRUD Tests resource.k8s.io/v1 DeviceClass [Conformance] [sig-node, DRA, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "10.285302358"
+        },
+        {
+          "name": "[It] [sig-network] Endpoints should test the lifecycle of an Endpoint [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.26279862"
+        },
+        {
+          "name": "[It] [sig-node] Kubelet when scheduling a read only busybox container should not write to root filesystem [LinuxOnly] [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.213314213"
+        },
+        {
+          "name": "[It] [sig-api-machinery] API priority and fairness should support FlowSchema API operations [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.274973766"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Watchers should be able to restart watching from the last resource version observed by the previous watch [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.210327552"
+        },
+        {
+          "name": "[It] [sig-network] EndpointSlice should create Endpoints and EndpointSlices for Pods matching a Service [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.226463239"
+        },
+        {
+          "name": "[It] [sig-storage] Subpath Atomic writer volumes should support subpaths with secret pod [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "22.259439532"
+        },
+        {
+          "name": "[It] [sig-node] Pods Extended (pod generation) Pod Generation custom-set generation on new pods and graceful delete [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.134179683"
+        },
+        {
+          "name": "[It] [sig-apps] Deployment RollingUpdateDeployment should delete old pods and create new ones [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "7.142193128"
+        },
+        {
+          "name": "[It] [sig-node] RuntimeClass should schedule a Pod requesting a RuntimeClass and initialize its Overhead [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.158385482"
+        },
+        {
+          "name": "[It] [sig-node] Container Lifecycle Hook when create a pod with lifecycle hook should execute poststart exec hook properly [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "16.24983835"
+        },
+        {
+          "name": "[It] [sig-storage] Secrets should be consumable from pods in volume with mappings and Item Mode set [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.238730053"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Kubectl expose should create services for rc [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.558581186"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ResourceQuota should create a ResourceQuota and capture the life of a service. [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "7.232979039"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourcePublishOpenAPI [Privileged:ClusterAdmin] works for multiple CRDs of same group but different versions [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "23.402673542"
+        },
+        {
+          "name": "[It] [sig-api-machinery] MutatingAdmissionPolicy [Privileged:ClusterAdmin] should support MutatingAdmissionPolicyBinding API operations [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.302402552"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should mutate configmap [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.64050125"
+        },
+        {
+          "name": "[It] [sig-network] Proxy version v1 A set of valid responses are returned for both pod and service ProxyWithPath [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.186257484"
+        },
+        {
+          "name": "[It] [sig-auth] Projected PodCertificate [FeatureGate:PodCertificateRequest] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] MaxExpirationSeconds validations should reject pod creation when MaxExpirationSeconds is less than minimum (1h) [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:PodCertificateRequest, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.0957191"
+        },
+        {
+          "name": "[It] [sig-node] Containers should be able to override the image's default arguments (container cmd) [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.186634345"
+        },
+        {
+          "name": "[It] [sig-storage] Downward API volume should provide node allocatable (memory) as default memory limit if the limit is not set [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.214255716"
+        },
+        {
+          "name": "[It] [sig-auth] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] should be able to specify multiple CTB volumes [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.487912408"
+        },
+        {
+          "name": "[It] [sig-node] Secrets should be consumable as environment variable names variable names with various prefixes [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.210534213"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ResourceQuota should verify ResourceQuota with terminating scopes. [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "28.214324177"
+        },
+        {
+          "name": "[It] [sig-apps] StatefulSet Basic StatefulSet functionality [StatefulSetBasic] should list, patch and delete a collection of StatefulSets [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "20.177703428"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes volume on default medium should have the correct mode [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.224761431"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes should support (root,0644,default) [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.197238962"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ValidatingAdmissionPolicy [Privileged:ClusterAdmin] should validate against a Deployment [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.265344497"
+        },
+        {
+          "name": "[It] [sig-storage] Secrets should be consumable from pods in volume with mappings [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.191949846"
+        },
+        {
+          "name": "[It] [sig-auth] SubjectReview should support SubjectReview API operations [Conformance] [sig-auth, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.101348767"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourceDefinition resources [Privileged:ClusterAdmin] custom resource defaulting for requests and from storage works [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.258081717"
+        },
+        {
+          "name": "[It] [sig-storage] VolumeAttributesClass [FeatureGate:VolumeAttributesClass] should run through the lifecycle of a VolumeAttributesClass [Conformance] [sig-storage, FeatureGate:VolumeAttributesClass, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.147971697"
+        },
+        {
+          "name": "[It] [sig-storage] Projected downwardAPI should provide container's memory limit [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.20030546"
+        },
+        {
+          "name": "[It] [sig-network] Services should serve multiport endpoints from pods [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "9.968471759"
+        },
+        {
+          "name": "[It] [sig-node] Probing container should be restarted with a /healthz http liveness probe [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "22.163595615"
+        },
+        {
+          "name": "[It] [sig-storage] Subpath Atomic writer volumes should support subpaths with configmap pod [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "24.277436465"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should deny crd creation [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.508808477"
+        },
+        {
+          "name": "[It] [sig-storage] Projected configMap should be consumable from pods in volume as non-root [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.217099484"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Watchers should observe an object deletion if it stops meeting the requirements of the selector [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "10.211809154"
+        },
+        {
+          "name": "[It] [sig-storage] Subpath Atomic writer volumes should support subpaths with configmap pod with mountPath of existing file [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "24.287850668"
+        },
+        {
+          "name": "[It] [sig-apps] Job should manage the lifecycle of a job [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.235515231"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Garbage collector should orphan RS created by deployment when deleteOptions.PropagationPolicy is Orphan [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.132842103"
+        },
+        {
+          "name": "[It] [sig-auth] ServiceAccounts should mount projected service account token [Conformance] [sig-auth, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.199845346"
+        },
+        {
+          "name": "[It] [sig-storage] Downward API volume should provide container's memory request [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.189894579"
+        },
+        {
+          "name": "[It] [sig-architecture] Conformance Tests should have at least two untainted nodes [Conformance] [sig-architecture, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.111853732"
+        },
+        {
+          "name": "[It] [sig-node] Pods should be updated [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.655285128"
+        },
+        {
+          "name": "[It] [sig-network] DNS should provide DNS for the cluster [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.142701979"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should mutate custom resource [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.622085042"
+        },
+        {
+          "name": "[It] [sig-storage] CSIInlineVolumes should support CSIVolumeSource in Pod API [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.199393195"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should be able to deny pod and configmap creation [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "13.942332561"
+        },
+        {
+          "name": "[It] [sig-apps] Job should execute all indexes despite some failing when using backoffLimitPerIndex [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "58.205006399"
+        },
+        {
+          "name": "[It] [sig-network] Ingress API should support creating Ingress API operations [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.285032207"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourcePublishOpenAPI [Privileged:ClusterAdmin] removes definition from spec when one version gets changed to not be served [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "14.436871282"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ResourceQuota should create a ResourceQuota and capture the life of a configMap. [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "26.1668035"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Servers with support for API chunking should return chunks of results for list calls [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "21.342779345"
+        },
+        {
+          "name": "[It] [sig-apps] CronJob should support CronJob API operations [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.236459637"
+        },
+        {
+          "name": "[It] [sig-storage] ConfigMap should be consumable in multiple volumes in the same pod [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.22161579"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl logs logs should be able to retrieve and filter logs [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.205594359"
+        },
+        {
+          "name": "[It] [sig-node] Secrets should be consumable via the environment [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.231882065"
+        },
+        {
+          "name": "[It] [sig-storage] Secrets should be consumable from pods in volume with defaultMode set [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.202733597"
+        },
+        {
+          "name": "[It] [sig-storage] Downward API volume should set DefaultMode on files [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.203141977"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Watchers should be able to start watching from a specific resource version [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.152356494"
+        },
+        {
+          "name": "[It] [sig-storage] Projected downwardAPI should provide container's cpu request [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.215363771"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes should support (non-root,0644,default) [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.190300251"
+        },
+        {
+          "name": "[It] [sig-apps] ReplicaSet Replicaset should have a working scale subresource [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.136516743"
+        },
+        {
+          "name": "[It] [sig-node] Pods should patch a pod status [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.136132392"
+        },
+        {
+          "name": "[It] [sig-node] Containers should use the image defaults if command and args are blank [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.194041007"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] listing validating webhooks should work [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.68532209"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] patching/updating a validating webhook should work [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.474979981"
+        },
+        {
+          "name": "[It] [sig-node] Container Runtime blackbox test on terminated container should report termination message from log output if TerminationMessagePolicy FallbackToLogsOnError is set [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.133848589"
+        },
+        {
+          "name": "[It] [sig-api-machinery] OrderedNamespaceDeletion namespace deletion should delete pod first [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "7.236404437"
+        },
+        {
+          "name": "[It] [sig-node] Pods should run through the lifecycle of Pods and PodStatus [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.026977369"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Garbage collector should delete pods created by rc when not orphaning [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "10.139360793"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes should support (root,0777,default) [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.215400217"
+        },
+        {
+          "name": "[It] [sig-node] Security Context When creating a container with runAsUser should run the container with uid 65534 [LinuxOnly] [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.128928994"
+        },
+        {
+          "name": "[It] [sig-node] KubeletManagedEtcHosts should test kubelet managed /etc/hosts file [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.21978481"
+        },
+        {
+          "name": "[It] [sig-network] IngressClass API should support creating IngressClass API operations [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.213367767"
+        },
+        {
+          "name": "[It] [sig-node] Downward API should provide container's limits.cpu/memory and requests.cpu/memory as env vars [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.194427465"
+        },
+        {
+          "name": "[It] [sig-network] Proxy version v1 should proxy through a service and a pod [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "12.315068662"
+        },
+        {
+          "name": "[It] [sig-api-machinery] FieldValidation should create/apply a CR with unknown fields for CRD with no validation schema [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.185980453"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ResourceQuota should create a ResourceQuota and capture the life of a pod. [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "9.161789141"
+        },
+        {
+          "name": "[It] [sig-node] Kubelet when scheduling an agnhost Pod with hostAliases should write entries to /etc/hosts [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.18008638"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AggregatedDiscovery should support raw aggregated discovery endpoint Accept headers [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.096007069"
+        },
+        {
+          "name": "[It] [sig-node] Sysctls [LinuxOnly] should support sysctls [Environment:NotInUserNS] [Conformance] [NodeConformance] [sig-node, NodeConformance, Environment:NotInUserNS, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.189199255"
+        },
+        {
+          "name": "[It] [sig-apps] Deployment Deployment should have a working scale subresource [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.153287902"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should honor timeout [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "15.690083542"
+        },
+        {
+          "name": "[It] [sig-apps] CronJob should not schedule jobs when suspended [Conformance] [Slow] [sig-apps, Slow, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "300.139637546"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourcePublishOpenAPI [Privileged:ClusterAdmin] works for multiple CRDs of same group and version but different kinds [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "12.362690508"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourceDefinition resources [Privileged:ClusterAdmin] Simple CustomResourceDefinition getting/updating/patching custom resource definition status sub-resource works [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.144477584"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Garbage collector should not be blocked by dependency circle [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.208246006"
+        },
+        {
+          "name": "[It] [sig-node] Containers should be able to override the image's default command and arguments [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.202472872"
+        },
+        {
+          "name": "[It] [sig-apps] Job should allow to use the pod failure policy on exit code to fail the job early [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.111028152"
+        },
+        {
+          "name": "[It] [sig-apps] ReplicaSet should adopt matching pods on creation and release no longer matching pods [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.164501428"
+        },
+        {
+          "name": "[It] [sig-node] Probing container should be restarted with a exec \"cat /tmp/health\" liveness probe [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "52.212198068"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AggregatedDiscovery should support raw aggregated discovery request for CRDs [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.168535261"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes should support (root,0777,tmpfs) [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.187469485"
+        },
+        {
+          "name": "[It] [sig-node] PodTemplates should replace a pod template [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.107915584"
+        },
+        {
+          "name": "[It] [sig-network] ServiceCIDR and IPAddress API should support ServiceCIDR API operations [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.117330139"
+        },
+        {
+          "name": "[It] [sig-node] Secrets should patch a secret [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.144024719"
+        },
+        {
+          "name": "[It] [sig-network] DNS should support configurable pod DNS nameservers [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.45544462"
+        },
+        {
+          "name": "[It] [sig-node] PodTemplates should delete a collection of pod templates [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.172017227"
+        },
+        {
+          "name": "[It] [sig-auth] Projected PodCertificate [FeatureGate:PodCertificateRequest] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] MaxExpirationSeconds validations should issue certificate with default life time (24h) when MaxExpirationSeconds is not set [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:PodCertificateRequest, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.177949969"
+        },
+        {
+          "name": "[It] [sig-node] Node Lifecycle should run through the lifecycle of a node [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.160213471"
+        },
+        {
+          "name": "[It] [sig-api-machinery] API priority and fairness should support PriorityLevelConfiguration API operations [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.243126845"
+        },
+        {
+          "name": "[It] [sig-auth] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] should be capable to mount multiple trust bundles by signer+labels can combine all signer CTBs with an empty label selector [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.369075921"
+        },
+        {
+          "name": "[It] [sig-apps] Deployment RecreateDeployment should delete old pods and create new ones [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.270548028"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourceDefinition resources [Privileged:ClusterAdmin] should include custom resource definition resources in discovery documents [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.100926797"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Update Demo should create and stop a replication controller [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.684628096"
+        },
+        {
+          "name": "[It] [sig-node] Variable Expansion should allow substituting values in a container's command [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.189947392"
+        },
+        {
+          "name": "[It] [sig-node] Pods should contain environment variables for services [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.224912884"
+        },
+        {
+          "name": "[It] [sig-auth] ServiceAccounts should guarantee kube-root-ca.crt exist in any namespace [Conformance] [sig-auth, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.129580386"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Kubectl label should update the label on a resource [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.582470273"
+        },
+        {
+          "name": "[It] [sig-network] DNS should provide DNS for services [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "32.21250414"
+        },
+        {
+          "name": "[It] [sig-network] Services should delete a collection of services [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.214313908"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should be able to deny attaching pod [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.598905055"
+        },
+        {
+          "name": "[It] [sig-apps] Job should delete a job [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.983279138"
+        },
+        {
+          "name": "[It] [sig-storage] Projected downwardAPI should provide container's cpu limit [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.198734375"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourcePublishOpenAPI [Privileged:ClusterAdmin] updates the published spec when one version gets renamed [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "15.956340738"
+        },
+        {
+          "name": "[It] [sig-node] Pods Extended Pods Set QOS Class should be set on Pods with matching resource requests and limits for memory and cpu [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.121671898"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ResourceQuota should manage the lifecycle of a ResourceQuota [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.154149993"
+        },
+        {
+          "name": "[It] [sig-apps] StatefulSet Basic StatefulSet functionality [StatefulSetBasic] should have a working scale subresource [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "20.202790251"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Watchers should observe add, update, and delete watch notifications on configmaps [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "20.252945409"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Kubectl describe should check if kubectl describe prints relevant information for rc and pods [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.661647114"
+        },
+        {
+          "name": "[It] [sig-node] Container Runtime blackbox test on terminated container should report termination message as empty when pod succeeds and TerminationMessagePolicy FallbackToLogsOnError is set [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.120971974"
+        },
+        {
+          "name": "[It] [sig-apps] Deployment should validate Deployment Status endpoints [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.210345097"
+        },
+        {
+          "name": "[It] [sig-network] HostPort validates that there is no conflict between pods with same hostPort but different hostIP and protocol [LinuxOnly] [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "23.533230978"
+        },
+        {
+          "name": "[It] [sig-network] EndpointsController should create Endpoints for Pods matching a Service [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.189270244"
+        },
+        {
+          "name": "[It] [sig-node] Pods should be submitted and removed [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.784841685"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourcePublishOpenAPI [Privileged:ClusterAdmin] works for CRD with validation schema [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.511970057"
+        },
+        {
+          "name": "[It] [sig-apps] CronJob should schedule multiple jobs concurrently [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "80.125429445"
+        },
+        {
+          "name": "[It] [sig-apps] DisruptionController Listing PodDisruptionBudgets for all namespaces should list and delete a collection of PodDisruptionBudgets [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.252992645"
+        },
+        {
+          "name": "[It] [sig-auth] ServiceAccounts should mount an API token into pods [Conformance] [sig-auth, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.598373422"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ResourceQuota should apply changes to a resourcequota status [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.250766431"
+        },
+        {
+          "name": "[It] [sig-node] RuntimeClass should support RuntimeClasses API operations [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.191768417"
+        },
+        {
+          "name": "[It] [sig-auth] ServiceAccounts ServiceAccountIssuerDiscovery should support OIDC discovery of service account issuer [Conformance] [sig-auth, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "34.221122677"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Garbage collector should delete RS created by deployment when not orphaning [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.125975471"
+        },
+        {
+          "name": "[It] [sig-storage] Projected downwardAPI should update annotations on modification [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.862252854"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ResourceQuota should create a ResourceQuota and ensure its status is promptly calculated. [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "7.108605787"
+        },
+        {
+          "name": "[It] [sig-node] Pods should allow activeDeadlineSeconds to be updated [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.64015113"
+        },
+        {
+          "name": "[It] [sig-node] Pods Extended (pod generation) Pod Generation pod generation should start at 1 and increment per update [MinimumKubeletVersion:1.34] [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "13.766837926000001"
+        },
+        {
+          "name": "[It] [sig-node] Variable Expansion should succeed in writing subpaths in container [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "34.92299514"
+        },
+        {
+          "name": "[It] [sig-apps] CronJob should not schedule new jobs when ForbidConcurrent [Conformance] [Slow] [sig-apps, Slow, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "40.132110488"
+        },
+        {
+          "name": "[It] [sig-node] Containers should be able to override the image's default command (container entrypoint) [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.206357348"
+        },
+        {
+          "name": "[It] [sig-storage] Projected downwardAPI should provide container's memory request [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.225629279"
+        },
+        {
+          "name": "[It] [sig-instrumentation] Events API should delete a collection of events [Conformance] [sig-instrumentation, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.141388712"
+        },
+        {
+          "name": "[It] [sig-node] ConfigMap should update ConfigMap successfully [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.111069555"
+        },
+        {
+          "name": "[It] [sig-instrumentation] Events should manage the lifecycle of an event [Conformance] [sig-instrumentation, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.128236117"
+        },
+        {
+          "name": "[It] [sig-cli] Kubectl client Proxy server should support --unix-socket=/path [Conformance] [sig-cli, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.124715979"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should be able to deny custom resource creation, update and deletion [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.703322651"
+        },
+        {
+          "name": "[It] [sig-auth] Projected PodCertificate [FeatureGate:PodCertificateRequest] [FeatureGate:ClusterTrustBundle] [FeatureGate:ClusterTrustBundleProjection] should honor UserAnnotations for SPIFFE URI path [MinimumKubeletVersion:1.37] [Conformance] [sig-auth, FeatureGate:PodCertificateRequest, FeatureGate:ClusterTrustBundle, FeatureGate:ClusterTrustBundleProjection, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.177756391"
+        },
+        {
+          "name": "[It] [sig-apps] Deployment deployment should support proportional scaling [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.189789535"
+        },
+        {
+          "name": "[It] [sig-node] InitContainer should invoke init containers on a RestartNever pod [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.137305064"
+        },
+        {
+          "name": "[It] [sig-node] Container Runtime blackbox test when starting a container that exits should run with the expected status [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "18.274995748"
+        },
+        {
+          "name": "[It] [sig-storage] Projected configMap should be consumable in multiple volumes in the same pod [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.198944129"
+        },
+        {
+          "name": "[It] [sig-network] Proxy version v1 A set of valid responses are returned for both pod and service Proxy [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.190255782"
+        },
+        {
+          "name": "[It] [sig-apps] StatefulSet Basic StatefulSet functionality [StatefulSetBasic] should validate Statefulset Status endpoints [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "20.247033191"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes should support (root,0644,tmpfs) [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.186386604"
+        },
+        {
+          "name": "[It] [sig-api-machinery] ResourceQuota should be able to update and delete ResourceQuota. [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.147943048"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourcePublishOpenAPI [Privileged:ClusterAdmin] works for CRD preserving unknown fields in an embedded object [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.813732086"
+        },
+        {
+          "name": "[It] [sig-apps] Job should run a job to completion when tasks sometimes fail and are locally restarted [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "8.134089762"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes should support (non-root,0644,tmpfs) [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.219257355"
+        },
+        {
+          "name": "[It] [sig-apps] DisruptionController should block an eviction until the PDB is updated to allow it [Conformance] [sig-apps, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "8.235225475"
+        },
+        {
+          "name": "[It] [sig-storage] ConfigMap should be immutable if `immutable` field is set [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.141420002"
+        },
+        {
+          "name": "[It] [sig-network] Services should have session affinity work for NodePort service [LinuxOnly] [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.269873069"
+        },
+        {
+          "name": "[It] [sig-auth] ServiceAccounts should create a serviceAccountToken and ensure a successful TokenReview [Conformance] [sig-auth, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.125261788"
+        },
+        {
+          "name": "[It] [sig-storage] Secrets should be able to mount in a volume regardless of a different secret existing with same name in different namespace [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.2847201950000002"
+        },
+        {
+          "name": "[It] [sig-node] ConfigMap should be consumable as environment variable names with various prefixes [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.213756129"
+        },
+        {
+          "name": "[It] [sig-network] Services should be able to create a functioning NodePort service [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.848289413"
+        },
+        {
+          "name": "[It] [sig-node] Pods should delete a collection of pods [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.190207247"
+        },
+        {
+          "name": "[It] [sig-network] EndpointSlice should support a Service with multiple endpoint IPs specified in multiple EndpointSlices [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.527418537"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes should support (non-root,0777,tmpfs) [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.216497964"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourcePublishOpenAPI [Privileged:ClusterAdmin] works for CRD preserving unknown fields at the schema root [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.010587569"
+        },
+        {
+          "name": "[It] [sig-storage] VolumeAttachment Conformance should run through the lifecycle of a VolumeAttachment [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.224672556"
+        },
+        {
+          "name": "[It] [sig-node] Pods should support remote command execution over websockets [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.26559903"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir volumes volume on tmpfs should have the correct mode [LinuxOnly] [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.213948883"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should be able to create and update validating webhook configurations with match conditions [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.605547617"
+        },
+        {
+          "name": "[It] [sig-network] DNS should provide DNS for ExternalName services [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "36.255473701"
+        },
+        {
+          "name": "[It] [sig-storage] Projected downwardAPI should provide podname only [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.217404622"
+        },
+        {
+          "name": "[It] [sig-node] Probing container should *not* be restarted with a exec \"cat /tmp/health\" liveness probe [Conformance] [NodeConformance] [sig-node, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "242.741859729"
+        },
+        {
+          "name": "[It] [sig-network] EndpointSlice should support creating EndpointSlice API operations [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.290280105"
+        },
+        {
+          "name": "[It] [sig-api-machinery] StorageVersionMigration CRUD Tests storagemigration.k8s.io/v1 StorageVersionMigration [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "28.535714474"
+        },
+        {
+          "name": "[It] [sig-storage] Projected configMap updates should be reflected in volume [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "66.79567559"
+        },
+        {
+          "name": "[It] [sig-storage] ConfigMap optional updates should be reflected in volume [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "83.510450482"
+        },
+        {
+          "name": "[It] [sig-storage] CSINodes CSI Conformance should run through the lifecycle of a csinode [Conformance] [sig-storage, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.148099356"
+        },
+        {
+          "name": "[It] [sig-network] Services should have session affinity work for service with type clusterIP [LinuxOnly] [Conformance] [sig-network, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.81255889"
+        },
+        {
+          "name": "[It] [sig-storage] Downward API volume should update annotations on modification [Conformance] [NodeConformance] [sig-storage, NodeConformance, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.883848619"
+        },
+        {
+          "name": "[It] [sig-api-machinery] CustomResourceDefinition resources [Privileged:ClusterAdmin] Simple CustomResourceDefinition listing custom resource definition objects works [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "6.922126502"
+        },
+        {
+          "name": "[It] [sig-api-machinery] AdmissionWebhook [Privileged:ClusterAdmin] should mutate custom resource with different stored version [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.606185113"
+        },
+        {
+          "name": "[It] [sig-api-machinery] FieldValidation should detect unknown and duplicate fields of a typed object [Conformance] [sig-api-machinery, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.104982334"
+        },
+        {
+          "name": "[It] [sig-node] Pods Extended (pod generation) Pod Generation issue 500 podspec updates and verify generation and observedGeneration eventually converge [MinimumKubeletVersion:1.34] [Conformance] [sig-node, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "267.056044967"
+        }
+      ]
+    },
+    {
+      "tag": "s12",
+      "passed": 29,
+      "exitCode": 0,
+      "build": "commit: 9d633a5\n2026-11-01T06:53:02Z\n21808c5ef0a0efa72d50ac6264054d0c309d6a9e3dc33df85992729fdaecf458  /work/out/cp/bin/yapi\n9348519f1f09426cf3133e3c1cb08f6f4bde48dda09c34c6a3efa746ab48d1b7  /work/bin/nanny\n9aeedfcbc20fd20f3cac90c3a7cd2dd878d636bd28a0edbdc8261925bfeff276  /work/bin/yplanner\ne2a43166365f8c87a71d50aa0b2dd3e6fa5785e2d0bfb2a8d5332cebeec063bb  /work/bin/superapp\nef9f990342663605bb19195d39a8df86cf863ee64e45b0347bdaeb3629c32243  /work/bin/ya\n",
+      "summary": [
+        "Ran 29 of 3206 Specs in 973.303 seconds",
+        "SUCCESS! -- 29 Passed | 0 Failed | 0 Pending | 3177 Skipped",
+        "Ginkgo ran 1 suite in 16m14.155401293s",
+        "Test Suite Passed"
+      ],
+      "tests": [
+        {
+          "name": "[It] [sig-api-machinery] Garbage collector should keep the rc around until all its pods are deleted if the deleteOptions says so [Conformance] [Serial] [sig-api-machinery, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.143745816"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Garbage collector should not delete dependents that have both valid owner and owner that's waiting for dependents to be deleted [Conformance] [Serial] [sig-api-machinery, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "8.392288068"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Garbage collector should orphan pods created by rc if delete options say so [Conformance] [Serial] [sig-api-machinery, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "39.834801159"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Namespaces should apply a finalizer to a Namespace [Conformance] [Serial] [sig-api-machinery, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.15873177"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Namespaces should apply an update to a Namespace [Conformance] [Serial] [sig-api-machinery, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.116163369"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Namespaces should apply changes to a namespace status [Conformance] [Serial] [sig-api-machinery, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.139366467"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Namespaces should ensure that all pods are removed when a namespace is deleted [Conformance] [Serial] [sig-api-machinery, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.240365189"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Namespaces should ensure that all services are removed when a namespace is deleted [Conformance] [Serial] [sig-api-machinery, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.223728728"
+        },
+        {
+          "name": "[It] [sig-api-machinery] Namespaces should patch a Namespace [Conformance] [Serial] [sig-api-machinery, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "0.155359382"
+        },
+        {
+          "name": "[It] [sig-apps] ControllerRevision should manage the lifecycle of a ControllerRevision [Conformance] [Serial] [sig-apps, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.197041875"
+        },
+        {
+          "name": "[It] [sig-apps] Daemon set should list and delete a collection of DaemonSets [Conformance] [Serial] [sig-apps, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.17418457"
+        },
+        {
+          "name": "[It] [sig-apps] Daemon set should retry creating failed daemon pods [Conformance] [Serial] [sig-apps, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.945159954"
+        },
+        {
+          "name": "[It] [sig-apps] Daemon set should rollback without unnecessary restarts [Conformance] [Serial] [sig-apps, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.164627525"
+        },
+        {
+          "name": "[It] [sig-apps] Daemon set should run and stop complex daemon [Conformance] [Serial] [sig-apps, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.095605086"
+        },
+        {
+          "name": "[It] [sig-apps] Daemon set should run and stop simple daemon [Conformance] [Serial] [sig-apps, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "2.940914048"
+        },
+        {
+          "name": "[It] [sig-apps] Daemon set should update pod when spec was updated and update strategy is RollingUpdate [Conformance] [Serial] [sig-apps, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "5.457617041"
+        },
+        {
+          "name": "[It] [sig-apps] Daemon set should verify changes to a daemon set status [Conformance] [Serial] [sig-apps, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.805136435"
+        },
+        {
+          "name": "[It] [sig-node] NoExecuteTaintManager Multiple Pods evicts pods with minTolerationSeconds [Conformance] [Disruptive] [Serial] [sig-node, Serial, Disruptive, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "88.174081665"
+        },
+        {
+          "name": "[It] [sig-node] NoExecuteTaintManager Single Pod removing taint cancels eviction [Conformance] [Disruptive] [Serial] [sig-node, Serial, Disruptive, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "135.353053886"
+        },
+        {
+          "name": "[It] [sig-scheduling] SchedulerPredicates validates resource limits of pods that are allowed to run [Conformance] [Serial] [sig-scheduling, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "3.26691046"
+        },
+        {
+          "name": "[It] [sig-scheduling] SchedulerPredicates validates that NodeSelector is respected if matching [Conformance] [Serial] [sig-scheduling, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "4.212684185"
+        },
+        {
+          "name": "[It] [sig-scheduling] SchedulerPredicates validates that NodeSelector is respected if not matching [Conformance] [Serial] [sig-scheduling, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "1.146197992"
+        },
+        {
+          "name": "[It] [sig-scheduling] SchedulerPredicates validates that there exists conflict between pods with same hostPort and protocol but one using 0.0.0.0 hostIP [Conformance] [Serial] [sig-scheduling, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "304.237818533"
+        },
+        {
+          "name": "[It] [sig-scheduling] SchedulerPreemption PreemptionExecutionPath runs ReplicaSets to verify preemption running path [Conformance] [Serial] [sig-scheduling, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "77.463378291"
+        },
+        {
+          "name": "[It] [sig-scheduling] SchedulerPreemption PriorityClass endpoints verify PriorityClass endpoints can be operated with different HTTP methods [Conformance] [Serial] [sig-scheduling, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "60.343525926"
+        },
+        {
+          "name": "[It] [sig-scheduling] SchedulerPreemption validates basic preemption works [Conformance] [Serial] [sig-scheduling, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "64.361567441"
+        },
+        {
+          "name": "[It] [sig-scheduling] SchedulerPreemption validates lower priority pod preemption by critical pod [Conformance] [Serial] [sig-scheduling, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "64.35727341"
+        },
+        {
+          "name": "[It] [sig-scheduling] SchedulerPreemption validates pod disruption condition is added to the preempted pod [Conformance] [Serial] [sig-scheduling, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "64.717132327"
+        },
+        {
+          "name": "[It] [sig-storage] EmptyDir wrapper volumes should not cause race condition when used for configmaps [Conformance] [Serial] [sig-storage, Serial, Conformance]",
+          "classname": "Kubernetes e2e suite",
+          "status": "passed",
+          "time": "19.340100399"
+        }
+      ]
+    }
+  ],
+  "uniqueTests": 462,
+  "export": "Executed conformance test metadata; system-out and system-err omitted because tests may log temporary credentials."
+}

@@ -1,0 +1,5 @@
+{{ include "yanetes-web.site" (dict "root" . "start" "handbook/index.html") }}
+---
+{{ include "yanetes-web.service" . }}
+---
+{{ include "yanetes-web.ingress" . }}

@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}
+  labels: {{- include "yanetes.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.external | ternary "LoadBalancer" "ClusterIP" }}
+  selector:
+    {{- include "yanetes.selector" . | nindent 4 }}
+    yanetes.io/role: control-plane
+  ports:
+    - {name: https, port: 6443, targetPort: 6443}
+---
+# YDB is in the same pod and does not ask who is calling, so the API is the only
+# port that anything outside of the pod may open.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}
+  labels: {{- include "yanetes.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "yanetes.selector" . | nindent 6 }}
+      yanetes.io/role: control-plane
+  policyTypes: [Ingress]
+  ingress:
+    - ports: [{protocol: TCP, port: 6443}] # by number: some network plugins do not find a sidecar by name

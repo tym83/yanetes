@@ -1,0 +1,789 @@
+{
+  "upstream": {
+    "tag": "up-final1",
+    "build": "2026-11-01T07:15:16Z\ntag=up-final1 context=c namespace=bench-up-final1 nodes=30001 pods=10000 settle=180\n5d78e61aab745baf901a6690dcd2de27e041b2b24d2f858944a62c8882824dca  /work/bin/perf\nf5a4385a2ae1b9dd7f8acae18e002a75c0ebba124ae9d7259aa8dadb50711f46  /work/bin/kwok\nc0986474769f653580c7c151c6085115484505794bb940337858a1d44945d6a2  /work/src/hack/bench/run.sh\n8de22a11f1f3657eb9f7acd9503125855d1403756a0b561eab94cd1f1fbcf68d  /work/src/hack/bench/observe.py\nc2a05d417354e8dbbcb8ed8de10d4b3f54f430229c93b8a88493c4635fb7be0f  /work/perf/all.yaml\n{\n  \"major\": \"1\",\n  \"minor\": \"37\",\n  \"emulationMajor\": \"1\",\n  \"emulationMinor\": \"37\",\n  \"minCompatibilityMajor\": \"1\",\n  \"minCompatibilityMinor\": \"36\",\n  \"gitVersion\": \"v1.37.1\",\n  \"gitCommit\": \"f78e722310e50bcaca9276be22276d9e91d91308\",\n  \"gitTreeState\": \"clean\",\n  \"buildDate\": \"2026-09-23T17:06:23Z\",\n  \"goVersion\": \"go1.26.8\",\n  \"compiler\": \"gc\",\n  \"platform\": \"linux/amd64\"\n}kwok version v0.8.0 go1.26.0 (linux/amd64)\n{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"37\",\n    \"gitVersion\": \"v1.37.1\",\n    \"gitCommit\": \"f78e722310e50bcaca9276be22276d9e91d91308\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-09-23T17:10:04Z\",\n    \"goVersion\": \"go1.26.8\",\n    \"compiler\": \"gc\",\n    \"platform\": \"linux/amd64\"\n  },\n  \"kustomizeVersion\": \"v5.8.1\"\n}\n",
+    "timeline": {
+      "run-start": 1793517316.9496055,
+      "create-nodes-start": 1793517317.7404613,
+      "create-nodes-end": 1793517328.8474839,
+      "settle-start": 1793517410.5520213,
+      "settle-end": 1793517590.5639646,
+      "lists-json-first-start": 1793517635.3600879,
+      "lists-json-first-end": 1793517641.0015419,
+      "lists-json-1-start": 1793517641.0121653,
+      "lists-json-1-end": 1793517664.3245292,
+      "lists-json-2-start": 1793517664.3360767,
+      "lists-json-2-end": 1793517690.747263,
+      "lists-json-3-start": 1793517690.7573478,
+      "lists-json-3-end": 1793517712.1771052,
+      "lists-protobuf-first-start": 1793517712.1877508,
+      "lists-protobuf-first-end": 1793517713.6416075,
+      "lists-protobuf-1-start": 1793517713.652632,
+      "lists-protobuf-1-end": 1793517723.3361528,
+      "lists-protobuf-2-start": 1793517723.3472228,
+      "lists-protobuf-2-end": 1793517734.4761193,
+      "lists-protobuf-3-start": 1793517734.4873934,
+      "lists-protobuf-3-end": 1793517746.0358927,
+      "create-pods-start": 1793517746.0555732,
+      "create-pods-end": 1793517760.9130478,
+      "all-running": 1793518012.4608335,
+      "run-end": 1793518012.4903727
+    },
+    "preflight": {
+      "empty": true,
+      "old_kwok_leases": 0,
+      "background_nodes": 0,
+      "background_pods": 0
+    },
+    "create-nodes": {
+      "scenario": "create node",
+      "format": "protobuf",
+      "count": 30001,
+      "workers": 200,
+      "seconds": 11.080272583,
+      "successful_per_second": 2707.6048693990874,
+      "failed": 0,
+      "latency_ms": {
+        "max": 340.860272,
+        "p50": 65.322306,
+        "p90": 119.100246,
+        "p99": 190.02818
+      },
+      "response_bytes": 20850695,
+      "response_content_types": {
+        "application/vnd.kubernetes.protobuf": 30001
+      }
+    },
+    "create-pods": {
+      "scenario": "create pod",
+      "format": "protobuf",
+      "count": 10000,
+      "workers": 200,
+      "seconds": 14.807400668,
+      "successful_per_second": 675.3379762061019,
+      "failed": 0,
+      "latency_ms": {
+        "max": 2486.320882,
+        "p50": 214.188463,
+        "p90": 597.291488,
+        "p99": 1088.683629
+      },
+      "response_bytes": 12880000,
+      "response_content_types": {
+        "application/vnd.kubernetes.protobuf": 10000
+      }
+    },
+    "ready": {
+      "scenario": "ready",
+      "count": 30001,
+      "seconds": 81.53217840194702,
+      "poll_interval_seconds": 5
+    },
+    "ready-after-settle": {
+      "scenario": "ready",
+      "count": 30001,
+      "seconds": 15.031677722930908,
+      "poll_interval_seconds": 5
+    },
+    "running": {
+      "scenario": "running",
+      "count": 10000,
+      "seconds": 266.35132217407227,
+      "poll_interval_seconds": 5
+    },
+    "leases": {
+      "scenario": "lease ages at response completion",
+      "count": 30001,
+      "list_seconds": 4.739225625991821,
+      "observed_at": 1793517595.3260636,
+      "age_seconds": {
+        "p50": 9.82346773147583,
+        "p90": 14.053323745727539,
+        "p99": 15.098927736282349,
+        "max": 15.354958534240723
+      }
+    },
+    "table-1": {
+      "scenario": "kubectl table",
+      "count": 30001,
+      "seconds": 12.388678789138794
+    },
+    "table-2": {
+      "scenario": "kubectl table",
+      "count": 30001,
+      "seconds": 12.39410138130188
+    },
+    "lists-json": {
+      "first": {
+        "scenario": "list nodes+pods",
+        "format": "json",
+        "count": 1,
+        "workers": 1,
+        "seconds": 5.5602351500000005,
+        "successful_per_second": 0.1798485087451742,
+        "failed": 0,
+        "latency_ms": {
+          "max": 5560.21629,
+          "p50": 5560.21629,
+          "p90": 5560.21629,
+          "p99": 5560.21629
+        },
+        "response_bytes": 99103952,
+        "response_content_types": {
+          "application/json": 2
+        }
+      },
+      "repeats": [
+        {
+          "scenario": "list nodes+pods",
+          "format": "json",
+          "count": 8,
+          "workers": 4,
+          "seconds": 23.152301318,
+          "successful_per_second": 0.345538004629385,
+          "failed": 0,
+          "latency_ms": {
+            "max": 11714.539807,
+            "p50": 11517.057437,
+            "p90": 11714.539807,
+            "p99": 11714.539807
+          },
+          "response_bytes": 793109114,
+          "response_content_types": {
+            "application/json": 16
+          }
+        },
+        {
+          "scenario": "list nodes+pods",
+          "format": "json",
+          "count": 8,
+          "workers": 4,
+          "seconds": 26.246123014,
+          "successful_per_second": 0.3048069231304259,
+          "failed": 0,
+          "latency_ms": {
+            "max": 14588.667379,
+            "p50": 14354.989712,
+            "p90": 14588.667379,
+            "p99": 14588.667379
+          },
+          "response_bytes": 793673893,
+          "response_content_types": {
+            "application/json": 16
+          }
+        },
+        {
+          "scenario": "list nodes+pods",
+          "format": "json",
+          "count": 8,
+          "workers": 4,
+          "seconds": 21.260061419,
+          "successful_per_second": 0.3762924218483416,
+          "failed": 0,
+          "latency_ms": {
+            "max": 11863.447836,
+            "p50": 11819.516153,
+            "p90": 11863.447836,
+            "p99": 11863.447836
+          },
+          "response_bytes": 794317315,
+          "response_content_types": {
+            "application/json": 16
+          }
+        }
+      ],
+      "median_batch_seconds": 23.152301318,
+      "batch_range_seconds": [
+        21.260061419,
+        26.246123014
+      ],
+      "median_bytes_per_pair": 99209236.625
+    },
+    "lists-protobuf": {
+      "first": {
+        "scenario": "list nodes+pods",
+        "format": "protobuf",
+        "count": 1,
+        "workers": 1,
+        "seconds": 1.402660264,
+        "successful_per_second": 0.7129310109265347,
+        "failed": 0,
+        "latency_ms": {
+          "max": 1402.640634,
+          "p50": 1402.640634,
+          "p90": 1402.640634,
+          "p99": 1402.640634
+        },
+        "response_bytes": 64975277,
+        "response_content_types": {
+          "application/vnd.kubernetes.protobuf": 2
+        }
+      },
+      "repeats": [
+        {
+          "scenario": "list nodes+pods",
+          "format": "protobuf",
+          "count": 8,
+          "workers": 4,
+          "seconds": 9.530211883,
+          "successful_per_second": 0.8394356912746512,
+          "failed": 0,
+          "latency_ms": {
+            "max": 5015.686825,
+            "p50": 4935.360627,
+            "p90": 5015.686825,
+            "p99": 5015.686825
+          },
+          "response_bytes": 519852323,
+          "response_content_types": {
+            "application/vnd.kubernetes.protobuf": 16
+          }
+        },
+        {
+          "scenario": "list nodes+pods",
+          "format": "protobuf",
+          "count": 8,
+          "workers": 4,
+          "seconds": 10.979814192,
+          "successful_per_second": 0.7286097797382471,
+          "failed": 0,
+          "latency_ms": {
+            "max": 5997.692336,
+            "p50": 5831.547295,
+            "p90": 5997.692336,
+            "p99": 5997.692336
+          },
+          "response_bytes": 519988603,
+          "response_content_types": {
+            "application/vnd.kubernetes.protobuf": 16
+          }
+        },
+        {
+          "scenario": "list nodes+pods",
+          "format": "protobuf",
+          "count": 8,
+          "workers": 4,
+          "seconds": 11.374550547,
+          "successful_per_second": 0.7033244933014056,
+          "failed": 0,
+          "latency_ms": {
+            "max": 6318.309563,
+            "p50": 6218.664732,
+            "p90": 6318.309563,
+            "p99": 6318.309563
+          },
+          "response_bytes": 520129278,
+          "response_content_types": {
+            "application/vnd.kubernetes.protobuf": 16
+          }
+        }
+      ],
+      "median_batch_seconds": 10.979814192,
+      "batch_range_seconds": [
+        9.530211883,
+        11.374550547
+      ],
+      "median_bytes_per_pair": 64998575.375
+    },
+    "control-plane": {
+      "components": {
+        "kube-apiserver": {
+          "samples": 681,
+          "sampled_seconds": 694.796947479248,
+          "cpu_seconds": 2033.119986,
+          "average_cpu_cores": 2.926207424163625,
+          "maximum_memory_mib": 4768.72265625,
+          "median_memory_mib": 4139.39453125,
+          "throttled_seconds": 0.0
+        },
+        "kube-controller-manager": {
+          "samples": 681,
+          "sampled_seconds": 694.796947479248,
+          "cpu_seconds": 272.220059,
+          "average_cpu_cores": 0.39179800657965697,
+          "maximum_memory_mib": 1282.26953125,
+          "median_memory_mib": 974.84375,
+          "throttled_seconds": 0.0
+        },
+        "kube-scheduler": {
+          "samples": 681,
+          "sampled_seconds": 694.796947479248,
+          "cpu_seconds": 375.427368,
+          "average_cpu_cores": 0.5403411304008545,
+          "maximum_memory_mib": 870.609375,
+          "median_memory_mib": 404.05078125,
+          "throttled_seconds": 0.0
+        }
+      },
+      "total_cpu_seconds": 2680.767413,
+      "total_average_cpu_cores": 3.8583465611441365,
+      "maximum_combined_memory_mib": 6870.078125,
+      "median_combined_memory_mib": 5467.90234375
+    },
+    "control-plane-settled": {
+      "components": {
+        "kube-apiserver": {
+          "samples": 29,
+          "sampled_seconds": 28.605504989624023,
+          "cpu_seconds": 100.584037,
+          "average_cpu_cores": 3.516247555723435,
+          "maximum_memory_mib": 3719.515625,
+          "median_memory_mib": 3708.9765625,
+          "throttled_seconds": 0.0
+        },
+        "kube-controller-manager": {
+          "samples": 29,
+          "sampled_seconds": 28.605504989624023,
+          "cpu_seconds": 9.987996,
+          "average_cpu_cores": 0.349163421642894,
+          "maximum_memory_mib": 1010.20703125,
+          "median_memory_mib": 976.63671875,
+          "throttled_seconds": 0.0
+        },
+        "kube-scheduler": {
+          "samples": 29,
+          "sampled_seconds": 28.605504989624023,
+          "cpu_seconds": 0.318331,
+          "average_cpu_cores": 0.01112831254387808,
+          "maximum_memory_mib": 354.859375,
+          "median_memory_mib": 354.85546875,
+          "throttled_seconds": 0.0
+        }
+      },
+      "total_cpu_seconds": 110.89036399999999,
+      "total_average_cpu_cores": 3.876539289910207,
+      "maximum_combined_memory_mib": 5074.15625,
+      "median_combined_memory_mib": 5040.1171875
+    },
+    "storage": {
+      "components": {
+        "etcd": {
+          "samples": 693,
+          "sampled_seconds": 694.6225938796997,
+          "cpu_seconds": 598.676008,
+          "average_cpu_cores": 0.861872350935483,
+          "maximum_memory_mib": 1636.90234375,
+          "median_memory_mib": 1309.46484375,
+          "throttled_seconds": 0.0
+        }
+      },
+      "total_cpu_seconds": 598.676008,
+      "total_average_cpu_cores": 0.861872350935483,
+      "maximum_combined_memory_mib": 1636.90234375,
+      "median_combined_memory_mib": 1309.46484375
+    },
+    "storage-settled": {
+      "components": {
+        "etcd": {
+          "samples": 30,
+          "sampled_seconds": 29.09162163734436,
+          "cpu_seconds": 28.650374,
+          "average_cpu_cores": 0.9848324839761445,
+          "maximum_memory_mib": 1170.03515625,
+          "median_memory_mib": 1140.34375,
+          "throttled_seconds": 0.0
+        }
+      },
+      "total_cpu_seconds": 28.650374,
+      "total_average_cpu_cores": 0.9848324839761445,
+      "maximum_combined_memory_mib": 1170.03515625,
+      "median_combined_memory_mib": 1140.34375
+    }
+  },
+  "yanetes": {
+    "tag": "ya-final1",
+    "build": "2026-11-01T07:31:24Z\ntag=ya-final1 context=ya namespace=bench-ya-final1 nodes=30001 pods=10000 settle=180\n5d78e61aab745baf901a6690dcd2de27e041b2b24d2f858944a62c8882824dca  /work/bin/perf\nf5a4385a2ae1b9dd7f8acae18e002a75c0ebba124ae9d7259aa8dadb50711f46  /work/bin/kwok\nc0986474769f653580c7c151c6085115484505794bb940337858a1d44945d6a2  /work/src/hack/bench/run.sh\n8de22a11f1f3657eb9f7acd9503125855d1403756a0b561eab94cd1f1fbcf68d  /work/src/hack/bench/observe.py\nc2a05d417354e8dbbcb8ed8de10d4b3f54f430229c93b8a88493c4635fb7be0f  /work/perf/all.yaml\n{\"major\":\"1\",\"minor\":\"37\",\"gitVersion\":\"v1.37.1+ya\",\"platform\":\"linux/amd64\"}kwok version v0.8.0 go1.26.0 (linux/amd64)\n{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"37\",\n    \"gitVersion\": \"v1.37.1\",\n    \"gitCommit\": \"f78e722310e50bcaca9276be22276d9e91d91308\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-09-23T17:10:04Z\",\n    \"goVersion\": \"go1.26.8\",\n    \"compiler\": \"gc\",\n    \"platform\": \"linux/amd64\"\n  },\n  \"kustomizeVersion\": \"v5.8.1\"\n}\n",
+    "timeline": {
+      "run-start": 1793518284.648476,
+      "create-nodes-start": 1793518285.4847522,
+      "create-nodes-end": 1793518293.2024798,
+      "settle-start": 1793518373.0308416,
+      "settle-end": 1793518553.041307,
+      "lists-json-first-start": 1793518590.2286298,
+      "lists-json-first-end": 1793518593.3929238,
+      "lists-json-1-start": 1793518593.4034715,
+      "lists-json-1-end": 1793518600.4847875,
+      "lists-json-2-start": 1793518600.4965472,
+      "lists-json-2-end": 1793518607.5948565,
+      "lists-json-3-start": 1793518607.6050625,
+      "lists-json-3-end": 1793518614.7165837,
+      "lists-protobuf-first-start": 1793518614.7257082,
+      "lists-protobuf-first-end": 1793518618.0933537,
+      "lists-protobuf-1-start": 1793518618.104821,
+      "lists-protobuf-1-end": 1793518622.0326333,
+      "lists-protobuf-2-start": 1793518622.0439086,
+      "lists-protobuf-2-end": 1793518625.5962417,
+      "lists-protobuf-3-start": 1793518625.6055918,
+      "lists-protobuf-3-end": 1793518629.2805939,
+      "create-pods-start": 1793518629.3000708,
+      "create-pods-end": 1793518657.2797866,
+      "all-running": 1793518729.6345565,
+      "run-end": 1793518729.658988
+    },
+    "preflight": {
+      "empty": true,
+      "old_kwok_leases": 0,
+      "background_nodes": 3,
+      "background_pods": 14
+    },
+    "create-nodes": {
+      "scenario": "create node",
+      "format": "protobuf",
+      "count": 30001,
+      "workers": 200,
+      "seconds": 7.691516192,
+      "successful_per_second": 3900.531345328799,
+      "failed": 0,
+      "latency_ms": {
+        "max": 213.6175,
+        "p50": 47.87442,
+        "p90": 65.671832,
+        "p99": 111.535053
+      },
+      "response_bytes": 13110437,
+      "response_content_types": {
+        "application/vnd.kubernetes.protobuf": 30001
+      }
+    },
+    "create-pods": {
+      "scenario": "create pod",
+      "format": "protobuf",
+      "count": 10000,
+      "workers": 200,
+      "seconds": 27.904433563,
+      "successful_per_second": 358.3659914623582,
+      "failed": 0,
+      "latency_ms": {
+        "max": 828.310468,
+        "p50": 561.6011,
+        "p90": 662.236799,
+        "p99": 783.907287
+      },
+      "response_bytes": 6830000,
+      "response_content_types": {
+        "application/vnd.kubernetes.protobuf": 10000
+      }
+    },
+    "ready": {
+      "scenario": "ready",
+      "count": 30001,
+      "seconds": 79.65957736968994,
+      "poll_interval_seconds": 5
+    },
+    "ready-after-settle": {
+      "scenario": "ready",
+      "count": 30001,
+      "seconds": 10.973069190979004,
+      "poll_interval_seconds": 5
+    },
+    "running": {
+      "scenario": "running",
+      "count": 10000,
+      "seconds": 100.28220653533936,
+      "poll_interval_seconds": 5
+    },
+    "leases": {
+      "scenario": "lease ages at response completion",
+      "count": 30001,
+      "list_seconds": 3.685739517211914,
+      "observed_at": 1793518556.7507832,
+      "age_seconds": {
+        "p50": 13.134135246276855,
+        "p90": 20.445128202438354,
+        "p99": 22.16525912284851,
+        "max": 22.505085229873657
+      }
+    },
+    "table-1": {
+      "scenario": "kubectl table",
+      "count": 30001,
+      "seconds": 11.090086221694946
+    },
+    "table-2": {
+      "scenario": "kubectl table",
+      "count": 30001,
+      "seconds": 11.189577341079712
+    },
+    "lists-json": {
+      "first": {
+        "scenario": "list nodes+pods",
+        "format": "json",
+        "count": 1,
+        "workers": 1,
+        "seconds": 3.116272426,
+        "successful_per_second": 0.32089620652440354,
+        "failed": 0,
+        "latency_ms": {
+          "max": 3116.251886,
+          "p50": 3116.251886,
+          "p90": 3116.251886,
+          "p99": 3116.251886
+        },
+        "response_bytes": 59563329,
+        "response_content_types": {
+          "application/json": 2
+        }
+      },
+      "repeats": [
+        {
+          "scenario": "list nodes+pods",
+          "format": "json",
+          "count": 8,
+          "workers": 4,
+          "seconds": 6.971652968,
+          "successful_per_second": 1.1475040477086467,
+          "failed": 0,
+          "latency_ms": {
+            "max": 3772.618967,
+            "p50": 3259.223605,
+            "p90": 3772.618967,
+            "p99": 3772.618967
+          },
+          "response_bytes": 476429894,
+          "response_content_types": {
+            "application/json": 16
+          }
+        },
+        {
+          "scenario": "list nodes+pods",
+          "format": "json",
+          "count": 8,
+          "workers": 4,
+          "seconds": 7.011057751,
+          "successful_per_second": 1.1410546431255606,
+          "failed": 0,
+          "latency_ms": {
+            "max": 3690.771162,
+            "p50": 3461.692138,
+            "p90": 3690.771162,
+            "p99": 3690.771162
+          },
+          "response_bytes": 476336625,
+          "response_content_types": {
+            "application/json": 16
+          }
+        },
+        {
+          "scenario": "list nodes+pods",
+          "format": "json",
+          "count": 8,
+          "workers": 4,
+          "seconds": 7.017487207,
+          "successful_per_second": 1.1400092032971483,
+          "failed": 0,
+          "latency_ms": {
+            "max": 3872.791805,
+            "p50": 3506.517301,
+            "p90": 3872.791805,
+            "p99": 3872.791805
+          },
+          "response_bytes": 476244088,
+          "response_content_types": {
+            "application/json": 16
+          }
+        }
+      ],
+      "median_batch_seconds": 7.011057751,
+      "batch_range_seconds": [
+        6.971652968,
+        7.017487207
+      ],
+      "median_bytes_per_pair": 59542078.125
+    },
+    "lists-protobuf": {
+      "first": {
+        "scenario": "list nodes+pods",
+        "format": "protobuf",
+        "count": 1,
+        "workers": 1,
+        "seconds": 3.327399506,
+        "successful_per_second": 0.3005349968336504,
+        "failed": 0,
+        "latency_ms": {
+          "max": 3327.380196,
+          "p50": 3327.380196,
+          "p90": 3327.380196,
+          "p99": 3327.380196
+        },
+        "response_bytes": 28612587,
+        "response_content_types": {
+          "application/vnd.kubernetes.protobuf": 2
+        }
+      },
+      "repeats": [
+        {
+          "scenario": "list nodes+pods",
+          "format": "protobuf",
+          "count": 8,
+          "workers": 4,
+          "seconds": 3.845254165,
+          "successful_per_second": 2.080486661406425,
+          "failed": 0,
+          "latency_ms": {
+            "max": 2212.04303,
+            "p50": 1833.011041,
+            "p90": 2212.04303,
+            "p99": 2212.04303
+          },
+          "response_bytes": 228852780,
+          "response_content_types": {
+            "application/vnd.kubernetes.protobuf": 16
+          }
+        },
+        {
+          "scenario": "list nodes+pods",
+          "format": "protobuf",
+          "count": 8,
+          "workers": 4,
+          "seconds": 3.454136162,
+          "successful_per_second": 2.3160638795917854,
+          "failed": 0,
+          "latency_ms": {
+            "max": 1791.491648,
+            "p50": 1699.855538,
+            "p90": 1791.491648,
+            "p99": 1791.491648
+          },
+          "response_bytes": 228827260,
+          "response_content_types": {
+            "application/vnd.kubernetes.protobuf": 16
+          }
+        },
+        {
+          "scenario": "list nodes+pods",
+          "format": "protobuf",
+          "count": 8,
+          "workers": 4,
+          "seconds": 3.611597625,
+          "successful_per_second": 2.2150861836387437,
+          "failed": 0,
+          "latency_ms": {
+            "max": 1918.825344,
+            "p50": 1734.340043,
+            "p90": 1918.825344,
+            "p99": 1918.825344
+          },
+          "response_bytes": 228802092,
+          "response_content_types": {
+            "application/vnd.kubernetes.protobuf": 16
+          }
+        }
+      ],
+      "median_batch_seconds": 3.611597625,
+      "batch_range_seconds": [
+        3.454136162,
+        3.845254165
+      ],
+      "median_bytes_per_pair": 28603407.5
+    },
+    "control-plane": {
+      "components": {
+        "yapi": {
+          "samples": 437,
+          "sampled_seconds": 444.5266466140747,
+          "cpu_seconds": 626.161713,
+          "average_cpu_cores": 1.4086033261884874,
+          "maximum_memory_mib": 2005.3515625,
+          "median_memory_mib": 807.00390625,
+          "throttled_seconds": 0.0
+        },
+        "nanny": {
+          "samples": 437,
+          "sampled_seconds": 444.5266466140747,
+          "cpu_seconds": 936.966665,
+          "average_cpu_cores": 2.107785151096797,
+          "maximum_memory_mib": 997.2421875,
+          "median_memory_mib": 783.53125,
+          "throttled_seconds": 0.0
+        },
+        "yplanner": {
+          "samples": 437,
+          "sampled_seconds": 444.5266466140747,
+          "cpu_seconds": 94.199573,
+          "average_cpu_cores": 0.21190984548960318,
+          "maximum_memory_mib": 469.90625,
+          "median_memory_mib": 265.22265625,
+          "throttled_seconds": 0.0
+        }
+      },
+      "total_cpu_seconds": 1657.327951,
+      "total_average_cpu_cores": 3.728298322774888,
+      "maximum_combined_memory_mib": 2999.67578125,
+      "median_combined_memory_mib": 1854.453125
+    },
+    "control-plane-settled": {
+      "components": {
+        "yapi": {
+          "samples": 30,
+          "sampled_seconds": 29.554810523986816,
+          "cpu_seconds": 39.769677,
+          "average_cpu_cores": 1.3456244954682675,
+          "maximum_memory_mib": 798.98828125,
+          "median_memory_mib": 798.0546875,
+          "throttled_seconds": 0.0
+        },
+        "nanny": {
+          "samples": 30,
+          "sampled_seconds": 29.554810523986816,
+          "cpu_seconds": 69.413978,
+          "average_cpu_cores": 2.348652445044887,
+          "maximum_memory_mib": 803.08984375,
+          "median_memory_mib": 784.953125,
+          "throttled_seconds": 0.0
+        },
+        "yplanner": {
+          "samples": 30,
+          "sampled_seconds": 29.554810523986816,
+          "cpu_seconds": 0.180017,
+          "average_cpu_cores": 0.006090954291650673,
+          "maximum_memory_mib": 266.02734375,
+          "median_memory_mib": 266.02734375,
+          "throttled_seconds": 0.0
+        }
+      },
+      "total_cpu_seconds": 109.36367200000001,
+      "total_average_cpu_cores": 3.7003678948048053,
+      "maximum_combined_memory_mib": 1867.3046875,
+      "median_combined_memory_mib": 1849.509765625
+    },
+    "storage": {
+      "components": {
+        "ydb": {
+          "samples": 443,
+          "sampled_seconds": 443.75823974609375,
+          "cpu_seconds": 860.538143,
+          "average_cpu_cores": 1.9392048776206978,
+          "maximum_memory_mib": 13686.18359375,
+          "median_memory_mib": 11662.6953125,
+          "throttled_seconds": 0.0
+        }
+      },
+      "total_cpu_seconds": 860.538143,
+      "total_average_cpu_cores": 1.9392048776206978,
+      "maximum_combined_memory_mib": 13686.18359375,
+      "median_combined_memory_mib": 11662.6953125
+    },
+    "storage-settled": {
+      "components": {
+        "ydb": {
+          "samples": 29,
+          "sampled_seconds": 28.11184787750244,
+          "cpu_seconds": 59.37502,
+          "average_cpu_cores": 2.1120995054728184,
+          "maximum_memory_mib": 12174.86328125,
+          "median_memory_mib": 12045.4921875,
+          "throttled_seconds": 0.0
+        }
+      },
+      "total_cpu_seconds": 59.37502,
+      "total_average_cpu_cores": 2.1120995054728184,
+      "maximum_combined_memory_mib": 12174.86328125,
+      "median_combined_memory_mib": 12045.4921875
+    }
+  },
+  "notes": {
+    "lists": "One pair is a node LIST and an empty pod LIST; repeated batches contain 8 pairs, 4 workers, 3 repeats. Compression disabled.",
+    "memory": "cgroup memory.current includes page cache; maximum of one-second samples, not RSS or the kernel lifetime peak.",
+    "cpu": "CPU time delta / elapsed wall time. Settled window is the last 30 seconds of the 180-second pause."
+  }
+}

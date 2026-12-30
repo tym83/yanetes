@@ -1,0 +1,5 @@
+apiVersion: v2
+name: yanetes-rd
+description: "The application definitions of the yanetes repository"
+type: application
+version: 0.1.0
