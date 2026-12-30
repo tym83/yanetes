@@ -57,5 +57,6 @@ A NetworkPolicy admits other pods to the port of the API only. YDB asks nobody f
 
 - There are no HorizontalPodAutoscalers, no binding of PersistentVolumes, and no signing of certificates, because nanny has no controllers for them.
 - `kubectl apply --server-side` merges objects without field ownership, and there are no `managedFields`.
+- yplanner ignores `topologySpreadConstraints`. Pod anti-affinity works.
 - The control plane is outside of the pod network of the ordered cluster. It reaches the machines, and so `kubectl logs`, `exec` and `port-forward` work, but not the pods. An admission webhook or an aggregated API works only from a pod with `hostNetwork: true`, and `kubectl proxy` does not reach pods and Services.
 - A worker holds a token of its own, but there is no Node authorizer: that token may read every Secret of the ordered cluster.

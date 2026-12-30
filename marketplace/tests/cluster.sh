@@ -107,7 +107,9 @@ before=$(host get pods -l yanetes.io/role=control-plane -o name)
 helm upgrade demo "$apps/yanetes" -n "$space" -f "$work/values.yaml" --set workers.replicas=1 >/dev/null
 until_ok 120 "the second machine is gone" bash -c "! kubectl --context kind-$name -n $space get vmi demo-worker-1"
 [ "$(host get pods -l yanetes.io/role=control-plane -o name)" = "$before" ] || fail "scaling the workers restarted the control plane"
-until_ok 600 "both replicas moved to the worker that is left" bash -c "[ \"\$(kubectl --kubeconfig $work/demo.conf get pods -l app=web --field-selector spec.nodeName=demo-worker-0 --no-headers | grep -c '1/1 *Running')\" = 2 ]"
+# The two of them may not share a node, so one is left and one waits.
+until_ok 600 "one replica runs and the other waits" bash -c "[ \"\$(kubectl --kubeconfig $work/demo.conf get pods -l app=web --no-headers | awk '{print \$3}' | sort | xargs)\" = 'Pending Running' ]"
+ya scale deploy/web --replicas=1
 
 say "the control plane is replaced"
 host delete "$before" --wait >/dev/null
