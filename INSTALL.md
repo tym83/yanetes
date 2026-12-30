@@ -1,5 +1,7 @@
 # Install Яnetes
 
+[Русская версия](INSTALL.ru.md)
+
 Яnetes is a Kubernetes whose API server, controllers and scheduler are written
 from scratch: the API server in C++ with its objects in YDB, the rest in Go. The
 nodes run the usual kubelet and containerd. It is a research prototype. You
@@ -123,7 +125,8 @@ not need, such as `cozystack.keycloak`, and Enter installs them. If you see such
 a question, press Ctrl-C: nothing is created until the last one is answered.
 Then use the manifest.
 
-`tap` does not verify signatures. The catalog is signed by the workflow that
+`tap` verifies a signature only when it is told whose it has to be, with the flags
+`--certificate-identity` and `--certificate-oidc-issuer`. The catalog is signed by the workflow that
 built it, and [cosign](https://docs.sigstore.dev/cosign/system_config/installation/)
 verifies that before you connect it:
 

@@ -2,9 +2,9 @@
 
 [English version](README.md)
 
-Яnetes — реализация управляющего слоя Kubernetes на
+Яnetes — реализация control plane Kubernetes на
 [userver](https://github.com/userver-framework/userver) и
-[YDB](https://github.com/ydb-platform/ydb). API-сервер, контроллеры и планировщик
+[YDB](https://github.com/ydb-platform/ydb). API-сервер, контроллеры и скедулер
 написаны с нуля. Приложения запускают обычные kubelet, kube-proxy, containerd,
 flannel и CoreDNS; kubectl и Helm обращаются к Kubernetes API.
 
@@ -12,10 +12,14 @@ flannel и CoreDNS; kubectl и Helm обращаются к Kubernetes API.
 |---|---|---|
 | **yapi** | API-сервер: C++20, userver, YDB как единственное хранилище | `yapi/` |
 | **nanny** | Контроллеры (deployments, statefulsets, jobs, GC, квоты, …), Go | `pkg/nanny/`, `cmd/nanny/` |
-| **yplanner** | Планировщик с affinity, host ports и вытеснением, Go | `pkg/yplanner/`, `cmd/yplanner/` |
+| **yplanner** | Скедулер с affinity, host ports и вытеснением, Go | `pkg/yplanner/`, `cmd/yplanner/` |
 | **superapp** | Подключаемые политики namespace, admission и API сервисов | `pkg/superapp/`, `cmd/superapp/` |
 | **ya** | Клиент сервисов дистрибутива | `cmd/ya/` |
 | Узлы | Апстримные kubelet, kube-proxy, containerd, flannel, CoreDNS | `hack/workshop/`, `deploy/addons/` |
+
+## Установка
+
+[INSTALL.ru.md](INSTALL.ru.md) рассказывает, как установить Яnetes из каталога Cozystack, с помощью Helm в любом Kubernetes и в kind. Вы получите control plane в одном поде и kubeconfig к нему. Рабочие ноды — виртуальные машины, заказывать их необязательно, но без них поды не запускаются. Там же описано, как установить справочник и пять [упражнений в браузере](marketplace/labs).
 
 ## Сервисы namespace
 
@@ -27,8 +31,8 @@ flannel и CoreDNS; kubectl и Helm обращаются к Kubernetes API.
 изменений. Плюс добавляет приоритет и постоянный учёт баллов с обменом на CPU.
 
 Этот же клиент работает с Helm и Элементами, капчей, Алисой, преобразованием
-версий Product, реорганизацией namespaces, музеем и именами выпусков.
-Отдельный профиль планировщика `yanetes-1922` выбирает узлы с помощью модели
+версий Product, реорганизацией namespaces, музеем и именами релизов.
+Отдельный профиль скедулера `yanetes-1922` выбирает узлы с помощью модели
 ранжирования. Команды и границы сервисов описаны в
 [SERVICES.ru.md](docs/SERVICES.ru.md). Обычные namespaces работают стандартным
 путём.
@@ -43,7 +47,7 @@ C++ — **18/18**, тесты Go-пакетов и проверки с race dete
 отказы и сохранность баллов Плюса после перезапуска.
 
 Свежая пара измерений использовала **30 001 узел KWOK и 10 000 имитируемых
-подов**. У каждой ВМ управляющего слоя 4 vCPU и 8 GiB, у каждого внешнего
+подов**. У каждой ВМ control plane 4 vCPU и 8 GiB, у каждого внешнего
 контейнера хранилища лимиты 8 CPU и 16 GiB. ВМ находятся на разных хостах workshop.
 
 | Сценарий | Upstream | Яnetes |
@@ -67,7 +71,7 @@ Conformance не означает наличия всех возможносте
 по bearer-токенам; клиентских x509 и bootstrap через CSR пока нет. В nanny
 отсутствуют HPA, привязка PV и подписание сертификатов. Defaulting и валидация
 встроенных типов частично написаны вручную. На стенде один экземпляр
-управляющего слоя и один local-YDB; переключение при отказе не проверялось.
+control plane и один local-YDB; переключение при отказе не проверялось.
 
 ## Сборка и запуск
 
