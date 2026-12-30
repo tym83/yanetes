@@ -1,0 +1,4 @@
+# Calico gives pods, and so the machines, addresses that all others can reach.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking: {disableDefaultCNI: true, podSubnet: 10.244.0.0/16}
