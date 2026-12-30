@@ -390,7 +390,7 @@ ya --kubeconfig yanetes.kubeconfig --superapp https://localhost:7443 -n shop sta
 
 | What you see | What to do |
 | --- | --- |
-| Pods in the ordered cluster stay `Pending`, `0/0 nodes are available` | The cluster has no workers. Set `workers.replicas` to 1 or more |
+| Pods in the ordered cluster stay `Pending`, and `kubectl get nodes` finds none | The cluster has no workers. Set `workers.replicas` to 1 or more |
 | The pod of the control plane stays `Pending` | `kubectl describe pod` names the reason. The pod needs an amd64 node and 936 MiB of memory; in a tenant, look at the quota as well |
 | `superapp runs on a worker: set workers.replicas to 1 or more` | The services were switched on for a cluster without workers |
 | `x509: certificate is valid for ..., not ...` | The kubeconfig has an address that the certificate does not name. Keep `--tls-server-name <service>.<namespace>.svc`, or set `host` to that address |
