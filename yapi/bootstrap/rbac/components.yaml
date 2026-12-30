@@ -64,3 +64,18 @@ items:
   - kind: ServiceAccount
     name: coredns
     namespace: kube-system
+# yapi itself, as the kubelets see it: logs, exec, port-forward and metrics.
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRoleBinding
+  metadata:
+    name: yanetes:kubelet-client
+    annotations:
+      rbac.authorization.kubernetes.io/autoupdate: "true"
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: ClusterRole
+    name: system:kubelet-api-admin
+  subjects:
+  - apiGroup: rbac.authorization.k8s.io
+    kind: User
+    name: yapi-kubelet-client

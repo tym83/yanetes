@@ -25,7 +25,15 @@ bool SameName(std::string_view a, std::string_view b) {
            std::equal(a.begin(), a.end(), b.begin(), [](char x, char y) { return std::tolower(x) == std::tolower(y); });
 }
 
+std::string& TokenStorage() {
+    static std::string token;
+    return token;
+}
+
 }  // namespace
+
+void SetToken(std::string token) { TokenStorage() = std::move(token); }
+const std::string& Token() { return TokenStorage(); }
 
 struct Connection::Impl {
     io::TlsWrapper tls;
@@ -64,6 +72,7 @@ std::unique_ptr<Connection> Connection::Open(const userver::formats::json::Value
 void Connection::Request(const std::string& method, const std::string& target, const Headers& headers, Deadline deadline) {
     std::string req = method + " " + target + " HTTP/1.1\r\n";
     for (const auto& [k, v] : headers) req += k + ": " + v + "\r\n";
+    if (!Token().empty()) req += "Authorization: Bearer " + Token() + "\r\n";
     req += "\r\n";
     if (impl_->tls.SendAll(req.data(), req.size(), deadline) != req.size()) {
         throw ApiError(502, "InternalError", "the kubelet closed the connection");

@@ -1,5 +1,7 @@
 #include <auth.hpp>
 
+#include <kubelet.hpp>
+
 #include <fstream>
 #include <sstream>
 
@@ -142,6 +144,13 @@ Auth::Auth(const userver::components::ComponentConfig& config, const userver::co
         static_[fields[0]] = u;
     }
 
+    auto kubelet_token = config["kubelet-token-file"].As<std::string>("");
+    if (!kubelet_token.empty()) {
+        auto token = ReadFile(kubelet_token);
+        token.erase(token.find_last_not_of(" \r\n") + 1);
+        kubelet::SetToken(std::move(token));
+    }
+
     auto key_file = config["service-account-key-file"].As<std::string>("");
     if (!key_file.empty()) {
         keys_ = std::make_unique<Keys>(ReadFile(key_file));
@@ -161,6 +170,9 @@ properties:
     tokens-file:
         type: string
         description: static bearer tokens, in the format of kube-apiserver's --token-auth-file
+    kubelet-token-file:
+        type: string
+        description: bearer token yapi shows to kubelets; none is sent when empty
     service-account-key-file:
         type: string
         description: PEM RSA private key that signs service account tokens

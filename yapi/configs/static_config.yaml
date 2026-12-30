@@ -54,6 +54,8 @@ components_manager:
         yapi-bootstrap: {}
         yapi-auth:
             tokens-file: $tokens-file
+            kubelet-token-file: $kubelet-token-file
+            kubelet-token-file#fallback: ''
             service-account-key-file: $service-account-key-file
             service-account-key-file#fallback: ''
             service-account-issuer: $service-account-issuer

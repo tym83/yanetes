@@ -13,6 +13,11 @@ namespace yapi::kubelet {
 
 using Headers = std::vector<std::pair<std::string, std::string>>;
 
+// The bearer token yapi shows to kubelets, so that they need not serve
+// anonymous callers. Set once at the start; empty sends none.
+void SetToken(std::string token);
+const std::string& Token();
+
 // One HTTP/1.1 exchange with a kubelet over TLS. The kubelet's serving
 // certificate is its own, self-signed, so it is not checked, as upstream
 // does not check it without --kubelet-certificate-authority.

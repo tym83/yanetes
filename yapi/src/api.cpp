@@ -1688,6 +1688,7 @@ std::string Api::Proxy(const http::HttpRequest& request, const Resource& r, cons
     }
     std::string host;
     bool verify = true;
+    bool to_kubelet = false;
     if (IsPod(r)) {
         auto pod = store_.Get(r, ns, name);
         if (!pod) throw NotFound("pods", "", name);
@@ -1746,6 +1747,8 @@ std::string Api::Proxy(const http::HttpRequest& request, const Resource& r, cons
         }
         if (port.empty()) port = std::to_string((*node)["status"]["daemonEndpoints"]["kubeletEndpoint"]["Port"].As<int>(10250));
         if (scheme.empty()) scheme = port == "10250" ? "https" : "http";
+        // Only the kubelet itself gets the token, not other ports of the node.
+        to_kubelet = scheme == "https" && port == std::to_string((*node)["status"]["daemonEndpoints"]["kubeletEndpoint"]["Port"].As<int>(10250));
         verify = false;  // the kubelet's own certificate, as upstream
     }
     // Pods and services serve whatever certificate they have; upstream
@@ -1767,6 +1770,7 @@ std::string Api::Proxy(const http::HttpRequest& request, const Resource& r, cons
         if (h == "Authorization" || h == "Host" || h == "Content-Length" || h == "Connection") continue;
         headers.emplace(h, request.GetHeader(h));
     }
+    if (to_kubelet && !kubelet::Token().empty()) headers["Authorization"] = "Bearer " + kubelet::Token();
     out.headers(headers);
     std::shared_ptr<client::Response> answer;
     try {
