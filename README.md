@@ -18,6 +18,14 @@ Kubernetes API.
 | **ya** | Client for the distribution's services | `cmd/ya/` |
 | Node side | Upstream kubelet, kube-proxy, containerd, flannel, CoreDNS | `hack/workshop/`, `deploy/addons/` |
 
+## Install
+
+[INSTALL.md](INSTALL.md) installs Яnetes from the catalog of Cozystack, with Helm
+in any Kubernetes, and in kind. You get a control plane in one pod with a
+kubeconfig; workers are virtual machines and are optional. Without them no pod
+runs. The same page installs the handbook and five
+[browser labs](marketplace/labs).
+
 ## Namespace services
 
 `ya enable` connects a namespace to the optional services. Pods pass five
@@ -74,7 +82,8 @@ control-plane instance and one local-YDB instance; failover has not been tested.
 Builds and heavy checks run in the workshop cluster: a builder pod, storage
 pods and virtual machines. Prepare that environment using
 [HANDOFF.md](docs/HANDOFF.md), which also documents the existing stand's legacy
-paths. The scripts are not a general-purpose laptop installer.
+paths. The scripts are not a general-purpose laptop installer;
+[INSTALL.md](INSTALL.md) is.
 
 ```sh
 NS=tenant-yandexnetes hack/dev/build.sh
