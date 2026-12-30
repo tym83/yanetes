@@ -1770,7 +1770,7 @@ std::string Api::Proxy(const http::HttpRequest& request, const Resource& r, cons
         if (h == "Authorization" || h == "Host" || h == "Content-Length" || h == "Connection") continue;
         headers.emplace(h, request.GetHeader(h));
     }
-    if (to_kubelet && !kubelet::Token().empty()) headers["Authorization"] = "Bearer " + kubelet::Token();
+    if (to_kubelet && !kubelet::Token().empty()) headers.emplace(std::string("Authorization"), "Bearer " + kubelet::Token());
     out.headers(headers);
     std::shared_ptr<client::Response> answer;
     try {
