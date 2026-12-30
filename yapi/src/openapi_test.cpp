@@ -10,7 +10,7 @@ namespace {
 
 using userver::formats::json::FromString;
 
-TEST(OpenApi, IndexNamesEveryDocument) {
+UTEST(OpenApi, IndexNamesEveryDocument) {
     const auto dir = std::filesystem::temp_directory_path() / "yapi-openapi-test";
     std::filesystem::remove_all(dir);
     std::filesystem::create_directories(dir / "v3");
@@ -18,7 +18,7 @@ TEST(OpenApi, IndexNamesEveryDocument) {
     std::ofstream(dir / "v3/apis__apps__v1_openapi.json") << "{}";
     std::ofstream(dir / "v3/README.md") << "not a document";
 
-    const yapi::Registry registry;
+    const auto& registry = yapi::Registry::Builtin();
     const yapi::openapi::Documents docs(dir.string());
     const auto paths = FromString(docs.V3Index(registry))["paths"];
     EXPECT_EQ(paths.GetSize(), 2);
@@ -30,9 +30,9 @@ TEST(OpenApi, IndexNamesEveryDocument) {
     std::filesystem::remove_all(dir);
 }
 
-TEST(OpenApi, IndexWithoutDocumentsIsEmpty) {
+UTEST(OpenApi, IndexWithoutDocumentsIsEmpty) {
     const yapi::openapi::Documents docs("/nowhere");
-    EXPECT_EQ(FromString(docs.V3Index(yapi::Registry{}))["paths"].GetSize(), 0);
+    EXPECT_EQ(FromString(docs.V3Index(yapi::Registry::Builtin()))["paths"].GetSize(), 0);
 }
 
 }  // namespace
