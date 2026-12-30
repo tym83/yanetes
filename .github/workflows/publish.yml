@@ -4,8 +4,8 @@ name: publish
 # Cozystack, the charts for any Kubernetes, and ya. The images, the catalog and
 # the charts are signed with cosign without a stored key.
 #
-#   git tag v0.1.0 && git push origin v0.1.0
-#   gh workflow run publish.yml --ref main -f version=v0.1.0
+#   git tag v0.1.1 && git push origin v0.1.1
+#   gh workflow run publish.yml --ref main -f version=v0.1.1
 #
 # It is started from main and takes the tree from the tag. A keyless signature
 # names the workflow and the ref it ran from; started from tags, every version

@@ -29,6 +29,6 @@ The workflow `catalog.yml` does all of this for every pull request. It also buil
 
 1. Set the version in `index/yanetes.yaml`, `INSTALL.md` and `INSTALL.ru.md`. `make check` compares the first two.
 2. Merge, and push the tag.
-3. Run `gh workflow run publish.yml --ref main -f version=v0.1.0`. It builds the images, publishes and signs them, the catalog and the charts, attaches `ya` to the release on GitHub, and checks that everything can be downloaded without an account.
+3. Run `gh workflow run publish.yml --ref main -f version=v0.1.1`. It builds the images, publishes and signs them, the catalog and the charts, attaches `ya` to the release on GitHub, and checks that everything can be downloaded without an account.
 
 GitHub makes a new package private. The last step fails until the packages are made public, which can be done only in their settings on the web; then run the failed job again.

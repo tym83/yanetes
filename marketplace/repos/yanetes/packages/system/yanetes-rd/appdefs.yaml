@@ -34,6 +34,9 @@ apps:
     weight: 30
   - component: yanetes-workbench
     makesReleases: true
+    # The applications it orders. Each one is a release of its own, named
+    # <workbench>-<part>, and the tenant sees what the application shows.
+    parts: [yanetes, yanetes-handbook, yanetes-lab]
     kind: YanetesWorkbench
     singular: Яnetes Workbench
     plural: Яnetes Workbenches
