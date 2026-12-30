@@ -39,16 +39,30 @@ func (a *app) applyObjects(items ...map[string]any) error {
 	return nil
 }
 
+// serviceObjects is how the cluster reaches the superapp service: at a fixed
+// address outside of it, or in its own pods when ip is empty.
+func serviceObjects(ip string, port int) []map[string]any {
+	spec := map[string]any{"ports": []any{map[string]any{"name": "https", "port": 443, "targetPort": port}}}
+	service := object("v1", "Service", "superapp", superapp.SystemNamespace, map[string]any{"spec": spec})
+	if ip == "" {
+		spec["selector"] = map[string]string{"app": "superapp"}
+		return []map[string]any{service}
+	}
+	return []map[string]any{service, object("v1", "Endpoints", "superapp", superapp.SystemNamespace, map[string]any{"subsets": []any{
+		map[string]any{"addresses": []any{map[string]string{"ip": ip}}, "ports": []any{map[string]any{"name": "https", "port": port}}}}})}
+}
+
 func (a *app) install(args []string) error {
 	flags := flag.NewFlagSet("install", flag.ContinueOnError)
 	ip := flags.String("endpoint-ip", "", "IP of the running superapp service")
+	inCluster := flags.Bool("in-cluster", false, "the service runs in this cluster, in pods labelled app=superapp of "+superapp.SystemNamespace)
 	port := flags.Int("port", 7443, "HTTPS service port")
 	caFile := flags.String("ca-file", "", "CA that signed the superapp serving certificate")
 	if err := flags.Parse(args); err != nil {
 		return err
 	}
-	if net.ParseIP(*ip) == nil || *caFile == "" || *port < 1 || *port > 65535 {
-		return fmt.Errorf("install requires --endpoint-ip IP --ca-file FILE and a valid port")
+	if (net.ParseIP(*ip) == nil) != *inCluster || *caFile == "" || *port < 1 || *port > 65535 {
+		return fmt.Errorf("install requires --endpoint-ip IP or --in-cluster, --ca-file FILE and a valid port")
 	}
 	ca, err := os.ReadFile(*caFile)
 	if err != nil {
@@ -58,6 +72,9 @@ func (a *app) install(args []string) error {
 	ns := superapp.SystemNamespace
 	a.namespace = ns
 	if err := a.applyObjects(object("v1", "Namespace", ns, "", nil)); err != nil {
+		return err
+	}
+	if err := a.applyObjects(serviceObjects(*ip, *port)...); err != nil {
 		return err
 	}
 	if err := a.applyObjects(
@@ -75,8 +92,6 @@ func (a *app) install(args []string) error {
 			"roleRef":  map[string]string{"apiGroup": "rbac.authorization.k8s.io", "kind": "ClusterRole", "name": "yanetes-superapp"},
 			"subjects": []any{map[string]string{"kind": "ServiceAccount", "name": "superapp", "namespace": ns}},
 		}),
-		object("v1", "Service", "superapp", ns, map[string]any{"spec": map[string]any{"ports": []any{map[string]any{"name": "https", "port": 443, "targetPort": *port}}}}),
-		object("v1", "Endpoints", "superapp", ns, map[string]any{"subsets": []any{map[string]any{"addresses": []any{map[string]string{"ip": *ip}}, "ports": []any{map[string]any{"name": "https", "port": *port}}}}}),
 		object("scheduling.k8s.io/v1", "PriorityClass", "ya-economy", "", map[string]any{"value": 1000, "globalDefault": false, "description": "Economy placement"}),
 		object("scheduling.k8s.io/v1", "PriorityClass", "ya-comfort-plus", "", map[string]any{"value": 2000, "globalDefault": false, "description": "Comfort+ placement"}),
 		object("scheduling.k8s.io/v1", "PriorityClass", "ya-plus", "", map[string]any{"value": 3000, "globalDefault": false, "description": "Plus subscriber placement"}),
