@@ -72,7 +72,8 @@ host get secret demo-admin-kubeconfig -o go-template='{{index .data "admin.svc" 
 sudo ip route replace "$(host get svc demo -o jsonpath='{.spec.clusterIP}')" via "$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$name-control-plane")"
 kubectl --kubeconfig "$work/demo.conf" config set-cluster yanetes --server "https://$(host get svc demo -o jsonpath='{.spec.clusterIP}'):6443" --tls-server-name "demo.$space.svc" >/dev/null
 ya version
-ya get --raw /openapi/v3 | grep -q apis/apps/v1 || fail "the API publishes no schemas, so kubectl apply does not work"
+ya get --raw /openapi/v3 >"$work/index"
+grep -q apis/apps/v1 "$work/index" || fail "the API publishes no schemas, so kubectl apply does not work"
 two_ready() { [ "$(ya get nodes --no-headers | grep -c ' Ready ')" = 2 ]; }
 until_ok 1200 "two workers are Ready" two_ready
 ya get nodes -o wide
@@ -96,7 +97,8 @@ if ya --request-timeout=20s get --raw /api/v1/namespaces/default/services/http:w
 [ "$(ya auth can-i get secrets -A --as system:node:demo-worker-0 --as-group system:nodes)" = yes ] || fail "a node may not read Secrets any more: change the README"
 
 say "the kubelet"
-host logs -l vm.kubevirt.io/name=demo-worker-0 -c guest-console-log --tail=-1 | grep -m1 yanetes-node-setup || fail "the console does not show the installation"
+host logs -l vm.kubevirt.io/name=demo-worker-0 -c guest-console-log --tail=-1 >"$work/console"
+grep -m1 yanetes-node-setup "$work/console" || fail "the console does not show the installation"
 node=$(ya get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
 code=$(curl -sk -o /dev/null -w '%{http_code}' "https://$node:10250/pods")
 [ "$code" = 401 ] || fail "the kubelet answers $code to a stranger"
@@ -147,6 +149,9 @@ until_ok 240 "Yandex Tank has passed the pod" matching
 until_ok 60 "the pod is hired and Ready" ya -n shop wait --for=condition=Ready pod/candidate --timeout=5s
 "${app[@]}" status
 "${app[@]}" get pods
+ya create namespace plain
+"$work/ya" --kubeconfig "$work/demo.conf" --superapp https://localhost:17443 -n plain enable --features=search
+"$work/ya" --kubeconfig "$work/demo.conf" --superapp https://localhost:17443 -n plain status
 kill "$(cat "$work/forward")"
 
 say "removal"
