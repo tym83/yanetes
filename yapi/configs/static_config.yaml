@@ -36,7 +36,8 @@ components_manager:
         # YDB asks for secrets; ours runs without any.
         secdist: {}
         default-secdist-provider:
-            config: /dev/null
+            config: $secdist-file
+            config#fallback: /dev/null
             missing-ok: true
 
         ydb:

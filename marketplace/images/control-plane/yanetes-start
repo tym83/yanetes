@@ -12,6 +12,7 @@ while [ -z "$address" ]; do
 	address=$(getent ahostsv4 "$2" | awk 'NR == 1 {print $1}') || true
 	[ -n "$address" ] || { echo "waiting for DNS to know $2" >&2; sleep 1; }
 done
-{ cat "$1"; echo "advertise-address: $address"; } >/run/yanetes/config_vars.yaml
+echo '{}' >/run/yanetes/secdist.json # yapi has no secrets, and says so every 10 seconds without a file
+{ cat "$1"; echo "advertise-address: $address"; echo "secdist-file: /run/yanetes/secdist.json"; } >/run/yanetes/config_vars.yaml
 export LD_LIBRARY_PATH=/opt/yanetes/lib
 exec yapi --config /opt/yanetes/etc/static_config.yaml --config_vars /run/yanetes/config_vars.yaml
