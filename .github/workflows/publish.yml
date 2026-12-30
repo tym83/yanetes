@@ -90,6 +90,7 @@ jobs:
             id=$(docker create --platform "$platform" "$REF" none)
             docker export "$id" | tar -t >files
             docker rm "$id" >/dev/null
+            docker image rm "$REF" >/dev/null # Docker keeps one platform of a digest at a time
             for file in $HOLDS; do
               grep -qx "$file" files || { echo "$platform has no $file"; exit 1; }
             done
