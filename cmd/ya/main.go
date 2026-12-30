@@ -197,7 +197,11 @@ func (a *app) request(method, path string, query url.Values, value any) ([]byte,
 		return nil, err
 	}
 	request.Header.Set("Content-Type", "application/json")
-	client, err := rest.HTTPClientFor(a.config)
+	// A kubeconfig may name the certificate to expect from the API server. The
+	// services are at another address and have one of their own.
+	config := rest.CopyConfig(a.config)
+	config.TLSClientConfig.ServerName = ""
+	client, err := rest.HTTPClientFor(config)
 	if err != nil {
 		return nil, err
 	}
