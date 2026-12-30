@@ -1,5 +1,6 @@
 #include <openapi.hpp>
 
+#include <filesystem>
 #include <fstream>
 #include <functional>
 #include <sstream>
@@ -148,6 +149,31 @@ std::vector<const Resource*> Custom(const Registry& registry) {
 
 }  // namespace
 
+namespace {
+
+std::string Fingerprint(const std::string& text) {
+    return userver::crypto::hash::Sha256(text, userver::crypto::hash::OutputEncoding::kHex).substr(0, 32);
+}
+
+// Upstream publishes the documents and not their index: apis__apps__v1_openapi.json
+// is the document of apis/apps/v1. Without the index kubectl falls back to v2.
+Value Index(const std::string& dir) {
+    const std::string suffix = "_openapi.json";
+    ValueBuilder index(json::Type::kObject);
+    index["paths"] = ValueBuilder(json::Type::kObject);
+    if (!std::filesystem::is_directory(dir)) return index.ExtractValue();
+    for (const auto& entry : std::filesystem::directory_iterator(dir)) {
+        auto key = entry.path().filename().string();
+        if (!key.ends_with(suffix)) continue;
+        key.resize(key.size() - suffix.size());
+        for (std::size_t p = 0; (p = key.find("__", p)) != std::string::npos;) key.replace(p, 2, "/");
+        index["paths"][key]["serverRelativeURL"] = "/openapi/v3/" + key + "?hash=" + Fingerprint(ReadFile(entry.path().string()));
+    }
+    return index.ExtractValue();
+}
+
+}  // namespace
+
 std::string DefinitionName(const Resource& r) {
     std::vector<std::string> labels;
     std::stringstream ss(r.group);
@@ -159,7 +185,7 @@ std::string DefinitionName(const Resource& r) {
 
 Documents::Documents(std::string dir) : dir_(std::move(dir)) {
     v2_ = Parse(ReadFile(dir_ + "/swagger.json"));
-    v3_index_ = Parse(ReadFile(dir_ + "/v3/index.json"));
+    v3_index_ = Index(dir_ + "/v3");
 }
 
 std::string Documents::V2(const Registry& registry) const {
@@ -173,15 +199,14 @@ std::string Documents::V2(const Registry& registry) const {
 }
 
 std::string Documents::V3Index(const Registry& registry) const {
-    ValueBuilder index(v3_index_.IsObject() ? v3_index_ : ValueBuilder(json::Type::kObject).ExtractValue());
+    ValueBuilder index(v3_index_);
     std::map<std::string, std::string> hashes;
     for (const auto* r : Custom(registry)) {
         auto key = "apis/" + r->group + "/" + r->version;
         hashes[key] += json::ToString(r->custom->schema) + r->kind;
     }
     for (const auto& [key, text] : hashes) {
-        auto hash = userver::crypto::hash::Sha256(text, userver::crypto::hash::OutputEncoding::kHex).substr(0, 32);
-        index["paths"][key]["serverRelativeURL"] = "/openapi/v3/" + key + "?hash=" + hash;
+        index["paths"][key]["serverRelativeURL"] = "/openapi/v3/" + key + "?hash=" + Fingerprint(text);
     }
     return json::ToString(index.ExtractValue());
 }

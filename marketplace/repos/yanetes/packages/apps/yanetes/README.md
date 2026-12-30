@@ -39,7 +39,7 @@ This is a research prototype. There is one instance of everything, and failover 
 
 ## What it takes
 
-The pod of the control plane requests 230m of CPU and 936 MiB of memory. An empty cluster uses about 450 MiB: 300 for YDB, 120 for yapi, and the rest for nanny and yplanner. Its limits add up to 2.75 CPUs and 3 GiB. The images are built for amd64 only, because userver's own build image exists for nothing else, so the pod waits for an amd64 node.
+The pod of the control plane requests 230m of CPU and 880 MiB of memory. An empty cluster uses about 450 MiB: 300 for YDB, 120 for yapi, and the rest for nanny and yplanner. With 3,000 ConfigMaps of 4 kB and 1,000 pods it used 810 MiB, of which YDB had 540. Its limits add up to 2.75 CPUs and 3 GiB. The images are built for amd64 only, because userver's own build image exists for nothing else, so the pod waits for an amd64 node.
 
 ## What lasts
 

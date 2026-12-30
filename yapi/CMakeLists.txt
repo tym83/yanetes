@@ -52,6 +52,7 @@ add_executable(yapi_unittest
     src/objects_test.cpp
     src/patch_test.cpp
     src/cel_test.cpp
+    src/openapi_test.cpp
 )
 target_link_libraries(yapi_unittest PRIVATE yapi_objs userver::utest)
 add_google_tests(yapi_unittest)

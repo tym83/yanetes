@@ -35,7 +35,7 @@ them.
 - To connect the catalog, a kubeconfig of the platform's administrator. To order
   from it, the kubeconfig of a tenant, or the role `super-admin` in it. The role
   `admin` covers only the applications that come with Cozystack.
-- For the control plane, 230m of CPU and 936 MiB of memory in the tenant's quota
+- For the control plane, 230m of CPU and 880 MiB of memory in the tenant's quota
   of requests, and 2.75 CPUs and 3 GiB in its quota of limits. The handbook and
   the lab need 16 MiB each.
 - For workers, virtualization: Cozystack has to be installed with KubeVirt, as it
@@ -391,7 +391,7 @@ ya --kubeconfig yanetes.kubeconfig --superapp https://localhost:7443 -n shop sta
 | What you see | What to do |
 | --- | --- |
 | Pods in the ordered cluster stay `Pending`, and `kubectl get nodes` finds none | The cluster has no workers. Set `workers.replicas` to 1 or more |
-| The pod of the control plane stays `Pending` | `kubectl describe pod` names the reason. The pod needs an amd64 node and 936 MiB of memory; in a tenant, look at the quota as well |
+| The pod of the control plane stays `Pending` | `kubectl describe pod` names the reason. The pod needs an amd64 node and 880 MiB of memory; in a tenant, look at the quota as well |
 | `superapp runs on a worker: set workers.replicas to 1 or more` | The services were switched on for a cluster without workers |
 | `x509: certificate is valid for ..., not ...` | The kubeconfig has an address that the certificate does not name. Keep `--tls-server-name <service>.<namespace>.svc`, or set `host` to that address |
 | The container `ydb` is restarted with `OOMKilled` | Raise `memory.ydb` |

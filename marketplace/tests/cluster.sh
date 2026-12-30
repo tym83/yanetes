@@ -72,6 +72,7 @@ host get secret demo-admin-kubeconfig -o go-template='{{index .data "admin.svc" 
 sudo ip route replace "$(host get svc demo -o jsonpath='{.spec.clusterIP}')" via "$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$name-control-plane")"
 kubectl --kubeconfig "$work/demo.conf" config set-cluster yanetes --server "https://$(host get svc demo -o jsonpath='{.spec.clusterIP}'):6443" --tls-server-name "demo.$space.svc" >/dev/null
 ya version
+ya get --raw /openapi/v3 | grep -q apis/apps/v1 || fail "the API publishes no schemas, so kubectl apply does not work"
 two_ready() { [ "$(ya get nodes --no-headers | grep -c ' Ready ')" = 2 ]; }
 until_ok 1200 "two workers are Ready" two_ready
 ya get nodes -o wide
@@ -90,7 +91,12 @@ ya exec client -- wget -qO- -T 5 https://example.org >/dev/null || fail "no way 
 until_ok 30 "port-forward reaches a pod" curl -fsS http://127.0.0.1:18080/hostname
 kill "$(cat "$work/forward")"
 
+say "what INSTALL.md and the README say does not work"
+if ya --request-timeout=20s get --raw /api/v1/namespaces/default/services/http:web:80/proxy/hostname; then fail "the API server reaches pods now: change the documents"; fi
+[ "$(ya auth can-i get secrets -A --as system:node:demo-worker-0 --as-group system:nodes)" = yes ] || fail "a node may not read Secrets any more: change the README"
+
 say "the kubelet"
+host logs -l vm.kubevirt.io/name=demo-worker-0 -c guest-console-log --tail=-1 | grep -m1 yanetes-node-setup || fail "the console does not show the installation"
 node=$(ya get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
 code=$(curl -sk -o /dev/null -w '%{http_code}' "https://$node:10250/pods")
 [ "$code" = 401 ] || fail "the kubelet answers $code to a stranger"
