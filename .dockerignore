@@ -1,0 +1,6 @@
+.git
+research
+docs/*.json
+_output
+_site
+**/node_modules

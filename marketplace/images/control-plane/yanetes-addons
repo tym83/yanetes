@@ -1,0 +1,18 @@
+#!/bin/sh
+# Installs what the ordered cluster itself runs, once at each start of the
+# control plane. Everything here is an apply, so repeating it changes nothing.
+#
+#   DNS=true       CoreDNS, for a cluster with nodes
+#   SUPERAPP=true  the namespace services, from /addons/superapp.yaml
+set -eu
+k() { kubectl --kubeconfig "$KUBECONFIG" "$@"; }
+until k get --raw /readyz >/dev/null 2>&1; do sleep 1; done
+if [ "${DNS:-false}" = true ]; then
+	k apply -f /opt/yanetes/addons/coredns.yaml
+fi
+if [ "${SUPERAPP:-false}" = true ]; then
+	ya --kubeconfig "$KUBECONFIG" install --in-cluster --ca-file /pki/ca.crt
+	k -n yanetes-system create secret tls superapp --cert=/pki/superapp.crt --key=/pki/superapp.key --dry-run=client -o yaml | k apply -f -
+	k apply -f /addons/superapp.yaml
+fi
+echo "the add-ons are in place"

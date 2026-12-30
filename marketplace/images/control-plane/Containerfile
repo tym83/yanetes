@@ -1,0 +1,52 @@
+# The control plane of Яnetes in one image: yapi with the libraries it links to
+# and the Kubernetes schemas it serves, nanny, yplanner, and the tools that
+# install the add-ons (kubectl, ya).
+#
+#   docker build -f marketplace/images/control-plane/Containerfile .
+#
+# linux/amd64 only: the userver image exists for no other platform.
+ARG KUBERNETES=v1.37.1
+
+FROM docker.io/library/golang:1.26-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0 AS go
+ARG KUBERNETES
+WORKDIR /src
+# Upstream's schemas: yapi serves its OpenAPI documents and reads its protobufs.
+RUN set -eu; git clone --quiet --depth 1 --branch "$KUBERNETES" --filter=blob:none --sparse https://github.com/kubernetes/kubernetes /k; cd /k; \
+    git sparse-checkout set --no-cone /api/openapi-spec /staging/src/k8s.io/api /staging/src/k8s.io/apimachinery /staging/src/k8s.io/apiextensions-apiserver /staging/src/k8s.io/kube-aggregator; \
+    mkdir -p /out/openapi /out/proto; cp api/openapi-spec/swagger.json /out/openapi/; cp -r api/openapi-spec/v3 /out/openapi/; \
+    cd staging/src; find k8s.io -name generated.proto -exec cp --parents {} /out/proto/ \;
+RUN set -eu; mkdir -p /out/bin; curl -fsSLo /out/bin/kubectl "https://dl.k8s.io/$KUBERNETES/bin/linux/amd64/kubectl"; \
+    echo "65691ff77eb6fa44c908b77a1082c9f092c3b9733b5cefabec0d1104890e21a8  /out/bin/kubectl" | sha256sum --check --quiet; chmod +x /out/bin/kubectl
+COPY go.mod go.sum ./
+RUN go mod download
+COPY cmd cmd
+COPY pkg pkg
+COPY hack hack
+RUN set -eu; s=/k/staging/src/k8s.io; \
+    go run ./hack/protohints /out/proto "$s/api=k8s.io.api" "$s/apimachinery=k8s.io.apimachinery" \
+      "$s/apiextensions-apiserver=k8s.io.apiextensions_apiserver" "$s/kube-aggregator=k8s.io.kube_aggregator"; \
+    CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/bin/ ./cmd/nanny ./cmd/yplanner ./cmd/ya
+
+FROM ghcr.io/userver-framework/ubuntu-24.04-userver:v3.3@sha256:2c25a71b34aaa50a1e8b542778d7ee64bd2d3f61c9e61e50db16ed504199518b AS yapi
+COPY yapi /src
+RUN cmake -S /src -B /build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build /build
+RUN /build/yapi_unittest --gtest_brief=1
+# The libraries that Ubuntu's own image does not have.
+RUN set -eu; mkdir -p /out/bin /out/lib; strip -o /out/bin/yapi /build/yapi; \
+    ldd /build/yapi | awk '/=> \//{print $3}' | grep -vE '/(libc|libm|libpthread|libdl|librt|libresolv)\.so' | xargs cp -L -t /out/lib/
+
+FROM docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+LABEL org.opencontainers.image.source=https://github.com/tym83/yanetes \
+      org.opencontainers.image.licenses=Apache-2.0
+# getaddrinfo, webhooks and proxied HTTPS want the CA bundle and nothing else.
+RUN apt-get update -qq && apt-get install -qqy --no-install-recommends ca-certificates >/dev/null && rm -rf /var/lib/apt/lists/*
+COPY --from=yapi /out/bin/yapi /usr/local/bin/
+COPY --from=yapi /out/lib /opt/yanetes/lib
+COPY --from=go /out/bin /usr/local/bin
+COPY --from=go /out/openapi /opt/yanetes/openapi
+COPY --from=go /out/proto /opt/yanetes/proto
+COPY yapi/configs/static_config.yaml /opt/yanetes/etc/
+COPY yapi/bootstrap/rbac /opt/yanetes/rbac
+COPY deploy/addons /opt/yanetes/addons
+COPY marketplace/images/control-plane/yanetes-start marketplace/images/control-plane/yanetes-addons /usr/local/bin/
+USER 65532:65532
