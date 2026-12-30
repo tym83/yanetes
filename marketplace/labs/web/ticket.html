@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A ticket for every change · Яnetes labs</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="ticket.js"></script>
+</head>
+<body>
+<nav aria-label="Site"><a href="./">All labs</a><a href="../handbook/">Handbook</a></nav>
+<main>
+<h1>A ticket for every change</h1>
+<p>With Tracker on, nothing enters the namespace without a ticket that its owner has approved. This namespace belongs to <code>anna</code>, and you are her colleague <code>masha</code>. The search service has a rule of its own: it accepts no Service with paid links.</p>
+<p><strong>Goal:</strong> create the Service <code>storefront</code> as <code>masha</code>.</p>
+<ol>
+<li>Apply it as <code>masha</code>, and do what each refusal asks for. A ticket goes into the annotation <code>superapp.yanetes.io/ticket</code> and looks like <code>SHOP-7</code>.</li>
+<li>Try to approve your ticket yourself.</li>
+</ol>
+<label for="user">Apply and approve as</label>
+<select id="user" data-wait disabled><option>masha</option><option>anna</option></select>
+<label for="manifest">Manifest</label>
+<textarea id="manifest" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="row"><button type="button" id="apply" data-wait disabled>Apply</button><button type="button" id="reset" data-wait disabled>Reset</button></div>
+<label for="ticket">Ticket</label>
+<div class="row"><input id="ticket" value="" autocomplete="off" autocapitalize="characters" spellcheck="false" data-wait disabled><button type="button" id="approve" data-wait disabled>Approve</button></div>
+<p id="says" role="status"></p>
+<h2>The cluster</h2>
+<div id="cluster"></div>
+<h2>Check</h2>
+<button type="button" id="check" class="main" data-wait disabled>Check my work</button>
+<p id="verdict" role="status">Loading the lab…</p>
+</main>
+</body>
+</html>

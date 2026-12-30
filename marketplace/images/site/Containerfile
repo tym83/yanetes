@@ -1,0 +1,11 @@
+# The handbook and the browser labs, served by the applications
+# yanetes-handbook and yanetes-lab, whose charts configure nginx.
+# Built from the root of the repository:
+#   docker build -f marketplace/images/site/Containerfile .
+FROM --platform=$BUILDPLATFORM golang:1.26-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0 AS build
+WORKDIR /src
+COPY . .
+RUN marketplace/labs/build.sh /site && find /site -type f ! -name '*.gif' ! -name '*.png' -exec gzip -9 -k {} + && chmod -R a+rX /site
+
+FROM nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+COPY --from=build /site /usr/share/nginx/html

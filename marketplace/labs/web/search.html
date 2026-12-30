@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First in the results · Яnetes labs</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="search.js"></script>
+</head>
+<body>
+<nav aria-label="Site"><a href="./">All labs</a><a href="../handbook/">Handbook</a></nav>
+<main>
+<h1>First in the results</h1>
+<p>The search service orders the pods of a namespace with a CatBoost model and takes points off for three filters: Minusinsk for paid links, Baden-Baden for more than 64 labels, and AGS for a pod older than 15 minutes that nobody has asked for anything. No pod in this lab gets any traffic.</p>
+<p><strong>Goal:</strong> keep all four pods and get every one of them out of the filters.</p>
+<ol>
+<li>Read the results below: which filter has caught which pod?</li>
+<li>Replace the three pods. A pod that you apply under an existing name takes its place, and it starts young.</li>
+</ol>
+<label for="manifest">Manifest</label>
+<textarea id="manifest" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="row"><button type="button" id="apply" data-wait disabled>Apply</button><button type="button" id="reset" data-wait disabled>Reset</button></div>
+<p id="says" role="status"></p>
+<h2>Results</h2>
+<div id="cluster"></div>
+<h2>Check</h2>
+<button type="button" id="check" class="main" data-wait disabled>Check my work</button>
+<p id="verdict" role="status">Loading the lab…</p>
+<p><a href="interview.html">Next: The hiring process</a></p>
+</main>
+</body>
+</html>

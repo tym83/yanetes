@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light dark;
+  --ink: #201d18; --paper: #fdfcf8; --dim: #665f53; --line: #d5cebf;
+  --accent: #7a4a00; --good: #1d6b3a; --bad: #a3261d; --field: #f5f1e6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0ece2; --paper: #181611; --dim: #b3ab9c; --line: #4b4538;
+    --accent: #ffcc5c; --good: #86d3a0; --bad: #ff9d92; --field: #25221a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 52rem; padding: 1rem 1rem 4rem; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 1.5rem 0 .75rem; }
+h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+h3 { font-size: 1rem; margin: 1.25rem 0 .25rem; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+nav a { padding: .35rem 0; }
+code, textarea { font: .875rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+button, input, select { font: inherit; color: inherit; min-height: 2.75rem; border: 1px solid var(--line); border-radius: .3rem; background: var(--field); padding: .35rem .8rem; max-width: 100%; }
+button { cursor: pointer; }
+button.main { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+textarea { width: 100%; min-height: 22rem; color: inherit; background: var(--field); border: 1px solid var(--line); border-radius: .3rem; padding: .6rem; resize: vertical; tab-size: 2; }
+label { display: block; margin: .75rem 0 .25rem; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+.wide { overflow-x: auto; }
+table { border-collapse: collapse; margin: .5rem 0; min-width: 60%; }
+th, td { text-align: left; padding: .35rem 1rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bad { color: var(--bad); }
+.good { color: var(--good); }
+.dim { color: var(--dim); }
+#verdict { min-height: 1.6rem; font-weight: 600; margin: .5rem 0; }
+code { overflow-wrap: anywhere; }

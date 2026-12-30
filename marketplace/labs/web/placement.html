@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three replicas, three nodes · Яnetes labs</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="placement.js"></script>
+</head>
+<body>
+<nav aria-label="Site"><a href="./">All labs</a><a href="../handbook/">Handbook</a></nav>
+<main>
+<h1>Three replicas, three nodes</h1>
+<p>yplanner places a pod on a node that passes every filter: the CPU that is still free, taints, affinity. When no node passes, it writes on the pod how many nodes each filter took away. nanny makes the pods of the Deployment, and yplanner places them.</p>
+<p><strong>Goal:</strong> run all three replicas, one on each node, with at least 500m of CPU for each.</p>
+<ol>
+<li>Apply the Deployment and read what yplanner says about the pods that wait.</li>
+<li>Change the Deployment, not the nodes, until all three replicas run.</li>
+</ol>
+<label for="manifest">Manifest</label>
+<textarea id="manifest" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="row"><button type="button" id="apply" data-wait disabled>Apply</button><button type="button" id="reset" data-wait disabled>Reset</button></div>
+<p id="says" role="status"></p>
+<h2>The cluster</h2>
+<div id="cluster"></div>
+<h2>Check</h2>
+<button type="button" id="check" class="main" data-wait disabled>Check my work</button>
+<p id="verdict" role="status">Loading the lab…</p>
+<p><a href="priority.html">Next: The cost of priority</a></p>
+</main>
+</body>
+</html>
