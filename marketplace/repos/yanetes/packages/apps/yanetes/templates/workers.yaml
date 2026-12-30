@@ -1,0 +1,59 @@
+{{- $v := .Values.workers }}
+{{- $disk := .Files.Get "images/node-disk.ref" | trim | quote }}
+{{- range $i := until (int $v.replicas) }}
+---
+# A worker boots plain Ubuntu and installs itself (files/node-setup.sh). Nothing
+# on it lasts: restarted from outside, it comes back empty under the same name.
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: {{ $.Release.Name }}-worker-{{ $i }}
+  labels:
+    {{- include "yanetes.labels" $ | nindent 4 }}
+    yanetes.io/role: worker
+spec:
+  runStrategy: Always
+  template:
+    metadata:
+      labels:
+        {{- include "yanetes.selector" $ | nindent 8 }}
+        yanetes.io/role: worker
+    spec:
+      hostname: {{ $.Release.Name }}-worker-{{ $i }}
+      evictionStrategy: None
+      terminationGracePeriodSeconds: 30
+      architecture: amd64
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/instance: {{ $.Release.Name }}
+                    yanetes.io/role: worker
+      domain:
+        cpu: {cores: {{ $v.cores }}}
+        memory: {guest: {{ $v.memory }}}
+        resources:
+          requests: {cpu: {{ mul 50 $v.cores }}m, memory: {{ $v.memoryRequest | default $v.memory }}}
+          limits: {cpu: {{ $v.cpuLimit | default (toString $v.cores) | quote }}, memory: {{ $v.memory }}}
+        devices:
+          disks:
+            - {name: root, disk: {bus: virtio}}
+            - {name: data, serial: yadata, disk: {bus: virtio}}
+            - {name: cloudinit, disk: {bus: virtio}}
+          # The node's address has to be the pod's: yapi and the other workers
+          # find the node by it.
+          interfaces:
+            - {name: default, bridge: {}}
+      networks:
+        - {name: default, pod: {}}
+      volumes:
+        - {name: root, containerDisk: {image: {{ $disk }}}}
+        - {name: data, emptyDisk: {capacity: {{ $v.diskSize }}}}
+        - name: cloudinit
+          cloudInitNoCloud:
+            secretRef: {name: {{ $.Release.Name }}-worker-{{ $i }}}
+{{- end }}

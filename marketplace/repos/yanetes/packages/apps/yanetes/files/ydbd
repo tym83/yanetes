@@ -1,0 +1,21 @@
+#!/bin/sh
+# Stands in for ydbd when local_ydb starts the server. local_ydb writes a
+# configuration that listens on every address and trusts everybody, which is
+# meant for a developer's machine. In a pod, only yapi may use the database:
+# its ports are bound to the loopback address, and the interconnect, which
+# cannot be, asks for a certificate of this cluster's authority.
+set -eu
+if [ "${1:-}" = server ]; then
+	config=
+	for arg in "$@"; do
+		case $arg in --yaml-config=*) config=${arg#*=} ;; esac
+	done
+	sed -i -e "s/host: '\[::\]'/host: 127.0.0.1/" -e 's/address: ::1$/address: 127.0.0.1/' "$config"
+	grep -q path_to_certificate_file "$config" || sed -i 's#^interconnect_config:$#&\
+  encryption_mode: REQUIRED\
+  path_to_certificate_file: /tls/ydb.crt\
+  path_to_private_key_file: /tls/ydb.key\
+  path_to_ca_file: /tls/ca.crt#' "$config"
+	exec /ydbd "$@" --mon-address 127.0.0.1 --kafka-address 127.0.0.1
+fi
+exec /ydbd "$@"

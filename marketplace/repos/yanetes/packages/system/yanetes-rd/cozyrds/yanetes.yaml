@@ -1,0 +1,90 @@
+# Made by tools/gen-appdefs.py from appdefs.yaml and the chart's schema and logo.
+apiVersion: cozystack.io/v1alpha1
+kind: ApplicationDefinition
+metadata:
+  name: yanetes
+spec:
+  application:
+    kind: Yanetes
+    plural: yaneteses
+    singular: yanetes
+    openAPISchema: '{"$schema":"http://json-schema.org/draft-07/schema#","title":"Chart Values","type":"object","$comment":"The root is open on purpose: the Cozystack engine adds _cluster and _namespace to the values of every application.","properties":{"workers":{"description":"Virtual machines that run the pods of the ordered cluster. They need KubeVirt.","type":"object","additionalProperties":false,"default":{},"properties":{"replicas":{"description":"Number of machines, 0 to 10. With 0 the API works, but no pod runs.","type":"integer","minimum":0,"maximum":10,"default":0},"cores":{"description":"vCPUs of each machine.","type":"integer","minimum":1,"maximum":64,"default":2},"cpuLimit":{"description":"CPU limit of each machine; empty means as much as it has vCPUs.","type":"string","pattern":"^([1-9][0-9]*m?)?$","default":""},"memory":{"description":"Memory of each machine.","type":"string","pattern":"^[1-9][0-9]*(Mi|Gi)$","default":"2Gi"},"memoryRequest":{"description":"Memory the host sets aside for a machine; empty means all of it.","type":"string","pattern":"^([1-9][0-9]*(Mi|Gi))?$","default":""},"diskSize":{"description":"Disk of each machine for images and containers. It is erased when the machine is restarted from outside.","type":"string","pattern":"^[1-9][0-9]*Gi$","default":"20Gi"}}},"superapp":{"description":"Install the namespace services: hiring, search, demand quotas, Plus. They run on a worker, so they need at least one.","type":"boolean","default":false},"external":{"description":"Give the API an address outside of the cluster, through a LoadBalancer Service.","type":"boolean","default":false},"host":{"description":"Address or host name for the kubeconfig, once the external address is known. It is added to the certificate.","type":"string","maxLength":253,"pattern":"^([a-zA-Z0-9]([a-zA-Z0-9.:-]*[a-zA-Z0-9])?)?$","default":""},"sshKeys":{"description":"Public SSH keys for the user ubuntu on the workers.","type":"array","default":[],"items":{"type":"string","pattern":"^(ssh|ecdsa|sk)-[^\\n]+$"}},"storageClass":{"description":"Storage class of the volume with the objects of the cluster. Empty: they last as long as the pod of the control plane.","type":"string","maxLength":253,"default":""},"storageSize":{"description":"Size of that volume.","type":"string","pattern":"^[1-9][0-9]*Gi$","default":"5Gi"},"memory":{"description":"Memory limits of the two parts that grow with the number of objects.","type":"object","additionalProperties":false,"default":{},"properties":{"ydb":{"description":"Limit of YDB.","type":"string","pattern":"^[1-9][0-9]*(Mi|Gi)$","default":"1536Mi"},"yapi":{"description":"Limit of the API server.","type":"string","pattern":"^[1-9][0-9]*(Mi|Gi)$","default":"1Gi"}}}}}'
+  release:
+    prefix: yanetes-
+    labels:
+      sharding.fluxcd.io/key: tenants
+    chartRef:
+      kind: ExternalArtifact
+      name: yanetes-apps-default-yanetes
+      namespace: cozy-system
+  dashboard:
+    category: Kubernetes Distributions
+    singular: Яnetes
+    plural: Яnetes
+    description: Kubernetes with an API server, controllers and a scheduler written from scratch, on YDB
+    tags:
+    - kubernetes
+    - control-plane
+    - ydb
+    - research
+    weight: 10
+    icon: PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxMCIgZmlsbD0iIzJiMjQxYSIvPgogIDxwYXRoIGQ9Ik00MyA1MlYxM0gzMWExMC41IDEwLjUgMCAwIDAgMCAyMWgxMk0zMSAzNCAyMCA1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjVlZmUyIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04IDI0aDZNOCAzNGg2TTUwIDI0aDZNNTAgMzRoNiIgc3Ryb2tlPSIjZTU4ZjNhIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K
+    keysOrder:
+    - - apiVersion
+    - - kind
+    - - metadata
+    - - metadata
+      - name
+    - - spec
+      - workers
+    - - spec
+      - workers
+      - replicas
+    - - spec
+      - workers
+      - cores
+    - - spec
+      - workers
+      - cpuLimit
+    - - spec
+      - workers
+      - memory
+    - - spec
+      - workers
+      - memoryRequest
+    - - spec
+      - workers
+      - diskSize
+    - - spec
+      - superapp
+    - - spec
+      - external
+    - - spec
+      - host
+    - - spec
+      - sshKeys
+    - - spec
+      - storageClass
+    - - spec
+      - storageSize
+    - - spec
+      - memory
+    - - spec
+      - memory
+      - ydb
+    - - spec
+      - memory
+      - yapi
+  services:
+    exclude: []
+    include: &id001
+    - resourceNames:
+      - yanetes-{{ .name }}
+  ingresses:
+    exclude: []
+    include: *id001
+  secrets:
+    exclude: []
+    include:
+    - resourceNames:
+      - yanetes-{{ .name }}-admin-kubeconfig

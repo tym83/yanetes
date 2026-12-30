@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Chart Values",
+  "type": "object",
+  "$comment": "The root is open on purpose: the Cozystack engine adds _cluster and _namespace to the values of every application.",
+  "properties": {
+    "workers": {
+      "description": "Virtual machines that run the pods of the ordered cluster. They need KubeVirt.",
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "replicas": {"description": "Number of machines, 0 to 10. With 0 the API works, but no pod runs.", "type": "integer", "minimum": 0, "maximum": 10, "default": 0},
+        "cores": {"description": "vCPUs of each machine.", "type": "integer", "minimum": 1, "maximum": 64, "default": 2},
+        "cpuLimit": {"description": "CPU limit of each machine; empty means as much as it has vCPUs.", "type": "string", "pattern": "^([1-9][0-9]*m?)?$", "default": ""},
+        "memory": {"description": "Memory of each machine.", "type": "string", "pattern": "^[1-9][0-9]*(Mi|Gi)$", "default": "2Gi"},
+        "memoryRequest": {"description": "Memory the host sets aside for a machine; empty means all of it.", "type": "string", "pattern": "^([1-9][0-9]*(Mi|Gi))?$", "default": ""},
+        "diskSize": {"description": "Disk of each machine for images and containers. It is erased when the machine is restarted from outside.", "type": "string", "pattern": "^[1-9][0-9]*Gi$", "default": "20Gi"}
+      }
+    },
+    "superapp": {"description": "Install the namespace services: hiring, search, demand quotas, Plus. They run on a worker, so they need at least one.", "type": "boolean", "default": false},
+    "external": {"description": "Give the API an address outside of the cluster, through a LoadBalancer Service.", "type": "boolean", "default": false},
+    "host": {"description": "Address or host name for the kubeconfig, once the external address is known. It is added to the certificate.", "type": "string", "maxLength": 253, "pattern": "^([a-zA-Z0-9]([a-zA-Z0-9.:-]*[a-zA-Z0-9])?)?$", "default": ""},
+    "sshKeys": {"description": "Public SSH keys for the user ubuntu on the workers.", "type": "array", "default": [], "items": {"type": "string", "pattern": "^(ssh|ecdsa|sk)-[^\\n]+$"}},
+    "storageClass": {"description": "Storage class of the volume with the objects of the cluster. Empty: they last as long as the pod of the control plane.", "type": "string", "maxLength": 253, "default": ""},
+    "storageSize": {"description": "Size of that volume.", "type": "string", "pattern": "^[1-9][0-9]*Gi$", "default": "5Gi"},
+    "memory": {
+      "description": "Memory limits of the two parts that grow with the number of objects.",
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "ydb": {"description": "Limit of YDB.", "type": "string", "pattern": "^[1-9][0-9]*(Mi|Gi)$", "default": "1536Mi"},
+        "yapi": {"description": "Limit of the API server.", "type": "string", "pattern": "^[1-9][0-9]*(Mi|Gi)$", "default": "1Gi"}
+      }
+    }
+  }
+}

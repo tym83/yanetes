@@ -1,0 +1,59 @@
+##
+## @section Workers
+##
+
+## @typedef {struct} Workers - Virtual machines that run the pods of the ordered cluster. They need KubeVirt.
+## @field {int} replicas - Number of machines, 0 to 10. With 0 the API works, but no pod runs.
+## @field {int} cores - vCPUs of each machine.
+## @field {string} cpuLimit - CPU limit of each machine; empty means as much as it has vCPUs.
+## @field {string} memory - Memory of each machine.
+## @field {string} memoryRequest - Memory the host sets aside for a machine; empty means all of it.
+## @field {string} diskSize - Disk of each machine for images and containers. It is erased when the machine is restarted from outside.
+
+## @param {Workers} workers - Virtual machines that run the pods of the ordered cluster. They need KubeVirt.
+workers:
+  replicas: 0
+  cores: 2
+  cpuLimit: ""
+  memory: 2Gi
+  memoryRequest: ""
+  diskSize: 20Gi
+
+## @param {bool} superapp - Install the namespace services: hiring, search, demand quotas, Plus. They run on a worker, so they need at least one.
+superapp: false
+
+##
+## @section Access
+##
+
+## @param {bool} external - Give the API an address outside of the cluster, through a LoadBalancer Service.
+external: false
+
+## @param {string} host - Address or host name for the kubeconfig, once the external address is known. It is added to the certificate.
+host: ""
+
+## @param {[]string} sshKeys - Public SSH keys for the user ubuntu on the workers.
+sshKeys: []
+
+##
+## @section Storage
+##
+
+## @param {string} storageClass - Storage class of the volume with the objects of the cluster. Empty: they last as long as the pod of the control plane.
+storageClass: ""
+
+## @param {string} storageSize - Size of that volume.
+storageSize: 5Gi
+
+##
+## @section Resources
+##
+
+## @typedef {struct} Memory - Memory limits of the two parts that grow with the number of objects.
+## @field {string} ydb - Limit of YDB.
+## @field {string} yapi - Limit of the API server.
+
+## @param {Memory} memory - Memory limits of the two parts that grow with the number of objects.
+memory:
+  ydb: 1536Mi
+  yapi: 1Gi
