@@ -167,8 +167,10 @@ EOF
 kubectl -n tenant-example get yaneteses,yaneteshandbooks,yaneteslabs
 ```
 
-`workers.replicas` is the number of machines. You can change it later; the
-control plane does not restart for that.
+`workers.replicas` is the number of machines. You can change it later. A change
+from or to 0 replaces the pod of the control plane, other changes do not. After
+you lower the number, delete the nodes that are gone from the ordered cluster,
+the highest numbers first: `kubectl delete node yanetes-demo-worker-1`.
 
 **Without `storageClass`, the objects of the cluster are lost when the pod of its
 control plane is replaced**, for example when you change its values. Set
@@ -313,6 +315,8 @@ nodes:
 kubectl --kubeconfig yanetes.kubeconfig get nodes
 ```
 
+After you lower the number, delete the nodes that are gone, the highest numbers
+first, for example with `kubectl --kubeconfig yanetes.kubeconfig delete node demo-worker-1`.
 A worker keeps nothing: restarted from outside, it comes back empty and installs
 itself again.
 
