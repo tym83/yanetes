@@ -92,7 +92,7 @@ Each check has to print `OK`. Then `cozypkg --version` prints
 Do this once for the whole platform, with the kubeconfig of its administrator:
 
 ```bash
-cozypkg tap oci://ghcr.io/tym83/yanetes/catalog:v0.1.0
+cozypkg tap oci://ghcr.io/tym83/yanetes/catalog:v0.1.1
 ```
 
 The platform now knows the catalog, but tenants do not see it yet. A `Package`
@@ -131,7 +131,7 @@ built it, and [cosign](https://docs.sigstore.dev/cosign/system_config/installati
 verifies that before you connect it:
 
 ```bash
-cosign verify ghcr.io/tym83/yanetes/catalog:v0.1.0 \
+cosign verify ghcr.io/tym83/yanetes/catalog:v0.1.1 \
   --certificate-identity https://github.com/tym83/yanetes/.github/workflows/publish.yml@refs/heads/main \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
@@ -250,7 +250,7 @@ needed.
 ### Create a control plane
 
 ```bash
-helm install demo oci://ghcr.io/tym83/yanetes/charts/yanetes --version 0.1.0 \
+helm install demo oci://ghcr.io/tym83/yanetes/charts/yanetes --version 0.1.1 \
   --namespace yanetes --create-namespace
 kubectl -n yanetes rollout status deployment/demo
 kubectl -n yanetes port-forward service/demo 6443:6443
@@ -305,7 +305,7 @@ replaces the pod of the control plane once, because it installs CoreDNS, and the
 objects are lost:
 
 ```bash
-helm upgrade demo oci://ghcr.io/tym83/yanetes/charts/yanetes --version 0.1.0 \
+helm upgrade demo oci://ghcr.io/tym83/yanetes/charts/yanetes --version 0.1.1 \
   --namespace yanetes --reuse-values --set workers.replicas=1
 kubectl -n yanetes get virtualmachineinstances
 ```
@@ -326,9 +326,9 @@ itself again.
 ### Install the handbook and the lab
 
 ```bash
-helm install handbook oci://ghcr.io/tym83/yanetes/charts/yanetes-handbook --version 0.1.0 \
+helm install handbook oci://ghcr.io/tym83/yanetes/charts/yanetes-handbook --version 0.1.1 \
   --namespace yanetes --create-namespace --wait
-helm install lab oci://ghcr.io/tym83/yanetes/charts/yanetes-lab --version 0.1.0 \
+helm install lab oci://ghcr.io/tym83/yanetes/charts/yanetes-lab --version 0.1.1 \
   --namespace yanetes --wait
 kubectl -n yanetes port-forward service/lab 8080:80
 ```
@@ -371,10 +371,10 @@ not know to `kubectl`. Set `OS` to `linux` or `darwin` and `ARCH` to `amd64` or
 ```bash
 OS=linux ARCH=amd64
 cd "$(mktemp -d)"
-curl -fsSLO https://github.com/tym83/yanetes/releases/download/v0.1.0/ya-v0.1.0-$OS-$ARCH.tar.gz
-curl -fsSLO https://github.com/tym83/yanetes/releases/download/v0.1.0/SHA256SUMS
+curl -fsSLO https://github.com/tym83/yanetes/releases/download/v0.1.1/ya-v0.1.1-$OS-$ARCH.tar.gz
+curl -fsSLO https://github.com/tym83/yanetes/releases/download/v0.1.1/SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS   # on macOS: shasum -a 256 --check --ignore-missing
-mkdir -p ~/.local/bin && tar -xzf ya-v0.1.0-$OS-$ARCH.tar.gz -C ~/.local/bin ya
+mkdir -p ~/.local/bin && tar -xzf ya-v0.1.1-$OS-$ARCH.tar.gz -C ~/.local/bin ya
 cd - && export PATH="$HOME/.local/bin:$PATH"
 ```
 

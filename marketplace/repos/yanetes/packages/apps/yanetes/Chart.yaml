@@ -2,6 +2,6 @@ apiVersion: v2
 name: yanetes
 description: "Яnetes: a Kubernetes whose API server, controllers and scheduler are written from scratch, on YDB"
 type: application
-version: 0.1.0
+version: 0.1.1
 kubeVersion: ">=1.29.0-0"
 icon: /logos/yanetes.svg

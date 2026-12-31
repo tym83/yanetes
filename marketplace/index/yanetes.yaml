@@ -1,6 +1,6 @@
 name: yanetes
 ociRef: oci://ghcr.io/tym83/yanetes/catalog
-version: v0.1.0
+version: v0.1.1
 description: Kubernetes with an API server, controllers and a scheduler written from scratch, on YDB, with a handbook and browser labs
 homepage: https://github.com/tym83/yanetes
 maintainer: tym83

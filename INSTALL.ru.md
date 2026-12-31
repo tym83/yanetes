@@ -72,7 +72,7 @@ cd - && export PATH="$HOME/.local/bin:$PATH"
 Это делается один раз для всей платформы, с kubeconfig её администратора:
 
 ```bash
-cozypkg tap oci://ghcr.io/tym83/yanetes/catalog:v0.1.0
+cozypkg tap oci://ghcr.io/tym83/yanetes/catalog:v0.1.1
 ```
 
 Теперь платформа знает о каталоге, но тенанты его ещё не видят. Приложения становятся им доступны, когда создан `Package`:
@@ -101,7 +101,7 @@ kubectl -n cozy-system rollout status deployment/cozystack-api
 Команда `tap` проверяет подпись, только если указать, чьей она должна быть, флагами `--certificate-identity` и `--certificate-oidc-issuer`. Каталог подписывает workflow, который его собрал, и до подключения подпись можно проверить программой [cosign](https://docs.sigstore.dev/cosign/system_config/installation/):
 
 ```bash
-cosign verify ghcr.io/tym83/yanetes/catalog:v0.1.0 \
+cosign verify ghcr.io/tym83/yanetes/catalog:v0.1.1 \
   --certificate-identity https://github.com/tym83/yanetes/.github/workflows/publish.yml@refs/heads/main \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
@@ -203,7 +203,7 @@ cozypkg untap yanetes.apps
 ### Создать control plane
 
 ```bash
-helm install demo oci://ghcr.io/tym83/yanetes/charts/yanetes --version 0.1.0 \
+helm install demo oci://ghcr.io/tym83/yanetes/charts/yanetes --version 0.1.1 \
   --namespace yanetes --create-namespace
 kubectl -n yanetes rollout status deployment/demo
 kubectl -n yanetes port-forward service/demo 6443:6443
@@ -245,7 +245,7 @@ kubectl -n kubevirt wait kubevirt/kubevirt --for=condition=Available --timeout=1
 Затем закажите машины. Если `storageClass` не задан, при первом добавлении рабочих нод под control plane один раз создаётся заново, потому что устанавливает CoreDNS, и объекты пропадают:
 
 ```bash
-helm upgrade demo oci://ghcr.io/tym83/yanetes/charts/yanetes --version 0.1.0 \
+helm upgrade demo oci://ghcr.io/tym83/yanetes/charts/yanetes --version 0.1.1 \
   --namespace yanetes --reuse-values --set workers.replicas=1
 kubectl -n yanetes get virtualmachineinstances
 ```
@@ -261,9 +261,9 @@ kubectl --kubeconfig yanetes.kubeconfig get nodes
 ### Установить справочник и упражнения
 
 ```bash
-helm install handbook oci://ghcr.io/tym83/yanetes/charts/yanetes-handbook --version 0.1.0 \
+helm install handbook oci://ghcr.io/tym83/yanetes/charts/yanetes-handbook --version 0.1.1 \
   --namespace yanetes --create-namespace --wait
-helm install lab oci://ghcr.io/tym83/yanetes/charts/yanetes-lab --version 0.1.0 \
+helm install lab oci://ghcr.io/tym83/yanetes/charts/yanetes-lab --version 0.1.1 \
   --namespace yanetes --wait
 kubectl -n yanetes port-forward service/lab 8080:80
 ```
@@ -296,10 +296,10 @@ kind create cluster --name yanetes
 ```bash
 OS=linux ARCH=amd64
 cd "$(mktemp -d)"
-curl -fsSLO https://github.com/tym83/yanetes/releases/download/v0.1.0/ya-v0.1.0-$OS-$ARCH.tar.gz
-curl -fsSLO https://github.com/tym83/yanetes/releases/download/v0.1.0/SHA256SUMS
+curl -fsSLO https://github.com/tym83/yanetes/releases/download/v0.1.1/ya-v0.1.1-$OS-$ARCH.tar.gz
+curl -fsSLO https://github.com/tym83/yanetes/releases/download/v0.1.1/SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS   # on macOS: shasum -a 256 --check --ignore-missing
-mkdir -p ~/.local/bin && tar -xzf ya-v0.1.0-$OS-$ARCH.tar.gz -C ~/.local/bin ya
+mkdir -p ~/.local/bin && tar -xzf ya-v0.1.1-$OS-$ARCH.tar.gz -C ~/.local/bin ya
 cd - && export PATH="$HOME/.local/bin:$PATH"
 ```
 

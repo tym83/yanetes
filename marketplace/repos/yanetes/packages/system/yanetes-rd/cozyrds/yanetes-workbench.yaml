@@ -63,9 +63,17 @@ spec:
     include: &id001
     - resourceNames:
       - yanetes-workbench-{{ .name }}
+    - resourceNames:
+      - yanetes-workbench-{{ .name }}-yanetes
+    - resourceNames:
+      - yanetes-workbench-{{ .name }}-handbook
+    - resourceNames:
+      - yanetes-workbench-{{ .name }}-lab
   ingresses:
     exclude: []
     include: *id001
   secrets:
     exclude: []
-    include: []
+    include:
+    - resourceNames:
+      - yanetes-workbench-{{ .name }}-yanetes-admin-kubeconfig

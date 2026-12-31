@@ -130,6 +130,22 @@ def dangling(tree: pathlib.Path) -> set[str]:
     return (refs or {"nothing rendered"}) - artifacts(tree)
 
 
+def hidden(tree: pathlib.Path) -> set[str]:
+    """What the parts of a workbench show to a tenant and the workbench does not."""
+
+    def shown(app: str, field: str, release: str) -> set[str]:
+        spec = yaml.safe_load((tree / f"system/yanetes-rd/cozyrds/{app}.yaml").read_text(encoding="utf-8"))["spec"]
+        names = [n for selector in spec[field]["include"] for n in selector["resourceNames"]]
+        return {f"{field} {n.replace(app + '-{{ .name }}', release)}" for n in names}
+
+    missing = set()
+    for r in of_kind(render(tree / "apps/yanetes-workbench"), "HelmRelease"):
+        app = r["spec"]["chartRef"]["name"].removeprefix("yanetes-apps-default-")
+        for field in ("services", "ingresses", "secrets"):
+            missing |= shown(app, field, r["metadata"]["name"]) - shown("yanetes-workbench", field, "yanetes-demo")
+    return missing
+
+
 def check_references() -> None:
     print("HelmReleases of the workbench")
     tree = ROOT / PACKAGES
@@ -137,6 +153,11 @@ def check_references() -> None:
     mutate(
         "apps/yanetes-workbench/templates/releases.yaml", "yanetes-apps-default-", "yanetes-default-",
         lambda t: bool(dangling(t)), "a wrong prefix is noticed",
+    )
+    report(not hidden(tree), "the workbench shows the tenant what its parts show, the kubeconfig included")
+    mutate(
+        "system/yanetes-rd/cozyrds/yanetes-workbench.yaml", "-yanetes-admin-kubeconfig", "-admin-kubeconfig",
+        lambda t: bool(hidden(t)), "a kubeconfig that the tenant can't read is noticed",
     )
     releases = of_kind(render(tree / "apps/yanetes-workbench"), "HelmRelease")
     report(len(releases) == 3, "the workbench orders three applications")

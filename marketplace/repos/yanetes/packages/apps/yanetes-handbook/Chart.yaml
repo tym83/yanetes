@@ -2,7 +2,7 @@ apiVersion: v2
 name: yanetes-handbook
 description: "The Яnetes handbook: installation, services, benchmark, handoff"
 type: application
-version: 0.1.0
+version: 0.1.1
 icon: /logos/yanetes-handbook.svg
 dependencies:
-  - {name: yanetes-web, version: 0.1.0, repository: ""}
+  - {name: yanetes-web, version: 0.1.1, repository: ""}

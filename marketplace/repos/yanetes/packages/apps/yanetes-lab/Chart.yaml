@@ -2,7 +2,7 @@ apiVersion: v2
 name: yanetes-lab
 description: "Browser exercises with the scheduler, the controllers and the services of Яnetes"
 type: application
-version: 0.1.0
+version: 0.1.1
 icon: /logos/yanetes-lab.svg
 dependencies:
-  - {name: yanetes-web, version: 0.1.0, repository: ""}
+  - {name: yanetes-web, version: 0.1.1, repository: ""}

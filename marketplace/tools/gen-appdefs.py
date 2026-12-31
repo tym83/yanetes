@@ -33,11 +33,19 @@ def keys_order(schema: dict, path: tuple[str, ...] = ("spec",)) -> list[list[str
     return order
 
 
+def releases(spec: dict, app: dict) -> dict[str, dict]:
+    """The Helm releases behind an order, by name, with the application of each."""
+    name = f"{app['component']}-{{{{ .name }}}}"
+    apps = {a["component"]: a for a in spec["apps"]}
+    return {name: app} | {f"{name}-{part.removeprefix('yanetes-')}": apps[part] for part in app.get("parts", [])}
+
+
 def definition(spec: dict, app: dict) -> dict:
     name = app["component"]
     chart = PACKAGES / "apps" / name
     schema = json.loads((chart / "values.schema.json").read_text(encoding="utf-8"))
-    shown = [{"resourceNames": [f"{name}-{{{{ .name }}}}"]}]
+    shown = [{"resourceNames": [release]} for release in releases(spec, app)]
+    secrets = [{"resourceNames": [f"{release}-{s}"]} for release, a in releases(spec, app).items() for s in a.get("secrets", [])]
     return {
         "apiVersion": "cozystack.io/v1alpha1",
         "kind": "ApplicationDefinition",
@@ -76,7 +84,7 @@ def definition(spec: dict, app: dict) -> dict:
             },
             "services": {"exclude": [], "include": shown},
             "ingresses": {"exclude": [], "include": shown},
-            "secrets": {"exclude": [], "include": [{"resourceNames": [f"{name}-{{{{ .name }}}}-{s}"]} for s in app.get("secrets", [])]},
+            "secrets": {"exclude": [], "include": secrets},
         },
     }
 
